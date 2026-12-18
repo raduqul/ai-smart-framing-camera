@@ -1075,7 +1075,7 @@ public struct StillPhotoTextFloatingBar: View {
                         HStack(spacing: 5) {
                             Image(systemName: "doc.on.doc.fill")
                                 .font(.system(size: 12, weight: .semibold))
-                            Text("Sao chép (\(sel.wordCount))")
+                            Text("Copy (\(sel.wordCount))")
                                 .font(.system(size: 12.5, weight: .semibold))
                         }
                         .foregroundColor(.black)
@@ -1088,7 +1088,7 @@ public struct StillPhotoTextFloatingBar: View {
                     dividerBar
 
                     Button(action: onToggleSelectAll) {
-                        Text(isAllSelected ? "Bỏ chọn" : "Tất cả")
+                        Text(isAllSelected ? "Deselect" : "All")
                             .font(.system(size: 12.5, weight: .semibold))
                             .foregroundColor(.white.opacity(0.92))
                             .padding(.horizontal, 11)
@@ -1100,7 +1100,7 @@ public struct StillPhotoTextFloatingBar: View {
                         HStack(spacing: 5) {
                             Image(systemName: "doc.on.doc.fill")
                                 .font(.system(size: 12, weight: .semibold))
-                            Text("Sao chép tất cả")
+                            Text("Copy All")
                                 .font(.system(size: 12.5, weight: .semibold))
                         }
                         .foregroundColor(.black)
@@ -1117,7 +1117,7 @@ public struct StillPhotoTextFloatingBar: View {
                     HStack(spacing: 4) {
                         Image(systemName: "doc.plaintext")
                             .font(.system(size: 12, weight: .semibold))
-                        Text("Văn bản")
+                        Text("Text")
                             .font(.system(size: 12.5, weight: .semibold))
                     }
                     .foregroundColor(.white.opacity(0.92))
@@ -1183,11 +1183,11 @@ public struct StillPhotoTextInspectorSheetView: View {
     }
 
     private var engineSummaryBadge: String {
-        var tags: [String] = ["\(document.lines.count) dòng", "\(document.allWords.count) từ"]
+        var tags: [String] = ["\(document.lines.count) lines", "\(document.allWords.count) words"]
         if document.usedVietOCRRescueCount > 0 {
             tags.append("VietOCR AI +\(document.usedVietOCRRescueCount)")
         } else if document.usedHighResRescueCount > 0 {
-            tags.append("48MP Quang học +\(document.usedHighResRescueCount)")
+            tags.append("48MP Optical +\(document.usedHighResRescueCount)")
         }
         return tags.joined(separator: " · ")
     }
@@ -1215,7 +1215,7 @@ public struct StillPhotoTextInspectorSheetView: View {
                                     HStack(spacing: 4) {
                                         Image(systemName: "person.crop.circle.badge.plus")
                                             .font(.system(size: 11, weight: .semibold))
-                                        Text("Lưu danh bạ")
+                                        Text("Save Contact")
                                             .font(.system(size: 11, weight: .semibold))
                                     }
                                     .foregroundColor(.white.opacity(0.92))
@@ -1267,12 +1267,12 @@ public struct StillPhotoTextInspectorSheetView: View {
                     // Bottom Primary Copy & Share Bar
                     HStack(spacing: 10) {
                         Button {
-                            onCopyText(editableText, "Đã sao chép toàn bộ văn bản")
+                            onCopyText(editableText, "Copied all text")
                             dismiss()
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "doc.on.doc.fill")
-                                Text("Sao chép tất cả")
+                                Text("Copy All")
                                     .font(.system(size: 14, weight: .semibold))
                             }
                             .foregroundColor(.black)
@@ -1326,7 +1326,7 @@ public struct StillPhotoTextInspectorSheetView: View {
             }
             .animation(.spring(response: 0.26, dampingFraction: 0.84), value: sheetToastMessage)
             .background(Color(white: 0.07).ignoresSafeArea())
-            .navigationTitle("Văn bản trong ảnh")
+            .navigationTitle("Text in Photo")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
@@ -1342,7 +1342,7 @@ public struct StillPhotoTextInspectorSheetView: View {
                     activeContactDraft = nil
                     if saved {
                         onHapticSuccess()
-                        showSheetToast("Đã lưu vào Danh bạ")
+                        showSheetToast("Saved to Contacts")
                     }
                 }
             }
@@ -1351,7 +1351,7 @@ public struct StillPhotoTextInspectorSheetView: View {
                     activeCalendarDraft = nil
                     if saved {
                         onHapticSuccess()
-                        showSheetToast("Đã thêm sự kiện vào Lịch")
+                        showSheetToast("Added event to Calendar")
                     }
                 }
             }

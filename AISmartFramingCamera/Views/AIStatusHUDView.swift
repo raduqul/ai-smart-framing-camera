@@ -39,30 +39,30 @@ public struct AIStatusHUDView: View {
 
     private var statusText: String {
         if viewModel.isRevealingZoomTarget && viewModel.zoomRevealTargetZoom > 0.5 {
-            return String(format: "Thu phóng lên %.1fx", Double(viewModel.zoomRevealTargetZoom))
+            return String(format: "Zoom to %.1fx", Double(viewModel.zoomRevealTargetZoom))
         }
         switch viewModel.aiSessionState {
         case .idle:
-            return viewModel.isGeminiAnalyzing ? "Đang phân tích" : ""
+            return viewModel.isGeminiAnalyzing ? "Analyzing" : ""
         case .analyzing:
             if !viewModel.localSuggestionRects.isEmpty {
-                return viewModel.localSelectionMessage ?? "Chạm vào chủ thể muốn chụp"
+                return viewModel.localSelectionMessage ?? "Tap the subject to shoot"
             }
-            return "Đang phân tích"
+            return "Analyzing"
         case .targetPlaced:
             if viewModel.trackingQuality == .reacquiring || viewModel.trackingQuality == .lost {
-                return "Đang tìm lại chủ thể"
+                return "Reacquiring subject"
             }
-            return "Căn chấm vào vòng tròn"
+            return "Align dot into circle"
         case .alignmentPerfect:
             if viewModel.hasExecutedAutoZoomForSession && !viewModel.isAutoCaptureOnAlignEnabled {
-                return "Đã căn bố cục · Chạm chụp"
+                return "Framed · Tap to shoot"
             }
-            return "Đã khóa bố cục"
+            return "Composition locked"
         case .capturing:
-            return "Đang chụp…"
+            return "Capturing…"
         case .done:
-            return "Đã lưu ảnh"
+            return "Photo saved"
         }
     }
 }
@@ -133,7 +133,7 @@ public struct ZoomDebugOverlayView: View {
                             .font(.system(size: 9.0, weight: .regular, design: .monospaced))
                             .foregroundColor(.white.opacity(0.92))
                         Text(String(
-                            format: "Clutter: %.0f%%→%.0f%% · Rác: %d · Cuts: %d→%d",
+                            format: "Clutter: %.0f%%→%.0f%% · Clutter objs: %d · Cuts: %d→%d",
                             snap.clutterBefore * 100, snap.clutterAfter * 100,
                             snap.distractorBoxes.count, snap.partialEdgeCutsBefore, snap.partialEdgeCutsAfter
                         ))
@@ -163,7 +163,7 @@ public struct ZoomDebugOverlayView: View {
                     .padding(.top, 52)
                     .padding(.leading, 8)
                 } else {
-                    Text("ZOOM DEBUG ON · Bấm AI để phân tích")
+                    Text("ZOOM DEBUG ON · Tap AI to analyze")
                         .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
                         .foregroundColor(AlignTheme.studioInkPrimary)
                         .padding(.horizontal, 8)

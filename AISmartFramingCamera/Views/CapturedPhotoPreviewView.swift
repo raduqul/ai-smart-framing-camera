@@ -440,7 +440,7 @@ public struct CapturedPhotoPreviewView: View {
                     activeSmartEntityContactDraft = nil
                     if saved {
                         viewModel?.haptics.triggerSuccess()
-                        showPhotoQRToast("Đã lưu vào Danh bạ")
+                        showPhotoQRToast("Saved to Contacts")
                     }
                 }
             }
@@ -449,7 +449,7 @@ public struct CapturedPhotoPreviewView: View {
                     activeSmartEntityCalendarDraft = nil
                     if saved {
                         viewModel?.haptics.triggerSuccess()
-                        showPhotoQRToast("Đã thêm sự kiện vào Lịch")
+                        showPhotoQRToast("Added event to Calendar")
                     }
                 }
             }
@@ -590,7 +590,7 @@ public struct CapturedPhotoPreviewView: View {
                     .background(Circle().fill(Color.white.opacity(0.08)))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Đóng")
+            .accessibilityLabel("Close")
 
             Spacer()
 
@@ -612,7 +612,7 @@ public struct CapturedPhotoPreviewView: View {
                     .background(Circle().fill(Color.white.opacity(0.08)))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Thông số ảnh")
+            .accessibilityLabel("Photo Info")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -663,14 +663,14 @@ public struct CapturedPhotoPreviewView: View {
                         isSplitCompareMode = false
                     }
                 }) {
-                    Text("Hủy")
+                    Text("Cancel")
                         .font(.system(size: 15.0, weight: .regular))
                         .foregroundColor(Color.white.opacity(0.86))
                         .frame(minWidth: 44, minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Hủy chỉnh sửa")
+                .accessibilityLabel("Discard edits")
 
                 Spacer(minLength: 8)
 
@@ -687,7 +687,7 @@ public struct CapturedPhotoPreviewView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!canUndoDarkroom)
-                    .accessibilityLabel("Hoàn tác")
+                    .accessibilityLabel("Undo")
 
                     Button(action: { performRedo() }) {
                         StudioOpticalIconView(
@@ -700,7 +700,7 @@ public struct CapturedPhotoPreviewView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!canRedoDarkroom)
-                    .accessibilityLabel("Làm lại")
+                    .accessibilityLabel("Redo")
 
                     if activeMainTab != .crop {
                         Button(action: {
@@ -723,35 +723,35 @@ public struct CapturedPhotoPreviewView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(isSplitCompareMode ? "Tắt so sánh ảnh gốc" : "So sánh ảnh gốc")
+                        .accessibilityLabel(isSplitCompareMode ? "Exit compare" : "Compare original")
                     }
 
                     Menu {
                         Button(action: { isShowingInfoSheet = true }) {
-                            Label("Thông số & Biểu đồ RGB", systemImage: "info.circle")
+                            Label("Info & RGB Histogram", systemImage: "info.circle")
                         }
 
                         Button(action: { saveCurrentVersionToPhotos() }) {
-                            Label(hasSavedNewEnhancement ? "Đã lưu vào Ảnh" : "Lưu bản chỉnh vào Ảnh", systemImage: "square.and.arrow.down")
+                            Label(hasSavedNewEnhancement ? "Saved to Photos" : "Save Edit to Photos", systemImage: "square.and.arrow.down")
                         }
 
                         Button(action: { prepareAndPresentShareSheet() }) {
-                            Label("Chia sẻ ảnh", systemImage: "square.and.arrow.up")
+                            Label("Share Photo", systemImage: "square.and.arrow.up")
                         }
                         .disabled(isPreparingShare || isDevelopingPreview)
 
                         Button(action: { isShowingSaveRecipeSheet = true }) {
-                            Label("Lưu thành Công thức mới", systemImage: "plus.square.on.square")
+                            Label("Save as New Recipe", systemImage: "plus.square.on.square")
                         }
 
                         Button(action: { toggleAIFullColorEnhancement() }) {
-                            Label(editState.isAIEnhanced ? "Tắt AI Tự động" : "Chạy AI Tự động (Gemini)", systemImage: "wand.and.stars")
+                            Label(editState.isAIEnhanced ? "Turn Off Auto AI" : "Run Auto AI (Gemini)", systemImage: "wand.and.stars")
                         }
 
                         if hasModifiedSinceOpen {
                             Divider()
                             Button(role: .destructive, action: { resetToOriginalPhoto() }) {
-                                Label("Đặt lại toàn bộ ảnh gốc", systemImage: "arrow.counterclockwise")
+                                Label("Reset to Original", systemImage: "arrow.counterclockwise")
                             }
                         }
                     } label: {
@@ -787,7 +787,7 @@ public struct CapturedPhotoPreviewView: View {
                 }
                 .buttonStyle(.plain)
                 .frame(minHeight: 44)
-                .accessibilityLabel("Hoàn tất chỉnh sửa")
+                .accessibilityLabel("Done editing")
             }
             .padding(.horizontal, 16)
 
@@ -841,7 +841,7 @@ public struct CapturedPhotoPreviewView: View {
                             ProgressView()
                                 .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                 .scaleEffect(0.75)
-                            Text("ĐANG XỬ LÝ...")
+                            Text("PROCESSING...")
                                 .font(.system(size: 10.5, weight: .bold, design: .monospaced))
                                 .tracking(0.6)
                                 .foregroundColor(.white)
@@ -860,7 +860,7 @@ public struct CapturedPhotoPreviewView: View {
                             ProgressView()
                                 .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                 .scaleEffect(0.68)
-                            Text("Đang làm nét")
+                            Text("Sharpening")
                                 .font(.system(size: 11.5, weight: .medium, design: .default))
                                 .foregroundColor(Color.white.opacity(0.90))
                         }
@@ -962,7 +962,7 @@ public struct CapturedPhotoPreviewView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(isScanningPhotoText)
-                            .accessibilityLabel("Nhận diện và sao chép chữ trong ảnh")
+                            .accessibilityLabel("Detect and copy text in photo")
                             .padding(.trailing, 14)
                             .padding(.bottom, 12)
                         }
@@ -1118,7 +1118,7 @@ public struct CapturedPhotoPreviewView: View {
                                     resetZoomAndPan()
                                 }
                             }) {
-                                Text(String(format: "%.1fx · Đặt lại", zoomScale))
+                                Text(String(format: "%.1fx · Reset", zoomScale))
                                     .font(.system(size: 11, weight: .semibold, design: .monospaced))
                                     .foregroundColor(.white)
                                     .padding(.horizontal, 10)
@@ -1511,7 +1511,7 @@ public struct CapturedPhotoPreviewView: View {
                                     .offset(x: 4, y: -2)
                             }
                         }
-                        Text("Chỉnh ảnh")
+                        Text("Edit")
                             .font(.system(size: 10.5, weight: .medium, design: .rounded))
                     }
                     .foregroundColor(AlignTheme.studioInkPrimary)
@@ -1535,7 +1535,7 @@ public struct CapturedPhotoPreviewView: View {
                             strokeScale: 1.1
                         )
                     }
-                    Text(hasSavedNewEnhancement ? "Đã lưu" : (item.saveFormat == .dng ? "Lưu RAW" : "Lưu ảnh"))
+                    Text(hasSavedNewEnhancement ? "Saved" : (item.saveFormat == .dng ? "Save RAW" : "Save Photo"))
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
                 }
                 .foregroundColor(hasSavedNewEnhancement ? .white : .black)
@@ -1566,7 +1566,7 @@ public struct CapturedPhotoPreviewView: View {
                             ProgressView()
                                 .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                 .scaleEffect(0.75)
-                            Text("Chuẩn bị...")
+                            Text("Preparing...")
                                 .font(.system(size: 10.0, weight: .medium, design: .rounded))
                         }
                         .foregroundColor(.white.opacity(0.80))
@@ -1588,7 +1588,7 @@ public struct CapturedPhotoPreviewView: View {
     private var shareIconLabel: some View {
         VStack(spacing: 3) {
             StudioOpticalIconView(.share, size: 19, color: AlignTheme.studioInkPrimary)
-            Text("Chia sẻ")
+            Text("Share")
                 .font(.system(size: 10.5, weight: .medium, design: .rounded))
         }
         .foregroundColor(AlignTheme.studioInkPrimary)
@@ -1602,11 +1602,11 @@ public struct CapturedPhotoPreviewView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text("BIỂU ĐỒ QUANG PHỔ RGB")
+                            Text("RGB HISTOGRAM")
                                 .font(.system(size: 11, weight: .bold, design: .rounded))
                                 .foregroundColor(.white.opacity(0.6))
                             Spacer()
-                            Text("Sáng TB \(Int(round(histogramSnapshot.meanLuminance * 100)))%")
+                            Text("Avg Luma \(Int(round(histogramSnapshot.meanLuminance * 100)))%")
                                 .font(.system(size: 11, weight: .semibold, design: .monospaced))
                                 .foregroundColor(.white.opacity(0.75))
                         }
@@ -1615,9 +1615,9 @@ public struct CapturedPhotoPreviewView: View {
                             .frame(height: 82)
 
                         HStack {
-                            Text("Vùng tối sâu: \(String(format: "%.1f%%", histogramSnapshot.shadowClipPercent))")
+                            Text("Shadow Clip: \(String(format: "%.1f%%", histogramSnapshot.shadowClipPercent))")
                             Spacer()
-                            Text("Cháy sáng: \(String(format: "%.1f%%", histogramSnapshot.highlightClipPercent))")
+                            Text("Highlight Clip: \(String(format: "%.1f%%", histogramSnapshot.highlightClipPercent))")
                                 .foregroundColor(histogramSnapshot.highlightClipPercent > 3.5 ? AlignTheme.studioWarmNotice : .white.opacity(0.55))
                         }
                         .font(.system(size: 11, weight: .medium, design: .monospaced))
@@ -1630,27 +1630,27 @@ public struct CapturedPhotoPreviewView: View {
                     )
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("THÔNG SỐ QUANG HỌC")
+                        Text("OPTICAL SPECS")
                             .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(.white.opacity(0.6))
 
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                            infoStatCell(label: "Độ phân giải", value: "\(currentFullResCGImage.width) × \(currentFullResCGImage.height) (\(megapixelsString))")
-                            infoStatCell(label: "Định dạng & Dung lượng", value: "\(formatBadgeTitle) · \(estimatedFileSizeString)")
-                            infoStatCell(label: "Tiêu cự & Khẩu độ", value: "\(focalLengthDisplayString) · f/1.8")
-                            infoStatCell(label: "Phơi sáng", value: "\(formattedShutterSpeed) · ISO \(Int(round(max(25, item.iso))))")
-                            infoStatCell(label: "Bối cảnh AI", value: item.sceneType.rawValue)
-                            infoStatCell(label: "Bố cục & Điểm", value: "\(item.compositionRule.rawValue) (\(Int(round(item.alignmentScore * 100)))%)")
-                            infoStatCell(label: "Phiên bản SDK", value: IOSCapabilityTier.current.displayLabel)
+                            infoStatCell(label: "Resolution", value: "\(currentFullResCGImage.width) × \(currentFullResCGImage.height) (\(megapixelsString))")
+                            infoStatCell(label: "Format & Size", value: "\(formatBadgeTitle) · \(estimatedFileSizeString)")
+                            infoStatCell(label: "Lens & Aperture", value: "\(focalLengthDisplayString) · f/1.8")
+                            infoStatCell(label: "Exposure", value: "\(formattedShutterSpeed) · ISO \(Int(round(max(25, item.iso))))")
+                            infoStatCell(label: "AI Scene", value: item.sceneType.rawValue)
+                            infoStatCell(label: "Composition & Score", value: "\(item.compositionRule.rawValue) (\(Int(round(item.alignmentScore * 100)))%)")
+                            infoStatCell(label: "SDK Version", value: IOSCapabilityTier.current.displayLabel)
                             if let smudge = lensSmudgeConfidence {
                                 infoStatCell(
-                                    label: "Ống kính (iOS 26 Vision)",
+                                    label: "Lens (iOS 26 Vision)",
                                     value: smudge >= 0.75
-                                        ? "Có vết mờ (\(Int(round(smudge * 100)))%)"
-                                        : "Trong trẻo (\(Int(round((1.0 - smudge) * 100)))%)"
+                                        ? "Smudge detected (\(Int(round(smudge * 100)))%)"
+                                        : "Clean (\(Int(round((1.0 - smudge) * 100)))%)"
                                 )
                             } else if let neuralSummary = cachedNeuralColorProfile?.engineSummary {
-                                infoStatCell(label: "AI Cân màu", value: neuralSummary)
+                                infoStatCell(label: "AI Color Balance", value: neuralSummary)
                             }
                         }
                     }
@@ -1658,7 +1658,7 @@ public struct CapturedPhotoPreviewView: View {
                 .padding(18)
             }
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle("Thông số ảnh")
+            .navigationTitle("Photo Info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
@@ -2285,7 +2285,7 @@ public struct CapturedPhotoPreviewView: View {
                     lastPanOffset = clamped
                 }
         )
-        .accessibilityLabel("Bản đồ vùng đang phóng to \(String(format: "%.1f", zoomScale)) lần")
+        .accessibilityLabel("Zoom overview \(String(format: "%.1f", zoomScale))x")
     }
 
     // MARK: - 8. Zoom & Pan Helpers
@@ -2369,7 +2369,7 @@ public struct CapturedPhotoPreviewView: View {
             }
             let remaining = 5 - touchTracker.tapCount
             UISelectionFeedbackGenerator().selectionChanged()
-            showPhotoQRToast("Chạm thêm \(remaining) lần để bật/tắt Khung Master")
+            showPhotoQRToast("Tap \(remaining) more times to toggle Master Frame")
         default:
             touchTracker.cancelPendingMultiTap()
             guard fiveTapAllowed else { return }
@@ -2380,7 +2380,7 @@ public struct CapturedPhotoPreviewView: View {
     private func toggleMasterFrameViaFiveTap() {
         if item.saveFormat == .dng {
             viewModel?.haptics.triggerError()
-            showPhotoQRToast("Ảnh RAW DNG không hỗ trợ gắn Khung Master")
+            showPhotoQRToast("RAW DNG does not support Master Frame")
             return
         }
 
@@ -2405,7 +2405,7 @@ public struct CapturedPhotoPreviewView: View {
         let impact = UIImpactFeedbackGenerator(style: .medium)
         impact.prepare()
         impact.impactOccurred()
-        showPhotoQRToast(turningOn ? "Đã bật Khung Master" : "Đã tắt Khung Master")
+        showPhotoQRToast(turningOn ? "Master Frame On" : "Master Frame Off")
     }
 
     private func handleDoubleTap(at location: CGPoint, in size: CGSize) {
@@ -2580,7 +2580,7 @@ public struct CapturedPhotoPreviewView: View {
                     withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
                         isTextSelectionMode = true
                     }
-                    showPhotoQRToast("Đã nhận diện \(textDoc.lines.count) dòng chữ · Kéo để chọn")
+                    showPhotoQRToast("Detected \(textDoc.lines.count) lines of text · Drag to select")
                 } else if canFallbackPeekOriginal && touchTracker.isTouchDown {
                     isHoldingLiftFinger = false
                     withAnimation(.easeInOut(duration: 0.14)) {
@@ -2589,7 +2589,7 @@ public struct CapturedPhotoPreviewView: View {
                 } else {
                     isHoldingLiftFinger = false
                     dismissLiftedTarget()
-                    showPhotoQRToast("Nhấn giữ lên mã QR, vật thể hoặc chữ để chọn")
+                    showPhotoQRToast("Long-press a QR code, subject, or text to select")
                 }
             }
         }
@@ -2671,7 +2671,7 @@ public struct CapturedPhotoPreviewView: View {
                 } else {
                     UIPasteboard.general.image = cutout
                 }
-                showPhotoQRToast("Đã sao chép vật thể tách nền PNG")
+                showPhotoQRToast("Copied cutout PNG")
             }
         }
     }
@@ -2681,7 +2681,7 @@ public struct CapturedPhotoPreviewView: View {
         Task { @MainActor in
             let pngData = await Task.detached(priority: .userInitiated) { cutout.pngData() }.value
             guard let pngData else {
-                showPhotoQRToast("Không thể xuất ảnh tách nền PNG")
+                showPhotoQRToast("Could not export cutout PNG")
                 return
             }
             var status = PHPhotoLibrary.authorizationStatus(for: .addOnly)
@@ -2689,7 +2689,7 @@ public struct CapturedPhotoPreviewView: View {
                 status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
             }
             guard status == .authorized || status == .limited else {
-                showPhotoQRToast("Cần cấp quyền Ảnh trong Cài đặt để lưu")
+                showPhotoQRToast("Grant Photos access in Settings to save")
                 return
             }
             do {
@@ -2698,9 +2698,9 @@ public struct CapturedPhotoPreviewView: View {
                     req.addResource(with: .photo, data: pngData, options: nil)
                 }
                 viewModel?.haptics.triggerSuccess()
-                showPhotoQRToast("Đã lưu vật thể tách nền vào Ảnh")
+                showPhotoQRToast("Saved cutout to Photos")
             } catch {
-                showPhotoQRToast("Không thể lưu ảnh tách nền lúc này")
+                showPhotoQRToast("Could not save cutout right now")
             }
         }
     }
@@ -2724,7 +2724,7 @@ public struct CapturedPhotoPreviewView: View {
                     liftedSubjectShareURL = url
                     isShowingLiftedSubjectShareSheet = true
                 } else {
-                    showPhotoQRToast("Không thể chuẩn bị tệp chia sẻ")
+                    showPhotoQRToast("Could not prepare share file")
                 }
             }
         }
@@ -2758,7 +2758,7 @@ public struct CapturedPhotoPreviewView: View {
         // Instant 0ms cache hit if this exact photo state was already scanned
         if let cached = textSessionCache.document(for: fingerprint) {
             guard !cached.isEmpty else {
-                showPhotoQRToast("Không tìm thấy văn bản trong ảnh")
+                showPhotoQRToast("No text found in photo")
                 return
             }
             recognizedTextDocument = cached
@@ -2793,7 +2793,7 @@ public struct CapturedPhotoPreviewView: View {
             await MainActor.run {
                 isScanningPhotoText = false
                 guard !doc.isEmpty else {
-                    showPhotoQRToast("Không tìm thấy văn bản trong ảnh")
+                    showPhotoQRToast("No text found in photo")
                     return
                 }
                 recognizedTextDocument = doc
@@ -2807,7 +2807,7 @@ public struct CapturedPhotoPreviewView: View {
                 withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
                     isTextSelectionMode = true
                 }
-                showPhotoQRToast("Đã nhận diện \(doc.lines.count) dòng chữ · Chạm hoặc kéo để chọn")
+                showPhotoQRToast("Detected \(doc.lines.count) lines of text · Tap or drag to select")
             }
         }
     }
@@ -2838,14 +2838,14 @@ public struct CapturedPhotoPreviewView: View {
         guard !text.isEmpty else { return }
         UIPasteboard.general.string = text
         viewModel?.haptics.triggerSuccess()
-        showPhotoQRToast("Đã sao chép \(range.wordCount) từ")
+        showPhotoQRToast("Copied \(range.wordCount) words")
     }
 
     private func copyAllPhotoText() {
         guard let doc = recognizedTextDocument, !doc.fullText.isEmpty else { return }
         UIPasteboard.general.string = doc.fullText
         viewModel?.haptics.triggerSuccess()
-        showPhotoQRToast("Đã sao chép toàn bộ \(doc.lines.count) dòng chữ")
+        showPhotoQRToast("Copied all \(doc.lines.count) lines of text")
     }
 
     private func toggleSelectAllPhotoText() {
@@ -2936,7 +2936,7 @@ public struct CapturedPhotoPreviewView: View {
         refreshHistogramAsync(for: cachedMiniMapUIImage.cgImage ?? result.sharpenedImage)
         if showToast {
             viewModel?.haptics.triggerLight()
-            showPhotoQRToast("Đã làm nét ảnh", neutralIcon: true)
+            showPhotoQRToast("Photo sharpened", neutralIcon: true)
         }
     }
 
@@ -3060,7 +3060,7 @@ public struct CapturedPhotoPreviewView: View {
                             cropRectPx: prepared.job.plan.cropRectPx,
                             targetPhotoSize: prepared.fullBaseSize,
                             patchImage: comp.patchImage,
-                            promptSummary: isErase ? "Xóa vật thể" : promptSnapshot,
+                            promptSummary: isErase ? "Erase object" : promptSnapshot,
                             modelUsed: "\(resp.provider.shortBadge)/\(resp.modelUsed)",
                             ringNCC: comp.diagnostics.ringNCC
                         )
@@ -3245,7 +3245,7 @@ public struct CapturedPhotoPreviewView: View {
         rebuildCoordinatorBaseAndRenderPreview()
 
         viewModel?.haptics.triggerLight()
-        showPhotoQRToast(isErase ? "Đã xóa vật thể" : "Đã sửa ảnh AI", neutralIcon: true)
+        showPhotoQRToast(isErase ? "Object erased" : "AI edit applied", neutralIcon: true)
     }
 
     private func clearMaskDustOverlay() {
@@ -4678,15 +4678,15 @@ private struct LiftedSubjectActionPopoverBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            actionSegment(title: "Sao chép", icon: "doc.on.doc", action: onCopy)
+            actionSegment(title: "Copy", icon: "doc.on.doc", action: onCopy)
 
             dividerBar
 
-            actionSegment(title: "Lưu PNG", icon: "square.and.arrow.down", action: onSavePNG)
+            actionSegment(title: "Save PNG", icon: "square.and.arrow.down", action: onSavePNG)
 
             dividerBar
 
-            actionSegment(title: "Chia sẻ", icon: "square.and.arrow.up", action: onShare)
+            actionSegment(title: "Share", icon: "square.and.arrow.up", action: onShare)
 
             dividerBar
 
@@ -4698,7 +4698,7 @@ private struct LiftedSubjectActionPopoverBar: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Đóng tách nền")
+            .accessibilityLabel("Close cutout")
         }
         .background(StudioGlassCapsule(tintOpacity: 0.84, borderOpacity: 0.20))
         .shadow(color: Color.black.opacity(0.42), radius: 12, y: 5)

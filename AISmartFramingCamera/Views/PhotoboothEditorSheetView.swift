@@ -5,9 +5,9 @@ import AVKit
 import AVFoundation
 
 private enum PhotoboothFocusedDrawer: String, CaseIterable, Identifiable, Equatable {
-    case select = "Chọn ảnh"
+    case select = "Select Photos"
     case frames = "Khung"
-    case colorBackdrop = "Màu & Nền"
+    case colorBackdrop = "Color & BG"
     case stickers = "Sticker"
 
     var id: String { rawValue }
@@ -15,16 +15,16 @@ private enum PhotoboothFocusedDrawer: String, CaseIterable, Identifiable, Equata
 
 private enum PhotoboothFrameSubTab: String, CaseIterable, Identifiable {
     case frames = "Khung"
-    case layout = "Bố cục"
+    case layout = "Layout"
     case captionQR = "Chữ & QR"
 
     var id: String { rawValue }
 }
 
 private enum PhotoboothColorSubTab: String, CaseIterable, Identifiable {
-    case colorLook = "Màu ảnh"
-    case backdrop = "Phông nền"
-    case aiPortrait = "Chân dung AI"
+    case colorLook = "Color Look"
+    case backdrop = "Backdrop"
+    case aiPortrait = "AI Portrait"
 
     var id: String { rawValue }
 }
@@ -196,23 +196,23 @@ public struct PhotoboothEditorSheetView: View {
             .toolbar(.hidden, for: .navigationBar)
             .preferredColorScheme(.dark)
             .confirmationDialog(
-                "Khung ảnh #\(selectedSlotForAction.map { $0 + 1 } ?? 1)",
+                "Slot #\(selectedSlotForAction.map { $0 + 1 } ?? 1)",
                 isPresented: $showSlotActionDialog,
                 titleVisibility: .visible
             ) {
                 if let idx = selectedSlotForAction {
-                    Button("Chụp lại khung này") {
+                    Button("Retake This Slot") {
                         viewModel.retakePhotoboothSlot(idx)
                         dismiss()
                     }
-                    Button("Chọn ảnh khác từ Thư viện") {
+                    Button("Choose Another from Library") {
                         showReplacePhotoPicker = true
                     }
-                    Button("Lật gương ngang") {
+                    Button("Flip Horizontally") {
                         viewModel.toggleMirrorPhotoboothSlot(at: idx)
                         baseStripRevision &+= 1
                     }
-                    Button("Đổi phông nền khung này") {
+                    Button("Change Slot Backdrop") {
                         focusedSlotIndex = idx
                         applyBackdropToAllSlots = false
                         colorSubTab = .backdrop
@@ -222,9 +222,9 @@ public struct PhotoboothEditorSheetView: View {
                         }
                     }
                     if idx < viewModel.photoboothSlots.count, let slot = viewModel.photoboothSlots[idx] {
-                        Button("Tách chủ thể làm Sticker") {
+                        Button("Cut Out Subject as Sticker") {
                             Task {
-                                if let created = await assetManager.createCutoutStickerFromPhoto(slot.displayImage, title: "Tự tách #\(idx + 1)") {
+                                if let created = await assetManager.createCutoutStickerFromPhoto(slot.displayImage, title: "Cutout #\(idx + 1)") {
                                     placeSticker(created)
                                     withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
                                         resetStripZoom()
@@ -235,12 +235,12 @@ public struct PhotoboothEditorSheetView: View {
                             }
                         }
                         if slot.aiStyledImage != nil {
-                            Button(slot.isAIStyleActive ? "Dùng lại ảnh gốc" : "Bật ảnh chân dung AI") {
+                            Button(slot.isAIStyleActive ? "Restore Original Photo" : "Apply AI Portrait") {
                                 toggleSlotAIStyle(idx)
                             }
                         }
                     }
-                    Button("Hủy", role: .cancel) {}
+                    Button("Cancel", role: .cancel) {}
                 }
             }
             .compatibleSingleImagePicker(
@@ -324,15 +324,15 @@ public struct PhotoboothEditorSheetView: View {
                 .presentationDetents([.medium])
                 .presentationDragIndicator(.visible)
             }
-            .alert("Chụp lượt mới?", isPresented: $showResetSessionAlert) {
-                Button("Xóa & chụp mới", role: .destructive) {
+            .alert("Start a new session?", isPresented: $showResetSessionAlert) {
+                Button("Clear & Restart", role: .destructive) {
                     viewModel.resetPhotoboothSession()
                     viewModel.isShowingPhotoboothEditor = false
                     dismiss()
                 }
-                Button("Hủy", role: .cancel) {}
+                Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Các ảnh trong phiên chụp hiện tại sẽ được xóa để bắt đầu lượt mới.")
+                Text("Photos in the current session will be cleared to start fresh.")
             }
             .sheet(isPresented: $showSlotCropAdjuster) {
                 slotCropEditorSheet
@@ -434,10 +434,10 @@ public struct PhotoboothEditorSheetView: View {
     }
 
     private var busyOverlayText: String {
-        if isSavingStrip { return "Đang lưu ảnh 300 DPI..." }
-        if isApplyingBackdrop { return "Đang tách nền studio..." }
-        if isStylizingSlots { return "Đang áp dụng phong cách..." }
-        return "Đang xử lý tài nguyên..."
+        if isSavingStrip { return "Saving 300 DPI strip..." }
+        if isApplyingBackdrop { return "Applying studio backdrop..." }
+        if isStylizingSlots { return "Applying style..." }
+        return "Processing assets..."
     }
 
     // MARK: - 1. Calm 3-Zone Top Header Bar
@@ -447,10 +447,10 @@ public struct PhotoboothEditorSheetView: View {
         let frame = viewModel.photoboothStripConfig.frameStyle
         let headerTitle: String = {
             if activeDrawer == .select {
-                return "Chọn ảnh (\(viewModel.photoboothFilledCount)/\(layout.slotCount))"
+                return "Select Photos (\(viewModel.photoboothFilledCount)/\(layout.slotCount))"
             }
             if viewModel.photoboothStripConfig.customBackgroundHex != nil {
-                return "\(layout.shortBadge) · Khớp màu ảnh"
+                return "\(layout.shortBadge) · Match Colors"
             }
             return "\(layout.shortBadge) · \(frame.displayName)"
         }()
@@ -481,7 +481,7 @@ public struct PhotoboothEditorSheetView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Đóng màn hình Photobooth")
+                .accessibilityLabel("Close Photobooth")
 
                 Spacer(minLength: 4)
 
@@ -489,7 +489,7 @@ public struct PhotoboothEditorSheetView: View {
                     Button(action: {
                         prepareShareStrip()
                     }) {
-                        Label("Chia sẻ ảnh", systemImage: "square.and.arrow.up")
+                        Label("Share Photo", systemImage: "square.and.arrow.up")
                     }
                     .disabled(viewModel.photoboothFilledCount == 0)
 
@@ -498,7 +498,7 @@ public struct PhotoboothEditorSheetView: View {
                     Button(role: .destructive, action: {
                         showResetSessionAlert = true
                     }) {
-                        Label("Chụp lượt mới", systemImage: "arrow.counterclockwise")
+                        Label("New Session", systemImage: "arrow.counterclockwise")
                     }
                 } label: {
                     Image(systemName: "ellipsis")
@@ -513,7 +513,7 @@ public struct PhotoboothEditorSheetView: View {
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
-                .accessibilityLabel("Thêm tùy chọn")
+                .accessibilityLabel("More options")
 
                 Button(action: {
                     HapticFeedbackService.shared.triggerSelectionChange()
@@ -524,7 +524,7 @@ public struct PhotoboothEditorSheetView: View {
                             Image(systemName: "checkmark")
                                 .font(.system(size: 11.5, weight: .bold))
                         }
-                        Text(justSavedStrip ? "Đã lưu" : "Lưu")
+                        Text(justSavedStrip ? "Saved" : "Save")
                             .font(.system(size: 13, weight: .semibold, design: .rounded))
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
@@ -542,17 +542,17 @@ public struct PhotoboothEditorSheetView: View {
                 .buttonStyle(.plain)
                 .disabled(isSavingStrip || viewModel.photoboothFilledCount == 0)
                 .confirmationDialog(
-                    "Chọn kiểu lưu",
+                    "Save Options",
                     isPresented: $showSaveChoiceDialog,
                     titleVisibility: .visible
                 ) {
-                    Button("Lưu ảnh") {
+                    Button("Save Photo") {
                         saveStrip()
                     }
-                    Button("Lưu để in máy in màu") {
+                    Button("Save Print Sheet") {
                         openColorPrintSheet()
                     }
-                    Button("Hủy", role: .cancel) {}
+                    Button("Cancel", role: .cancel) {}
                 }
             }
         }
@@ -687,7 +687,7 @@ public struct PhotoboothEditorSheetView: View {
                             HStack(spacing: 6) {
                                 Text(String(format: "%.1fx", stripZoomScale))
                                     .font(.system(size: 11.5, weight: .bold, design: .monospaced))
-                                Text("Thu gọn")
+                                Text("Collapse")
                                     .font(.system(size: 12, weight: .medium, design: .rounded))
                             }
                             .foregroundColor(AlignTheme.studioInkPrimary)
@@ -764,7 +764,7 @@ public struct PhotoboothEditorSheetView: View {
 
     private var calmBottomActionBar: some View {
         HStack(spacing: 0) {
-            bottomBarItem(icon: "photo.stack", title: "Chọn ảnh") {
+            bottomBarItem(icon: "photo.stack", title: "Select Photos") {
                 HapticFeedbackService.shared.triggerSelectionChange()
                 withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
                     resetStripZoom()
@@ -779,7 +779,7 @@ public struct PhotoboothEditorSheetView: View {
                 }
             }
 
-            bottomBarItem(icon: "circle.lefthalf.filled", title: "Màu & Nền") {
+            bottomBarItem(icon: "circle.lefthalf.filled", title: "Color & BG") {
                 HapticFeedbackService.shared.triggerSelectionChange()
                 withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
                     resetStripZoom()
@@ -846,7 +846,7 @@ public struct PhotoboothEditorSheetView: View {
             VStack(spacing: 0) {
                 ZStack {
                     VStack(spacing: 1) {
-                        Text("Chọn ảnh (\(filled)/\(totalSlots))")
+                        Text("Select Photos (\(filled)/\(totalSlots))")
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkPrimary)
                             .lineLimit(1)
@@ -897,7 +897,7 @@ public struct PhotoboothEditorSheetView: View {
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Quay lại camera Photobooth")
+                        .accessibilityLabel("Back to Photobooth camera")
 
                         Spacer(minLength: 4)
 
@@ -907,7 +907,7 @@ public struct PhotoboothEditorSheetView: View {
                                 activeDrawer = nil
                             }
                         }) {
-                            Text("Tiếp tục")
+                            Text("Continue")
                                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                                 .lineLimit(1)
                                 .fixedSize(horizontal: true, vertical: false)
@@ -934,7 +934,7 @@ public struct PhotoboothEditorSheetView: View {
                     .padding(.horizontal, 16)
 
                 HStack(spacing: 0) {
-                    Text("Ô #\(safeFocusedIdx + 1)")
+                    Text("Slot #\(safeFocusedIdx + 1)")
                         .font(.system(size: 12, weight: .semibold, design: .monospaced))
                         .foregroundColor(AlignTheme.studioInkPrimary)
                         .lineLimit(1)
@@ -972,7 +972,7 @@ public struct PhotoboothEditorSheetView: View {
                                 HStack(spacing: 4) {
                                     Image(systemName: "crop")
                                         .font(.system(size: 11, weight: .medium))
-                                    Text("Căn")
+                                    Text("Crop")
                                         .font(.system(size: 12, weight: .medium, design: .rounded))
                                         .lineLimit(1)
                                         .fixedSize(horizontal: true, vertical: false)
@@ -991,7 +991,7 @@ public struct PhotoboothEditorSheetView: View {
                                 HStack(spacing: 4) {
                                     Image(systemName: "camera")
                                         .font(.system(size: 11, weight: .medium))
-                                    Text("Chụp lại")
+                                    Text("Retake")
                                         .font(.system(size: 12, weight: .medium, design: .rounded))
                                         .lineLimit(1)
                                         .fixedSize(horizontal: true, vertical: false)
@@ -1017,7 +1017,7 @@ public struct PhotoboothEditorSheetView: View {
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("Bỏ ảnh khỏi ô #\(safeFocusedIdx + 1)")
+                            .accessibilityLabel("Remove photo from slot #\(safeFocusedIdx + 1)")
                         }
                     } else {
                         Button(action: {
@@ -1027,7 +1027,7 @@ public struct PhotoboothEditorSheetView: View {
                             HStack(spacing: 5) {
                                 Image(systemName: "camera")
                                     .font(.system(size: 12, weight: .medium))
-                                Text("Chụp thêm ô #\(safeFocusedIdx + 1)")
+                                Text("Shoot slot #\(safeFocusedIdx + 1)")
                                     .font(.system(size: 12, weight: .medium, design: .rounded))
                                     .lineLimit(1)
                                     .fixedSize(horizontal: true, vertical: false)
@@ -1045,7 +1045,7 @@ public struct PhotoboothEditorSheetView: View {
 
                 VStack(spacing: 8) {
                     HStack(spacing: 6) {
-                        Text("Kho ảnh (\(takes.count))")
+                        Text("Takes (\(takes.count))")
                             .font(.system(size: 12.5, weight: .semibold, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkSecondary)
                             .lineLimit(1)
@@ -1065,7 +1065,7 @@ public struct PhotoboothEditorSheetView: View {
                                     Image(systemName: "wand.and.stars")
                                         .font(.system(size: 11, weight: .medium))
                                 }
-                                Text("Tự chọn")
+                                Text("Auto Pick")
                                     .font(.system(size: 11.5, weight: .medium, design: .rounded))
                                     .lineLimit(1)
                                     .fixedSize(horizontal: true, vertical: false)
@@ -1088,7 +1088,7 @@ public struct PhotoboothEditorSheetView: View {
                             HStack(spacing: 4) {
                                 Image(systemName: "plus")
                                     .font(.system(size: 10.5, weight: .semibold))
-                                Text("Thêm")
+                                Text("Add")
                                     .font(.system(size: 11.5, weight: .medium, design: .rounded))
                                     .lineLimit(1)
                                     .fixedSize(horizontal: true, vertical: false)
@@ -1107,7 +1107,7 @@ public struct PhotoboothEditorSheetView: View {
                                 viewModel.clearPhotoboothSelection()
                                 focusedSlotIndex = 0
                             }) {
-                                Text("Xóa")
+                                Text("Delete")
                                     .font(.system(size: 11.5, weight: .medium, design: .rounded))
                                     .lineLimit(1)
                                     .fixedSize(horizontal: true, vertical: false)
@@ -1124,10 +1124,10 @@ public struct PhotoboothEditorSheetView: View {
 
                     if takes.isEmpty {
                         VStack(spacing: 8) {
-                            Text("Chưa có ảnh nào trong phiên chụp.")
+                            Text("No photos in this session yet.")
                                 .font(.system(size: 13, weight: .medium, design: .rounded))
                                 .foregroundColor(AlignTheme.studioInkSecondary)
-                            Text("Bấm Chụp thêm hoặc chọn ảnh từ Thư viện.")
+                            Text("Tap Shoot More or pick photos from Library.")
                                 .font(.system(size: 12, weight: .regular, design: .rounded))
                                 .foregroundColor(AlignTheme.studioInkTertiary)
                         }
@@ -1284,7 +1284,7 @@ public struct PhotoboothEditorSheetView: View {
                 if let slot {
                     slotCropSlidersRow(slot: slot, slotIndex: safeIdx)
                 } else {
-                    Text("Chưa có ảnh trong ô #\(safeIdx + 1).")
+                    Text("No photo in slot #\(safeIdx + 1).")
                         .font(.system(size: 13, weight: .regular, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                 }
@@ -1292,7 +1292,7 @@ public struct PhotoboothEditorSheetView: View {
             }
             .padding(16)
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle("Căn khung ô #\(safeIdx + 1)")
+            .navigationTitle("Adjust Slot #\(safeIdx + 1)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
@@ -1369,7 +1369,7 @@ public struct PhotoboothEditorSheetView: View {
 
         return VStack(spacing: 6) {
             HStack(spacing: 10) {
-                Text("Thu phóng")
+                Text("Zoom")
                     .font(.system(size: 11, weight: .medium, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .frame(width: 58, alignment: .leading)
@@ -1389,14 +1389,14 @@ public struct PhotoboothEditorSheetView: View {
                 Slider(value: offsetXBinding, in: -1.0...1.0)
                     .tint(AlignTheme.studioInkPrimary)
 
-                Text("Dọc")
+                Text("Vertical")
                     .font(.system(size: 11, weight: .medium, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .frame(width: 28, alignment: .leading)
                 Slider(value: offsetYBinding, in: -1.0...1.0)
                     .tint(AlignTheme.studioInkPrimary)
 
-                Button("Đặt lại") {
+                Button("Reset") {
                     viewModel.updatePhotoboothSlotCrop(at: slotIndex, offsetX: 0, offsetY: 0, zoomScale: 1.0)
                 }
                 .font(.system(size: 11, weight: .medium, design: .rounded))
@@ -1517,16 +1517,16 @@ public struct PhotoboothEditorSheetView: View {
         .buttonStyle(.plain)
         .contextMenu {
             ForEach(0..<viewModel.photoboothStripConfig.layout.slotCount, id: \.self) { idx in
-                Button("Đặt vào ô #\(idx + 1)") {
+                Button("Place in Slot #\(idx + 1)") {
                     hasUserEditedSelection = true
                     viewModel.assignTakeToPhotoboothSlot(takeID: take.id, slotIndex: idx)
                     focusedSlotIndex = idx
                 }
             }
-            Button("Lật gương ngang") {
+            Button("Flip Horizontally") {
                 viewModel.updatePhotoboothTake(take.id) { $0.isMirrored.toggle() }
             }
-            Button("Xóa ảnh này khỏi kho", role: .destructive) {
+            Button("Delete from Takes", role: .destructive) {
                 viewModel.removePhotoboothTake(take.id)
             }
         }
@@ -1637,7 +1637,7 @@ public struct PhotoboothEditorSheetView: View {
                                                     lineWidth: isOutfitMatched ? 1.6 : 0.5
                                                 )
                                         )
-                                    Text("Khớp màu")
+                                    Text("Match Color")
                                         .font(.system(size: 10.5, weight: isOutfitMatched ? .semibold : .regular, design: .rounded))
                                         .foregroundColor(isOutfitMatched ? AlignTheme.studioInkPrimary : AlignTheme.studioInkSecondary)
                                         .lineLimit(1)
@@ -1665,7 +1665,7 @@ public struct PhotoboothEditorSheetView: View {
                                             RoundedRectangle(cornerRadius: 8, style: .continuous)
                                                 .stroke(AlignTheme.studioHairlineSubtle, lineWidth: 0.5)
                                         )
-                                    Text("Tạo AI")
+                                    Text("AI Gen")
                                         .font(.system(size: 10.5, weight: .regular, design: .rounded))
                                         .foregroundColor(AlignTheme.studioInkSecondary)
                                         .lineLimit(1)
@@ -1728,7 +1728,7 @@ public struct PhotoboothEditorSheetView: View {
                                         Text(lay.shortBadge)
                                             .font(.system(size: 12.5, weight: isSel ? .semibold : .medium, design: .rounded))
                                             .foregroundColor(AlignTheme.studioInkPrimary)
-                                        Text("\(lay.slotCount) ảnh")
+                                        Text("\(lay.slotCount) shots")
                                             .font(.system(size: 10, weight: .regular, design: .rounded))
                                             .foregroundColor(AlignTheme.studioInkSecondary)
                                     }
@@ -1804,7 +1804,7 @@ public struct PhotoboothEditorSheetView: View {
             VStack(spacing: 10) {
                 VStack(spacing: 0) {
                     HStack(spacing: 8) {
-                        TextField("Chữ ký chân trang (vd: ALIGN STUDIO)", text: $viewModel.photoboothStripConfig.customCaption)
+                        TextField("Footer caption (e.g. ALIGN STUDIO)", text: $viewModel.photoboothStripConfig.customCaption)
                             .font(.system(size: 13.5, weight: .regular, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkPrimary)
 
@@ -1816,7 +1816,7 @@ public struct PhotoboothEditorSheetView: View {
                             HStack(spacing: 4) {
                                 Image(systemName: "calendar")
                                     .font(.system(size: 11, weight: .medium))
-                                Text("Ngày")
+                                Text("Date")
                                     .font(.system(size: 11.5, weight: dateOn ? .semibold : .regular, design: .rounded))
                             }
                             .foregroundColor(dateOn ? AlignTheme.studioInkPrimary : AlignTheme.studioInkTertiary)
@@ -1842,7 +1842,7 @@ public struct PhotoboothEditorSheetView: View {
 
                     Rectangle().fill(AlignTheme.studioHairlineSubtle).frame(height: 0.5).padding(.leading, 12)
 
-                    TextField("Phụ đề ngắn (tùy chọn)", text: $viewModel.photoboothStripConfig.footerSubtitle)
+                    TextField("Short subtitle (optional)", text: $viewModel.photoboothStripConfig.footerSubtitle)
                         .font(.system(size: 13.5, weight: .regular, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkPrimary)
                         .padding(.horizontal, 12)
@@ -1851,7 +1851,7 @@ public struct PhotoboothEditorSheetView: View {
                     Rectangle().fill(AlignTheme.studioHairlineSubtle).frame(height: 0.5).padding(.leading, 12)
 
                     Toggle(isOn: $viewModel.photoboothStripConfig.showQRStamp) {
-                        Text("Thêm mã QR vào khung")
+                        Text("Add QR Code to Frame")
                             .font(.system(size: 13.5, weight: .medium, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkPrimary)
                     }
@@ -1938,7 +1938,7 @@ public struct PhotoboothEditorSheetView: View {
                     }
 
                     HStack(spacing: 6) {
-                        TextField("Link hoặc lời nhắn QR (để trống = tên & ngày)", text: $viewModel.photoboothStripConfig.qrPayload)
+                        TextField("QR link or note (blank = title & date)", text: $viewModel.photoboothStripConfig.qrPayload)
                             .font(.system(size: 13, weight: .regular, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkPrimary)
                             .textInputAutocapitalization(.never)
@@ -1962,7 +1962,7 @@ public struct PhotoboothEditorSheetView: View {
                                     viewModel.photoboothStripConfig.qrPayload = pasted
                                 }
                             }) {
-                                Text("Dán")
+                                Text("Paste")
                                     .font(.system(size: 11.5, weight: .semibold, design: .rounded))
                                     .foregroundColor(AlignTheme.studioInkPrimary)
                                     .padding(.horizontal, 10)
@@ -2083,7 +2083,7 @@ public struct PhotoboothEditorSheetView: View {
 
                     if activeLook != .original {
                         HStack(spacing: 10) {
-                            Text("Cường độ")
+                            Text("Intensity")
                                 .font(.system(size: 12, weight: .medium, design: .rounded))
                                 .foregroundColor(AlignTheme.studioInkSecondary)
                             Slider(value: $viewModel.photoboothStripConfig.colorLookIntensity, in: 0.0...1.0)
@@ -2115,7 +2115,7 @@ public struct PhotoboothEditorSheetView: View {
                             HapticFeedbackService.shared.triggerSelectionChange()
                             applyBackdropToAllSlots = false
                         }) {
-                            Text("Ô #\(focusedSlotIndex + 1)")
+                            Text("Slot #\(focusedSlotIndex + 1)")
                                 .font(.system(size: 11.5, weight: !applyBackdropToAllSlots ? .semibold : .regular, design: .rounded))
                                 .foregroundColor(!applyBackdropToAllSlots ? AlignTheme.studioInkPrimary : AlignTheme.studioInkSecondary)
                                 .padding(.horizontal, 10)
@@ -2139,7 +2139,7 @@ public struct PhotoboothEditorSheetView: View {
                             HapticFeedbackService.shared.triggerSelectionChange()
                             applyBackdropToAllSlots = true
                         }) {
-                            Text("Tất cả")
+                            Text("All")
                                 .font(.system(size: 11.5, weight: applyBackdropToAllSlots ? .semibold : .regular, design: .rounded))
                                 .foregroundColor(applyBackdropToAllSlots ? AlignTheme.studioInkPrimary : AlignTheme.studioInkSecondary)
                                 .padding(.horizontal, 10)
@@ -2274,7 +2274,7 @@ public struct PhotoboothEditorSheetView: View {
                     }
 
                     Button(action: runStylizeBoothSlots) {
-                        Text("Áp dụng \(selectedAIPortraitStyle.displayName)")
+                        Text("Apply \(selectedAIPortraitStyle.displayName)")
                             .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkPrimary)
                             .frame(maxWidth: .infinity)
@@ -2309,7 +2309,7 @@ public struct PhotoboothEditorSheetView: View {
                     .foregroundColor(AlignTheme.studioInkPrimary)
 
                 Menu {
-                    Section("Tự động trang trí theo khuôn mặt") {
+                    Section("Auto-Decorate Around Faces") {
                         ForEach(PhotoboothAutoDecorateStyle.allCases) { autoStyle in
                             Button(autoStyle.rawValue) {
                                 applySmartAutoDecorate(style: autoStyle)
@@ -2324,8 +2324,8 @@ public struct PhotoboothEditorSheetView: View {
                         }) {
                             Label(
                                 isSmartAnchorEnabled
-                                    ? (detectedFaceTotal > 0 ? "Neo khuôn mặt: Bật (\(detectedFaceTotal) mặt)" : "Neo góc trống: Bật")
-                                    : "Neo khuôn mặt: Tắt",
+                                    ? (detectedFaceTotal > 0 ? "Face Anchor: On (\(detectedFaceTotal) faces)" : "Corner Anchor: On")
+                                    : "Face Anchor: Off",
                                 systemImage: isSmartAnchorEnabled ? "checkmark.circle.fill" : "circle"
                             )
                         }
@@ -2334,7 +2334,7 @@ public struct PhotoboothEditorSheetView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "wand.and.stars")
                             .font(.system(size: 11, weight: .semibold))
-                        Text("Tự dán")
+                        Text("Auto Place")
                             .font(.system(size: 12, weight: .medium, design: .rounded))
                     }
                     .foregroundColor(AlignTheme.studioInkPrimary)
@@ -2357,7 +2357,7 @@ public struct PhotoboothEditorSheetView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Hoàn tác sticker")
+                    .accessibilityLabel("Undo sticker")
                 }
 
                 if !viewModel.photoboothPlacedStickers.isEmpty {
@@ -2374,7 +2374,7 @@ public struct PhotoboothEditorSheetView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Xóa toàn bộ sticker")
+                    .accessibilityLabel("Clear all stickers")
                 }
 
                 Button(action: {
@@ -2451,19 +2451,19 @@ public struct PhotoboothEditorSheetView: View {
                     guard focusedSlotIndex >= 0,
                           focusedSlotIndex < viewModel.photoboothSlots.count,
                           let slot = viewModel.photoboothSlots[focusedSlotIndex] else {
-                        showTransientFeedback("Chưa có ảnh ở khung #\(focusedSlotIndex + 1) để tách chủ thể.")
+                        showTransientFeedback("No photo in slot #\(focusedSlotIndex + 1) to cut out.")
                         return
                     }
                     let idx = focusedSlotIndex
                     Task { @MainActor in
-                        if let created = await assetManager.createCutoutStickerFromPhoto(slot.displayImage, title: "Tự tách #\(idx + 1)") {
+                        if let created = await assetManager.createCutoutStickerFromPhoto(slot.displayImage, title: "Cutout #\(idx + 1)") {
                             placeSticker(created)
                         } else {
-                            showTransientFeedback("Không tách được chủ thể từ khung này.")
+                            showTransientFeedback("Could not cut out subject from this slot.")
                         }
                     }
                 }) {
-                    Text("Tách từ khung #\(focusedSlotIndex + 1)")
+                    Text("Cut Out Slot #\(focusedSlotIndex + 1)")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkPrimary)
                         .frame(maxWidth: .infinity)
@@ -2482,7 +2482,7 @@ public struct PhotoboothEditorSheetView: View {
                     HStack(spacing: 5) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 12, weight: .medium))
-                        Text("Tạo Sticker AI")
+                        Text("AI Sticker")
                             .font(.system(size: 12, weight: .semibold, design: .rounded))
                     }
                     .foregroundColor(AlignTheme.studioInkPrimary)
@@ -2504,7 +2504,7 @@ public struct PhotoboothEditorSheetView: View {
             .padding(.horizontal, 16)
 
             if assetManager.customStickers.isEmpty {
-                Text("Chưa có sticker tự tách hoặc tạo bằng AI.")
+                Text("No custom or AI stickers yet.")
                     .font(.system(size: 12, weight: .regular, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -2514,7 +2514,7 @@ public struct PhotoboothEditorSheetView: View {
                         ForEach(assetManager.customStickers) { asset in
                             stickerGridTile(asset)
                                 .contextMenu {
-                                    Button("Xóa sticker này", role: .destructive) {
+                                    Button("Delete Sticker", role: .destructive) {
                                         assetManager.deleteCustomSticker(id: asset.id)
                                     }
                                 }
@@ -2559,7 +2559,7 @@ public struct PhotoboothEditorSheetView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(assetManager.isDownloadingPack != nil)
-                    .accessibilityLabel("Tải cả gói sticker online")
+                    .accessibilityLabel("Download full online sticker pack")
                 }
                 .padding(.horizontal, 16)
             }
@@ -2732,7 +2732,7 @@ public struct PhotoboothEditorSheetView: View {
                 self.viewModel.applyPhotoboothSelectedTakeIDs(ranked.recommendedIDs)
                 self.viewModel.photoboothHasAutoRankedCurrentPool = true
                 if userInitiated {
-                    self.showTransientFeedback("Đã chọn \(ranked.recommendedIDs.count) ảnh rõ nét nhất.")
+                    self.showTransientFeedback("Selected the \(ranked.recommendedIDs.count) sharpest shots.")
                 }
             }
         }
@@ -2814,7 +2814,7 @@ public struct PhotoboothEditorSheetView: View {
                 if appliedCount > 0 {
                     self.baseStripRevision &+= 1
                 } else {
-                    self.showTransientFeedback("Không tách được chủ thể trên ảnh này.")
+                    self.showTransientFeedback("Could not cut out subject from this photo.")
                 }
             }
         }
@@ -2970,7 +2970,7 @@ public struct PhotoboothEditorSheetView: View {
                 placeSticker(created)
                 aiStickerPrompt = ""
                 aiGeneratorMode = nil
-                showTransientFeedback("Đã tạo sticker '\(created.title)' và đặt lên khung.")
+                showTransientFeedback("Created sticker '\(created.title)' and added to frame.")
             } else {
                 aiFeedbackMessage = assetManager.lastStatusMessage
             }
@@ -2992,7 +2992,7 @@ public struct PhotoboothEditorSheetView: View {
                 viewModel.photoboothStripConfig.frameStyle = .customAITexture
                 aiFramePrompt = ""
                 aiGeneratorMode = nil
-                showTransientFeedback("Đã áp dụng nền khung AI mới.")
+                showTransientFeedback("Applied new AI frame background.")
             } else {
                 aiFeedbackMessage = assetManager.lastStatusMessage
             }
@@ -3044,9 +3044,9 @@ public struct PhotoboothEditorSheetView: View {
             isStylizingSlots = false
             if updatedCount > 0 {
                 baseStripRevision &+= 1
-                showTransientFeedback("Đã áp dụng \(targetStyle.displayName) cho \(updatedCount) ảnh.")
+                showTransientFeedback("Applied \(targetStyle.displayName) to \(updatedCount) photos.")
             } else {
-                showTransientFeedback(firstError ?? "Không thể chuyển đổi phong cách lúc này.")
+                showTransientFeedback(firstError ?? "Could not apply style right now.")
             }
         }
     }
@@ -3061,7 +3061,7 @@ public struct PhotoboothEditorSheetView: View {
                     justSavedStrip = true
                 }
             } else {
-                showTransientFeedback("Chưa có quyền lưu ảnh hoặc bộ nhớ bận.")
+                showTransientFeedback("Missing Photos permission or storage busy.")
             }
         }
     }
@@ -3136,7 +3136,7 @@ public struct PhotoboothEditorSheetView: View {
                     justSavedStrip = true
                 }
             } else {
-                showTransientFeedback("Chưa có quyền lưu ảnh hoặc bộ nhớ bận.")
+                showTransientFeedback("Missing Photos permission or storage busy.")
             }
         }
     }
@@ -3156,7 +3156,7 @@ public struct PhotoboothEditorSheetView: View {
             )
             isLaunchingAirPrint = false
             guard let jpegData = rendered?.jpegData else {
-                showTransientFeedback("Không thể tạo bản in lúc này.")
+                showTransientFeedback("Could not generate print sheet right now.")
                 return
             }
             let controller = UIPrintInteractionController.shared
@@ -3207,7 +3207,7 @@ public struct PhotoboothEditorSheetView: View {
                         .padding(.horizontal, 24)
                         .padding(.top, 8)
 
-                        Text("\(selectedPrintPaper.displayName) · \(plan.copyCount) bản ghép · 300 DPI sRGB")
+                        Text("\(selectedPrintPaper.displayName) · \(plan.copyCount) copies · 300 DPI sRGB")
                             .font(.system(size: 12.5, weight: .medium, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkSecondary)
                     }
@@ -3245,7 +3245,7 @@ public struct PhotoboothEditorSheetView: View {
 
                         VStack(spacing: 0) {
                             Toggle(isOn: $printSafeMargin) {
-                                Text("Viền trắng an toàn (chống cắt lẹm)")
+                                Text("Safe white margin (bleed guard)")
                                     .font(.system(size: 14, weight: .regular, design: .rounded))
                                     .foregroundColor(AlignTheme.studioInkPrimary)
                             }
@@ -3259,7 +3259,7 @@ public struct PhotoboothEditorSheetView: View {
                                 .padding(.leading, 14)
 
                             Toggle(isOn: $printCutGuides) {
-                                Text("Vạch cắt mờ")
+                                Text("Faint crop marks")
                                     .font(.system(size: 14, weight: .regular, design: .rounded))
                                     .foregroundColor(AlignTheme.studioInkPrimary)
                             }
@@ -3310,7 +3310,7 @@ public struct PhotoboothEditorSheetView: View {
                                             .tint(AlignTheme.studioActivePillInk)
                                             .scaleEffect(0.85)
                                     }
-                                    Text("Lưu bản in")
+                                    Text("Save Print Sheet")
                                         .font(.system(size: 14.5, weight: .semibold, design: .rounded))
                                 }
                                 .foregroundColor(AlignTheme.studioActivePillInk)
@@ -3329,11 +3329,11 @@ public struct PhotoboothEditorSheetView: View {
                     .padding(.bottom, 14)
                 }
             }
-            .navigationTitle("Lưu để in máy in màu")
+            .navigationTitle("Save Print Sheet")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Đóng") {
+                    Button("Close") {
                         showColorPrintSheet = false
                     }
                     .foregroundColor(AlignTheme.studioInkPrimary)
@@ -3434,7 +3434,7 @@ private struct InteractiveStickerView: View {
                         }
                         .buttonStyle(.plain)
                         .offset(x: 16, y: -16)
-                        .accessibilityLabel("Xóa sticker")
+                        .accessibilityLabel("Delete sticker")
                     }
                     .overlay(alignment: .topLeading) {
                         Button(action: onDuplicate) {
@@ -3449,7 +3449,7 @@ private struct InteractiveStickerView: View {
                         }
                         .buttonStyle(.plain)
                         .offset(x: -16, y: -16)
-                        .accessibilityLabel("Nhân đôi sticker")
+                        .accessibilityLabel("Duplicate sticker")
                     }
             }
         }
@@ -3590,7 +3590,7 @@ private struct PhotoboothTimelapsePreviewSheet: View {
                                     .progressViewStyle(.linear)
                                     .tint(AlignTheme.studioInkPrimary)
                                     .frame(width: 170)
-                                Text("Đang dựng video \(Int(round(renderProgress * 100)))%...")
+                                Text("Rendering video \(Int(round(renderProgress * 100)))%...")
                                     .font(.system(size: 13, weight: .medium, design: .rounded))
                                     .foregroundColor(AlignTheme.studioInkPrimary)
                             }
@@ -3619,8 +3619,8 @@ private struct PhotoboothTimelapsePreviewSheet: View {
                                 let isSel = selectedStyle == st
                                 let compactTitle: String = {
                                     switch st {
-                                    case .movingStrip: return "Khung động"
-                                    case .btsReelsReveal: return "Hậu trường"
+                                    case .movingStrip: return "Animated Strip"
+                                    case .btsReelsReveal: return "BTS Reveal"
                                     case .boomerang: return "Boomerang"
                                     }
                                 }()
@@ -3647,7 +3647,7 @@ private struct PhotoboothTimelapsePreviewSheet: View {
                         }
 
                         HStack(spacing: 8) {
-                            Text("Tốc độ")
+                            Text("Speed")
                                 .font(.system(size: 12.5, weight: .medium, design: .rounded))
                                 .foregroundColor(AlignTheme.studioInkSecondary)
 
@@ -3685,7 +3685,7 @@ private struct PhotoboothTimelapsePreviewSheet: View {
                                         Image(systemName: hasSavedVideo ? "checkmark" : "square.and.arrow.down")
                                             .font(.system(size: 13, weight: .semibold))
                                     }
-                                    Text(hasSavedVideo ? "Đã lưu Video" : "Lưu Video")
+                                    Text(hasSavedVideo ? "Video Saved" : "Save Video")
                                         .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                                 }
                                 .foregroundColor(hasSavedVideo ? AlignTheme.studioInkPrimary : AlignTheme.studioActivePillInk)
@@ -3704,7 +3704,7 @@ private struct PhotoboothTimelapsePreviewSheet: View {
                                 HStack(spacing: 5) {
                                     Image(systemName: "square.and.arrow.up")
                                         .font(.system(size: 13.5, weight: .semibold))
-                                    Text("Chia sẻ")
+                                    Text("Share")
                                         .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                                 }
                                 .foregroundColor(AlignTheme.studioInkPrimary)
@@ -3866,7 +3866,7 @@ private struct PhotoboothAIGeneratorSheet: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Gợi ý nhanh")
+                    Text("Quick Prompts")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkSecondary)
 
@@ -3934,12 +3934,12 @@ private struct PhotoboothAIGeneratorSheet: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Hoặc tự mô tả")
+                    Text("Or describe your own")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkSecondary)
 
                     TextField(
-                        isSticker ? "Ví dụ: mèo trắng đeo nơ hồng" : "Ví dụ: giấy vải lanh kem mịn",
+                        isSticker ? "e.g. white kitten with pink bow" : "e.g. smooth cream linen paper",
                         text: isSticker ? $stickerPrompt : $framePrompt
                     )
                     .font(.system(size: 14, weight: .regular, design: .rounded))
@@ -3967,7 +3967,7 @@ private struct PhotoboothAIGeneratorSheet: View {
                                 .tint(AlignTheme.studioActivePillInk)
                                 .scaleEffect(0.85)
                         }
-                        Text(isSticker ? "Tạo Sticker" : "Tạo nền khung")
+                        Text(isSticker ? "Generate Sticker" : "Generate Frame BG")
                             .font(.system(size: 15, weight: .semibold, design: .rounded))
                     }
                     .foregroundColor(AlignTheme.studioActivePillInk)
@@ -3983,11 +3983,11 @@ private struct PhotoboothAIGeneratorSheet: View {
             }
             .padding(16)
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle(isSticker ? "Tạo Sticker AI" : "Tạo nền khung AI")
+            .navigationTitle(isSticker ? "AI Sticker" : "AI Frame Background")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
-                    Button("Đóng") {
+                    Button("Close") {
                         onClose()
                     }
                     .font(.system(size: 14, weight: .medium, design: .rounded))

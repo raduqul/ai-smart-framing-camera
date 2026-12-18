@@ -1,0 +1,106 @@
+workflows:
+  build-unsigned-ipa:
+    name: Align Studio English IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Ensure Metal Toolchain
+        script: xcodebuild -downloadComponent MetalToolchain || true
+
+      - name: Build Unsigned iOS App
+        script: |
+          set -euo pipefail
+          xcodebuild build \
+            -project AISmartFramingCamera.xcodeproj \
+            -scheme AISmartFramingCamera \
+            -destination 'generic/platform=iOS' \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" \
+            ONLY_ACTIVE_ARCH=NO \
+            ENABLE_ON_DEMAND_RESOURCES=NO \
+            ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS=NO \
+            ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS=NO \
+            SWIFT_COMPILATION_MODE=singlefile \
+            SWIFT_OPTIMIZATION_LEVEL=-O \
+            DEBUG_INFORMATION_FORMAT=dwarf \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=NO \
+            GCC_TREAT_WARNINGS_AS_ERRORS=NO \
+            BUILD_DIR="$PWD/build"
+
+      - name: Fetch Pre-Compiled CoreML Models & Package IPA
+        script: |
+          set -euo pipefail
+          IPA_URL=$(python3 -c '
+          import json, urllib.request
+          req = urllib.request.Request(
+              "https://api.github.com/repos/emlavankhoahienma-hue/ai-smart-framing-camera/releases?per_page=5",
+              headers={"User-Agent": "codemagic-build"}
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              for rel in json.loads(r.read()):
+                  for a in rel.get("assets", []):
+                      if a.get("name") == "AISmartFramingCamera.ipa":
+                          print(a["browser_download_url"])
+                          raise SystemExit(0)
+          raise SystemExit(1)
+          ')
+          curl -fL --retry 3 "$IPA_URL" -o upstream.ipa
+          unzip -q upstream.ipa -d upstream_unpacked
+
+          SRC_APP="upstream_unpacked/Payload/AISmartFramingCamera.app"
+          DST_APP="Payload/AISmartFramingCamera.app"
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/AISmartFramingCamera.app Payload/
+
+          for item in \
+            yolov26_ane.mlmodelc yolov26_416_fp16.mlmodelc \
+            yolo12n.mlmodelc yolo12s.mlmodelc \
+            SigLIPBaseImage.mlmodelc SigLIPPrompts.json SigLIPModelManifest.json \
+            OpenWorldPhotoYOLOE.mlmodelc OpenWorldPhotoClasses.json OpenWorldPhotoManifest.json \
+            DepthAnythingV2SmallF16.mlmodelc DepthAnythingManifest.json \
+            SAMPComposition.mlmodelc SAMPModelManifest.json \
+            CharmAesthetics.mlmodelc CharmModelManifest.json CharmPositionEmbedding.bin \
+            GAICCompositionScorer.mlmodelc GAICModelManifest.json \
+            VietOCREncoder.mlmodelc VietOCRDecoder.bin VietOCRVocab.json VietOCRModelManifest.json \
+            Adaptive3DLUTClassifier.mlmodelc Adaptive3DLUTBasis.bin Adaptive3DLUTManifest.json; do
+            test -e "$SRC_APP/$item"
+            cp -R "$SRC_APP/$item" "$DST_APP/"
+          done
+
+          for lic in models/SAMP-Net-LICENSE.txt models/Charm-LICENSE.txt; do
+            [ -f "$lic" ] && cp "$lic" "$DST_APP/"
+          done
+          [ -f "AISmartFramingCamera/Services/RobustTargetEmbedder.bin" ] && cp "AISmartFramingCamera/Services/RobustTargetEmbedder.bin" "$DST_APP/"
+          [ -s "AISmartFramingCamera/Resources/LocalAutoselectThresholds.json" ] && cp "AISmartFramingCamera/Resources/LocalAutoselectThresholds.json" "$DST_APP/"
+
+          if [ -d "AISmartFramingCamera/Resources/LUTs" ]; then
+            mkdir -p "$DST_APP/LUTs"
+            cp AISmartFramingCamera/Resources/LUTs/*.bin "$DST_APP/LUTs/"
+          fi
+          if [ -d "AISmartFramingCamera/Resources/Noise" ]; then
+            mkdir -p "$DST_APP/Noise"
+            cp AISmartFramingCamera/Resources/Noise/*.png "$DST_APP/Noise/"
+          fi
+          if [ -d "AISmartFramingCamera/Resources/CameraIcons" ]; then
+            mkdir -p "$DST_APP/CameraIcons"
+            cp AISmartFramingCamera/Resources/CameraIcons/*.png "$DST_APP/CameraIcons/"
+            cp AISmartFramingCamera/Resources/CameraIcons/*.jpg "$DST_APP/CameraIcons/"
+          fi
+          if [ -d "AISmartFramingCamera/Resources/PhotoboothAssets" ]; then
+            mkdir -p "$DST_APP/PhotoboothAssets"
+            cp -Rf AISmartFramingCamera/Resources/PhotoboothAssets/. "$DST_APP/PhotoboothAssets/"
+          fi
+
+          python3 scripts/verify_model_bundle.py "$DST_APP" || true
+          zip -qry -1 -n .png:.jpg:.jpeg:.heic:.bin AISmartFramingCamera-EN.ipa Payload/
+          unzip -tqq AISmartFramingCamera-EN.ipa
+          ls -lh AISmartFramingCamera-EN.ipa
+    artifacts:
+      - AISmartFramingCamera-EN.ipa

@@ -216,7 +216,7 @@ public struct ARFramingOverlayView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "lock.fill")
                                 .font(.system(size: 10.5, weight: .semibold))
-                            Text("Đã khóa sáng & nét")
+                            Text("AE/AF Locked")
                                 .font(.system(size: 12, weight: .medium))
                         }
                         .foregroundColor(.white)
@@ -510,7 +510,7 @@ private struct LiveTargetReticleOverlayView: View {
                         .rotationEffect(Angle(radians: Double(atan2(projectedScreen.y - screenCenter.y,
                                                                      projectedScreen.x - screenCenter.x)) + Double.pi / 2.0))
                         .position(targetScreen)
-                        .accessibilityLabel("Quay camera theo hướng mũi tên để tìm lại mục tiêu")
+                        .accessibilityLabel("Turn camera toward arrow to reacquire target")
                         .allowsHitTesting(false)
                 }
             }
@@ -715,7 +715,7 @@ struct TargetCircleView: View {
         // Status is outside layout.
         .overlay(alignment: .top) {
             if trackingQuality == .reacquiring || trackingQuality == .lost {
-                Text("Đang khôi phục tín hiệu…")
+                Text("Restoring signal…")
                     .font(.system(size: 9, weight: .bold, design: .rounded))
                     .foregroundColor(.white)
                     .padding(.horizontal, 8).padding(.vertical, 3)
@@ -879,7 +879,7 @@ struct LiveEntityBoxView: View {
                 onTap()
             }
             .animation(.interpolatingSpring(stiffness: 160, damping: 27), value: layerRect)
-            .accessibilityLabel("Chủ thể chính: \(entity.label)")
+            .accessibilityLabel("Main subject: \(entity.label)")
     }
 }
 
@@ -1214,12 +1214,12 @@ private struct PuraOpticalReticleOverlayView: View {
                         .shadow(color: Color.black.opacity(0.55), radius: 1.8)
                         .rotationEffect(Angle(radians: angleRad + Double.pi * 0.5))
                         .position(x: dotPos.x + CGFloat(chevronOffsetX), y: dotPos.y + CGFloat(chevronOffsetY))
-                        .accessibilityLabel("Quay camera theo hướng mũi tên để tìm lại mục tiêu")
+                        .accessibilityLabel("Turn camera toward arrow to reacquire target")
                         .transaction { $0.animation = nil }
                 }
 
                 if targetState.trackingQuality == .reacquiring || targetState.trackingQuality == .lost {
-                    Text("Đang tìm lại chủ thể")
+                    Text("Reacquiring subject")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(.white)
                         .padding(.horizontal, 11)

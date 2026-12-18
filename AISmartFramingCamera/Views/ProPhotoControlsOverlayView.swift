@@ -165,7 +165,7 @@ public struct ProPhotoTelemetryHUDView: View {
                     )
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Đổi định dạng ảnh Pro")
+            .accessibilityLabel("Switch Pro photo format")
 
             // 6. Compact One-Tap Reset (only visible when any manual parameter is active)
             if pro.hasAnyManualOverride {
@@ -182,7 +182,7 @@ public struct ProPhotoTelemetryHUDView: View {
                         .background(Circle().fill(Color.white.opacity(0.14)))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Khôi phục toàn bộ thông số Pro về Tự động")
+                .accessibilityLabel("Reset all Pro controls to Auto")
             }
         }
         .lineLimit(1)
@@ -362,15 +362,15 @@ private struct ProPhotoParameterBar: View {
 
 /// Các trục tinh chỉnh công thức giả lập phim (dùng chung cho cả Chế độ Pro và Ngăn kéo Màu Phim).
 public enum FilmTuningAxis: String, CaseIterable, Identifiable, Sendable {
-    case intensity = "Cường độ"
-    case contrast = "Tương phản"
-    case saturation = "Bão hòa"
-    case warmth = "Độ ấm"
-    case highlights = "Vùng sáng"
-    case shadows = "Vùng tối"
-    case fade = "Độ phai"
-    case halation = "Quầng sáng"
-    case grain = "Hạt phim"
+    case intensity = "Intensity"
+    case contrast = "Contrast"
+    case saturation = "Saturation"
+    case warmth = "Warmth"
+    case highlights = "Highlights"
+    case shadows = "Shadows"
+    case fade = "Fade"
+    case halation = "Halation"
+    case grain = "Grain"
     case vignette = "Viền tối"
 
     public var id: String { rawValue }
@@ -485,13 +485,13 @@ private struct ProPhotoAdjustmentDrawer: View {
     @State private var wbAxis: WBAxis = .kelvin
 
     private enum WBAxis: String, CaseIterable {
-        case kelvin = "Nhiệt độ"
-        case tint = "Sắc độ"
+        case kelvin = "Temp"
+        case tint = "Tint"
     }
 
     private enum FilmSubMode: String, CaseIterable {
         case preset = "Preset"
-        case tune = "Tinh chỉnh"
+        case tune = "Tune"
     }
 
     private struct FocusStopPreset: Identifiable {
@@ -590,7 +590,7 @@ private struct ProPhotoAdjustmentDrawer: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Thu gọn bảng chỉnh Pro")
+                .accessibilityLabel("Collapse Pro controls")
             }
 
             // Nội dung từng nhóm thông số
@@ -646,7 +646,7 @@ private struct ProPhotoAdjustmentDrawer: View {
             if viewModel.isFilmSimulationActive {
                 return "\(viewModel.selectedFilmPreset.displayName) · \(Int(round(viewModel.filmSimulationIntensity * 100)))%"
             }
-            return viewModel.filmTuning.isIdentity ? "Tự nhiên" : "Tùy chỉnh"
+            return viewModel.filmTuning.isIdentity ? "Natural" : "Custom"
         case .hardware:
             return "\(pro.activeLensDisplayName) · \(pro.maxPhotoMegapixels)MP"
         }
@@ -707,7 +707,7 @@ private struct ProPhotoAdjustmentDrawer: View {
             }
 
             if !pro.isAutoISO || !pro.isAutoShutter {
-                Text("Kéo EV sẽ chuyển phơi sáng sang Auto + Bù sáng theo chuẩn Apple AVFoundation.")
+                Text("Adjusting EV switches exposure to Auto + Bias per Apple AVFoundation.")
                     .font(.system(size: 9.5, weight: .regular))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .lineLimit(1)
@@ -720,7 +720,7 @@ private struct ProPhotoAdjustmentDrawer: View {
     private var shutterPanel: some View {
         VStack(spacing: 7) {
             if !pro.isCustomExposureSupported {
-                unsupportedNotice("Ống kính hiện tại không hỗ trợ chỉnh tốc độ thủ công.")
+                unsupportedNotice("Current lens does not support manual shutter speed.")
             } else {
                 let minD = max(1.0 / 16000.0, pro.minShutterSeconds)
                 let maxD = max(minD * 1.1, pro.maxShutterSeconds)
@@ -761,7 +761,7 @@ private struct ProPhotoAdjustmentDrawer: View {
     private var isoPanel: some View {
         VStack(spacing: 7) {
             if !pro.isCustomExposureSupported {
-                unsupportedNotice("Ống kính hiện tại không hỗ trợ chỉnh ISO thủ công.")
+                unsupportedNotice("Current lens does not support manual ISO.")
             } else {
                 let lo = max(20.0, Double(pro.minISO))
                 let hi = max(lo * 1.1, Double(pro.maxISO))
@@ -839,7 +839,7 @@ private struct ProPhotoAdjustmentDrawer: View {
                     }
                 }) {
                     let isLockActive = !pro.isHardwareCustomWBSupported && pro.isWhiteBalanceLocked
-                    Text(pro.isHardwareCustomWBSupported ? "Chuẩn xám" : (isLockActive ? "AWB-L" : "Khóa AWB"))
+                    Text(pro.isHardwareCustomWBSupported ? "Gray Card" : (isLockActive ? "AWB-L" : "Lock AWB"))
                         .font(.system(size: 9.5, weight: .semibold))
                         .foregroundColor(isLockActive ? .black : AlignTheme.studioInkPrimary)
                         .padding(.horizontal, 9)
@@ -926,12 +926,12 @@ private struct ProPhotoAdjustmentDrawer: View {
         VStack(spacing: 7) {
             if viewModel.selectedPhotoFormat == .dng {
                 HStack(spacing: 8) {
-                    Text("File RAW DNG giữ màu cảm biến nguyên bản.")
+                    Text("RAW DNG files preserve original sensor color.")
                         .font(.system(size: 10.5, weight: .regular))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                         .lineLimit(2)
                     Spacer()
-                    presetChip(label: "Đổi HEIF", isActive: true) {
+                    presetChip(label: "Use HEIF", isActive: true) {
                         viewModel.selectedPhotoFormat = .heif
                     }
                 }
@@ -976,7 +976,7 @@ private struct ProPhotoAdjustmentDrawer: View {
                         Button(action: {
                             viewModel.resetFilmTuning()
                         }) {
-                            Text("Đặt lại")
+                            Text("Reset")
                                 .font(.system(size: 9.2, weight: .semibold, design: .rounded))
                                 .foregroundColor(AlignTheme.studioInkPrimary)
                                 .padding(.horizontal, 8)
@@ -1013,7 +1013,7 @@ private struct ProPhotoAdjustmentDrawer: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 5) {
                             presetChip(
-                                label: "Tắt màu",
+                                label: "No Look",
                                 isActive: !viewModel.isFilmSimulationActive,
                                 action: { viewModel.disableFilmSimulation() }
                             )
@@ -1109,7 +1109,7 @@ private struct ProPhotoAdjustmentDrawer: View {
                     }
                 )
             } else {
-                unsupportedNotice("Camera hiện tại không hỗ trợ kéo nét thủ công (ống kính lấy nét cố định).")
+                unsupportedNotice("Current camera does not support manual focus (fixed-focus lens).")
             }
 
             if pro.isManualFocusSupported {
@@ -1129,7 +1129,7 @@ private struct ProPhotoAdjustmentDrawer: View {
             // Vùng lấy nét tự động (Apple AutoFocusRangeRestriction: Toàn dải / Gần / Xa)
             if pro.isAFRangeSupported {
                 HStack(spacing: 6) {
-                    Text("Vùng AF")
+                    Text("AF Area")
                         .font(.system(size: 9.5, weight: .medium, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkSecondary)
 
@@ -1156,13 +1156,13 @@ private struct ProPhotoAdjustmentDrawer: View {
 
         let safeTorch = pro.torchLevel.isFinite ? max(0, min(1, pro.torchLevel)) : 0
         let torchText: String = safeTorch < 0.05
-            ? "Tắt"
+            ? "Off"
             : "\(Int((safeTorch * 100).rounded()))%"
 
         return LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
             hardwareTile(
                 icon: "doc.plaintext",
-                title: "Định dạng",
+                title: "Format",
                 value: formatLabel,
                 isActive: viewModel.selectedPhotoFormat == .dng,
                 isSupported: true,
@@ -1175,7 +1175,7 @@ private struct ProPhotoAdjustmentDrawer: View {
 
             hardwareTile(
                 icon: "camera.metering.matrix",
-                title: "Phân giải cao",
+                title: "High Res",
                 value: highResLabel,
                 isActive: viewModel.isSuperResolutionRAWEnabled && supportsHighResInActiveFormat,
                 isSupported: supportsHighResInActiveFormat,
@@ -1184,15 +1184,15 @@ private struct ProPhotoAdjustmentDrawer: View {
                     if supportsHighResInActiveFormat {
                         viewModel.isSuperResolutionRAWEnabled.toggle()
                     } else if viewModel.selectedPhotoFormat == .dng && pro.maxPhotoMegapixels > 12 {
-                        viewModel.showHUDNotice("Bayer RAW giới hạn 12MP bởi phần cứng Apple — 48MP khả dụng trên HEIF / ProRAW")
+                        viewModel.showHUDNotice("Bayer RAW is limited to 12MP by Apple hardware — 48MP available in HEIF / ProRAW")
                     }
                 }
             )
 
             hardwareTile(
                 icon: "moon.stars",
-                title: "Sáng đêm",
-                value: pro.isLowLightBoostSupported ? (pro.isLowLightBoostPreferred ? "Tự động" : "Tắt") : "Không có",
+                title: "Low Light",
+                value: pro.isLowLightBoostSupported ? (pro.isLowLightBoostPreferred ? "Auto" : "Off") : "N/A",
                 isActive: pro.isLowLightBoostSupported && pro.isLowLightBoostPreferred,
                 isSupported: pro.isLowLightBoostSupported,
                 action: {
@@ -1203,8 +1203,8 @@ private struct ProPhotoAdjustmentDrawer: View {
 
             hardwareTile(
                 icon: "perspective",
-                title: "Chống méo",
-                value: pro.isGeometricDistortionCorrectionSupported ? (pro.isGeometricDistortionCorrectionEnabled ? "Bật" : "Tắt") : "Không có",
+                title: "Lens Corr.",
+                value: pro.isGeometricDistortionCorrectionSupported ? (pro.isGeometricDistortionCorrectionEnabled ? "On" : "Off") : "N/A",
                 isActive: pro.isGeometricDistortionCorrectionSupported && pro.isGeometricDistortionCorrectionEnabled,
                 isSupported: pro.isGeometricDistortionCorrectionSupported,
                 action: {
@@ -1215,8 +1215,8 @@ private struct ProPhotoAdjustmentDrawer: View {
 
             hardwareTile(
                 icon: pro.torchLevel >= 0.05 ? "flashlight.on.fill" : "flashlight.off.fill",
-                title: "Trợ sáng",
-                value: pro.isTorchSupported ? torchText : "Không có",
+                title: "Torch",
+                value: pro.isTorchSupported ? torchText : "N/A",
                 isActive: pro.torchLevel >= 0.05,
                 isSupported: pro.isTorchSupported,
                 action: {
@@ -1338,7 +1338,7 @@ struct ProPrecisionRulerDial: View {
     var body: some View {
         HStack(spacing: 8) {
             if showsSteppers {
-                stepperButton(systemName: "minus", accessibility: "Giảm một bước") {
+                stepperButton(systemName: "minus", accessibility: "Decrease step") {
                     nudge(direction: -1)
                 }
             }
@@ -1479,7 +1479,7 @@ struct ProPrecisionRulerDial: View {
             .frame(height: height)
 
             if showsSteppers {
-                stepperButton(systemName: "plus", accessibility: "Tăng một bước") {
+                stepperButton(systemName: "plus", accessibility: "Increase step") {
                     nudge(direction: 1)
                 }
             }
@@ -1545,7 +1545,7 @@ public struct ProVideoModeToggleButton: View {
             )
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(viewModel.isProVideoModeEnabled ? "Tắt điều khiển quay Video Pro" : "Mở điều khiển quay Video Pro")
+        .accessibilityLabel(viewModel.isProVideoModeEnabled ? "Close Pro Video controls" : "Open Pro Video controls")
     }
 }
 
@@ -1670,7 +1670,7 @@ public struct ProVideoTelemetryHUDView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Đặt lại toàn bộ thông số Video Pro về Tự động")
+                .accessibilityLabel("Reset all Pro Video controls to Auto")
             }
         }
         .lineLimit(1)
@@ -1815,7 +1815,7 @@ public struct ProVideoManualDeckView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Đóng bảng quay Video Pro")
+                    .accessibilityLabel("Close Pro Video panel")
                 }
                 .padding(.horizontal, 4)
             }
@@ -1878,8 +1878,8 @@ private struct ProVideoAdjustmentDrawer: View {
     @State private var wbAxis: VideoWBAxis = .kelvin
 
     private enum VideoWBAxis: String, CaseIterable {
-        case kelvin = "Nhiệt độ"
-        case tint = "Sắc độ"
+        case kelvin = "Temp"
+        case tint = "Tint"
     }
 
     private var activeFPS: Double {
@@ -1943,7 +1943,7 @@ private struct ProVideoAdjustmentDrawer: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Thu gọn bảng chỉnh Video Pro")
+                .accessibilityLabel("Collapse Pro Video panel")
             }
 
             switch viewModel.selectedProTab {
@@ -1992,11 +1992,11 @@ private struct ProVideoAdjustmentDrawer: View {
 
     private var headerTitle: String {
         switch viewModel.selectedProTab {
-        case .aperture: return "Bù sáng EV"
-        case .shutter: return "Tốc độ màn trập"
-        case .iso: return "Độ nhạy ISO"
-        case .wb: return "Cân bằng trắng"
-        case .focus: return "Lấy nét thủ công"
+        case .aperture: return "Exposure EV"
+        case .shutter: return "Shutter Speed"
+        case .iso: return "ISO Sensitivity"
+        case .wb: return "White Balance"
+        case .focus: return "Manual Focus"
         }
     }
 
@@ -2200,7 +2200,7 @@ private struct ProVideoAdjustmentDrawer: View {
 
                 if pro.isWhiteBalanceLockSupported {
                     headerTogglePill(
-                        label: pro.isWhiteBalanceLocked ? "AWB-L" : "Khóa AWB",
+                        label: pro.isWhiteBalanceLocked ? "AWB-L" : "Lock AWB",
                         isActive: pro.isWhiteBalanceLocked
                     ) {
                         pro.toggleWhiteBalanceLock()
@@ -2284,7 +2284,7 @@ private struct ProVideoAdjustmentDrawer: View {
 
                 HStack(spacing: 6) {
                     videoChip(
-                        label: pro.focusPointA == nil ? "Đặt A" : String(format: "A %.2f", pro.focusPointA ?? 0),
+                        label: pro.focusPointA == nil ? "Set A" : String(format: "A %.2f", pro.focusPointA ?? 0),
                         isActive: pro.focusPointA != nil && abs(pro.currentLensPosition - (pro.focusPointA ?? -1)) < 0.03
                     ) {
                         if let ptA = pro.focusPointA, abs(pro.currentLensPosition - ptA) > 0.04 {
@@ -2299,7 +2299,7 @@ private struct ProVideoAdjustmentDrawer: View {
                     }
 
                     videoChip(
-                        label: pro.focusPointB == nil ? "Đặt B" : String(format: "B %.2f", pro.focusPointB ?? 1),
+                        label: pro.focusPointB == nil ? "Set B" : String(format: "B %.2f", pro.focusPointB ?? 1),
                         isActive: pro.focusPointB != nil && abs(pro.currentLensPosition - (pro.focusPointB ?? -1)) < 0.03
                     ) {
                         if let ptB = pro.focusPointB, abs(pro.currentLensPosition - ptB) > 0.04 {
@@ -2356,7 +2356,7 @@ private struct ProVideoAdjustmentDrawer: View {
                     }
                 }
             } else {
-                Text("Ống kính hiện tại không hỗ trợ kéo nét thủ công.")
+                Text("Current lens does not support manual focus.")
                     .font(.system(size: 12, weight: .regular))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)

@@ -5,7 +5,7 @@ import UIKit
 
 public enum GalleryTab: String, CaseIterable, Identifiable {
     case appAlbum = "Align Studio"
-    case recent = "Thư viện máy"
+    case recent = "Device Library"
 
     public var id: String { rawValue }
 
@@ -18,10 +18,10 @@ public enum GalleryTab: String, CaseIterable, Identifiable {
 }
 
 private enum ApplePhotosMediaFilter: String, CaseIterable, Identifiable {
-    case all = "Gần đây"
+    case all = "Recents"
     case photos = "Ảnh"
     case videos = "Video"
-    case favorites = "Yêu thích"
+    case favorites = "Favorites"
 
     var id: String { rawValue }
 
@@ -56,7 +56,7 @@ private enum GalleryDateGrouping {
     private static let monthYearFormatter: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "vi_VN")
-        f.dateFormat = "'Tháng' M, yyyy"
+        f.dateFormat = "MMMM yyyy"
         return f
     }()
 
@@ -99,10 +99,10 @@ private enum GalleryDateGrouping {
 
             if cal.isDateInToday(date) {
                 key = "0_today"
-                title = "Hôm nay"
+                title = "Today"
             } else if cal.isDateInYesterday(date) {
                 key = "1_yesterday"
-                title = "Hôm qua"
+                title = "Yesterday"
             } else if date >= sevenDaysAgo && date <= now {
                 key = "2_\(keyDayFormatter.string(from: date))"
                 title = dayMonthFormatter.string(from: date)
@@ -139,7 +139,7 @@ public struct PhotoGallerySheetView: View {
     @State private var isLoadingRecords: Bool = true
     @State private var isLoadingAssets: Bool = false
     @State private var isOpeningMedia: Bool = false
-    @State private var openingStatusText: String = "Đang mở..."
+    @State private var openingStatusText: String = "Opening..."
     @State private var galleryErrorBanner: String? = nil
 
     // Multi-select state for Align Studio album
@@ -181,17 +181,17 @@ public struct PhotoGallerySheetView: View {
 
     private var activeCountSubtitle: String {
         if selectedTab == .appAlbum {
-            return storedRecords.isEmpty ? "Trống" : "\(storedRecords.count) ảnh"
+            return storedRecords.isEmpty ? "Empty" : "\(storedRecords.count) photos"
         }
         let count = filteredRecentAssets.count
         if count == 0 {
-            return "Trống"
+            return "Empty"
         }
         switch appleFilter {
-        case .all: return "\(count) mục"
-        case .photos: return "\(count) ảnh"
+        case .all: return "\(count) items"
+        case .photos: return "\(count) photos"
         case .videos: return "\(count) video"
-        case .favorites: return "\(count) yêu thích"
+        case .favorites: return "\(count) favorites"
         }
     }
 
@@ -290,34 +290,34 @@ public struct PhotoGallerySheetView: View {
                 GalleryActivityShareSheet(items: payload.items)
             }
             .confirmationDialog(
-                "Xóa ảnh khỏi Align Studio?",
+                "Delete photo from Align Studio?",
                 isPresented: $showDeleteConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("Xóa ảnh", role: .destructive) {
+                Button("Delete Photo", role: .destructive) {
                     if let record = recordToDelete {
                         AppPhotoStorageService.shared.deleteRecord(record)
                         fetchStoredRecords()
                         recordToDelete = nil
                     }
                 }
-                Button("Hủy", role: .cancel) {
+                Button("Cancel", role: .cancel) {
                     recordToDelete = nil
                 }
             } message: {
-                Text("Ảnh chỉ bị xóa trong Align Studio; bản đã lưu ở Apple Photos vẫn còn nguyên.")
+                Text("Only removed from Align Studio; copies in Apple Photos stay intact.")
             }
             .confirmationDialog(
-                "Xóa \(selectedRecordIDs.count) ảnh đã chọn?",
+                "Delete \(selectedRecordIDs.count) selected photos?",
                 isPresented: $showBatchDeleteConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("Xóa \(selectedRecordIDs.count) ảnh", role: .destructive) {
+                Button("Delete \(selectedRecordIDs.count) Photos", role: .destructive) {
                     deleteSelectedRecords()
                 }
-                Button("Hủy", role: .cancel) {}
+                Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Ảnh chỉ bị xóa trong Align Studio; bản đã lưu ở Apple Photos vẫn còn nguyên.")
+                Text("Only removed from Align Studio; copies in Apple Photos stay intact.")
             }
             .onAppear {
                 CameraLogger.lifecycle("VIEW_APPEAR", detail: "PhotoGallerySheetView", category: .photoKit)
@@ -369,7 +369,7 @@ public struct PhotoGallerySheetView: View {
                         .foregroundColor(.white.opacity(0.55))
 
                     if selectedTab == .recent && photoKitAuthorizationStatus == .limited {
-                        Button("Thêm ảnh") {
+                        Button("Add Photos") {
                             openAppSettings()
                         }
                         .font(.system(size: 12.5, weight: .medium))
@@ -393,7 +393,7 @@ public struct PhotoGallerySheetView: View {
                         }
                     }
                 }) {
-                    Text(isSelecting ? "Hủy" : "Chọn")
+                    Text(isSelecting ? "Cancel" : "Select")
                         .font(.system(size: 13.5, weight: .semibold))
                         .foregroundColor(.white)
                         .padding(.horizontal, 14)
@@ -412,7 +412,7 @@ public struct PhotoGallerySheetView: View {
                         .background(Circle().fill(Color.white.opacity(0.14)))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Đóng thư viện")
+                .accessibilityLabel("Close library")
             }
         }
         .padding(.horizontal, 16)
@@ -473,9 +473,9 @@ public struct PhotoGallerySheetView: View {
             }
             .buttonStyle(.plain)
             .disabled(count == 0)
-            .accessibilityLabel("Chia sẻ ảnh đã chọn")
+            .accessibilityLabel("Share selected photos")
 
-            Text(count == 0 ? "Chọn ảnh" : "Đã chọn \(count)")
+            Text(count == 0 ? "Select Photos" : "\(count) Selected")
                 .font(.system(size: 13.5, weight: .semibold))
                 .foregroundColor(.white)
                 .frame(minWidth: 96)
@@ -490,7 +490,7 @@ public struct PhotoGallerySheetView: View {
             }
             .buttonStyle(.plain)
             .disabled(count == 0)
-            .accessibilityLabel("Xóa ảnh đã chọn")
+            .accessibilityLabel("Delete selected photos")
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 5)
@@ -509,8 +509,8 @@ public struct PhotoGallerySheetView: View {
         } else if storedRecords.isEmpty {
             minimalEmptyState(
                 icon: "photo.on.rectangle",
-                title: "Chưa có ảnh nào",
-                subtitle: "Ảnh bạn chụp bằng Align Studio sẽ xuất hiện ở đây."
+                title: "No Photos Yet",
+                subtitle: "Photos taken with Align Studio will appear here."
             )
         } else {
             LazyVStack(alignment: .leading, spacing: 20) {
@@ -559,18 +559,18 @@ public struct PhotoGallerySheetView: View {
         if photoKitAuthorizationStatus == .notDetermined {
             minimalEmptyState(
                 icon: "photo.on.rectangle.angled",
-                title: "Truy cập thư viện ảnh",
-                subtitle: "Cho phép mở ảnh và video trên máy ngay trong ứng dụng.",
-                ctaTitle: "Cho phép"
+                title: "Photo Library Access",
+                subtitle: "Allow opening photos and videos from your device.",
+                ctaTitle: "Allow"
             ) {
                 requestPhotoKitAuthorization()
             }
         } else if photoKitAuthorizationStatus == .denied || photoKitAuthorizationStatus == .restricted {
             minimalEmptyState(
                 icon: "lock",
-                title: "Chưa có quyền truy cập Ảnh",
-                subtitle: "Bật quyền Ảnh trong Cài đặt iPhone để xem thư viện máy.",
-                ctaTitle: "Mở Cài đặt"
+                title: "No Photo Library Access",
+                subtitle: "Enable Photos access in iPhone Settings to browse your library.",
+                ctaTitle: "Open Settings"
             ) {
                 openAppSettings()
             }
@@ -582,16 +582,16 @@ public struct PhotoGallerySheetView: View {
         } else if filteredRecentAssets.isEmpty {
             let emptyTitle: String = {
                 switch appleFilter {
-                case .all: return "Chưa có ảnh hoặc video"
-                case .photos: return "Chưa có ảnh"
-                case .videos: return "Chưa có video"
-                case .favorites: return "Chưa có mục yêu thích"
+                case .all: return "No Photos or Videos"
+                case .photos: return "No Photos"
+                case .videos: return "No Videos"
+                case .favorites: return "No Favorites"
                 }
             }()
             minimalEmptyState(
                 icon: appleFilter.icon,
                 title: emptyTitle,
-                subtitle: "Ảnh và video trên máy sẽ tự động hiển thị tại đây."
+                subtitle: "Photos and videos on your device will appear here."
             )
         } else {
             let pixelSize = CGSize(width: cellSide * max(displayScale, 2.0), height: cellSide * max(displayScale, 2.0))
@@ -687,7 +687,7 @@ public struct PhotoGallerySheetView: View {
         if FileManager.default.fileExists(atPath: url.path) {
             sharePayload = GallerySharePayload(items: [url])
         } else {
-            showTemporaryError("Không tìm thấy tệp ảnh để chia sẻ")
+            showTemporaryError("Could not find photo file to share")
         }
     }
 
@@ -697,7 +697,7 @@ public struct PhotoGallerySheetView: View {
             .map { AppPhotoStorageService.shared.photoURL(for: $0) }
             .filter { FileManager.default.fileExists(atPath: $0.path) }
         guard !urls.isEmpty else {
-            showTemporaryError("Không tìm thấy tệp ảnh để chia sẻ")
+            showTemporaryError("Could not find photo file to share")
             return
         }
         sharePayload = GallerySharePayload(items: urls)
@@ -798,7 +798,7 @@ public struct PhotoGallerySheetView: View {
 
     private func openRecordPreview(_ record: AppPhotoStorageService.StoredPhotoRecord) {
         guard !isOpeningMedia else { return }
-        openingStatusText = "Đang mở ảnh..."
+        openingStatusText = "Opening photo..."
         isOpeningMedia = true
 
         DispatchQueue.global(qos: .userInitiated).async {
@@ -838,7 +838,7 @@ public struct PhotoGallerySheetView: View {
                 if let item = preparedItem {
                     self.selectedPreviewItem = item
                 } else {
-                    self.showTemporaryError("Không thể đọc tệp ảnh này")
+                    self.showTemporaryError("Could not read this photo file")
                 }
             }
         }
@@ -854,7 +854,7 @@ public struct PhotoGallerySheetView: View {
     }
 
     private func loadFullPhotoAndPreview(asset: PHAsset) {
-        openingStatusText = "Đang tải ảnh..."
+        openingStatusText = "Loading photo..."
         isOpeningMedia = true
 
         let manager = PHImageManager.default()
@@ -874,7 +874,7 @@ public struct PhotoGallerySheetView: View {
             guard let uiImage = image else {
                 DispatchQueue.main.async {
                     self.isOpeningMedia = false
-                    self.showTemporaryError("Không thể tải ảnh từ Apple Photos")
+                    self.showTemporaryError("Could not load photo from Apple Photos")
                 }
                 return
             }
@@ -915,7 +915,7 @@ public struct PhotoGallerySheetView: View {
                     if let item = preparedItem {
                         self.selectedPreviewItem = item
                     } else {
-                        self.showTemporaryError("Không thể giải mã ảnh")
+                        self.showTemporaryError("Could not decode photo")
                     }
                 }
             }
@@ -923,7 +923,7 @@ public struct PhotoGallerySheetView: View {
     }
 
     private func loadVideoAndPreview(asset: PHAsset) {
-        openingStatusText = "Đang tải video..."
+        openingStatusText = "Loading video..."
         isOpeningMedia = true
 
         let options = PHVideoRequestOptions()
@@ -937,7 +937,7 @@ public struct PhotoGallerySheetView: View {
                 if let resolvedURL {
                     self.selectedVideoTarget = GalleryVideoPreviewTarget(url: resolvedURL)
                 } else {
-                    self.showTemporaryError("Video này cần được tải về máy trước khi phát")
+                    self.showTemporaryError("Download this video to your device before playing")
                 }
             }
         }
@@ -1063,10 +1063,10 @@ private struct StoredRecordThumbnailCell: View {
         .buttonStyle(.plain)
         .contextMenu {
             Button(action: onShareRequest) {
-                Label("Chia sẻ", systemImage: "square.and.arrow.up")
+                Label("Share", systemImage: "square.and.arrow.up")
             }
             Button(role: .destructive, action: onDeleteRequest) {
-                Label("Xóa ảnh", systemImage: "trash")
+                Label("Delete Photo", systemImage: "trash")
             }
         }
         .onAppear {

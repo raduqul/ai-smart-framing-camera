@@ -25,7 +25,7 @@ struct CompositionPreviewSheet: View {
                     if let choice = selection {
                         VStack(alignment: .leading, spacing: compactHeight ? 12 : 18) {
                             HStack {
-                                Text("PHƯƠNG ÁN \((choices.firstIndex(where: { $0.id == choice.id }) ?? 0) + 1) / \(choices.count)")
+                                Text("OPTION \((choices.firstIndex(where: { $0.id == choice.id }) ?? 0) + 1) / \(choices.count)")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -40,7 +40,7 @@ struct CompositionPreviewSheet: View {
                                 .frame(maxWidth: .infinity)
                                 .frame(height: min(300, geometry.size.height * (compactHeight ? 0.28 : 0.38)))
                                 .background(Color.black, in: RoundedRectangle(cornerRadius: 16))
-                                .accessibilityLabel("Xem trước bố cục \(choice.title)")
+                                .accessibilityLabel("Preview composition \(choice.title)")
 
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(choice.title)
@@ -71,7 +71,7 @@ struct CompositionPreviewSheet: View {
                         Button {
                             if let choice = selection { onSelect(choice.id) }
                         } label: {
-                            Label("Dùng khung này", systemImage: "viewfinder")
+                            Label("Use This Frame", systemImage: "viewfinder")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity, minHeight: 48)
                         }
@@ -79,7 +79,7 @@ struct CompositionPreviewSheet: View {
                         .tint(accent)
                         .foregroundStyle(AlignTheme.studioAccentInk)
                         .disabled(selection == nil)
-                        Text("Ảnh gợi ý không lưu vào thư viện.")
+                        Text("Preview suggestions are not saved to your library.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -91,11 +91,11 @@ struct CompositionPreviewSheet: View {
                 }
             }
             .background(Color(uiColor: .systemGroupedBackground))
-            .navigationTitle("Chọn bố cục")
+            .navigationTitle("Choose Composition")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy", action: onCancel)
+                    Button("Cancel", action: onCancel)
                         .tint(.white)
                 }
             }
@@ -131,7 +131,7 @@ struct CompositionPreviewSheet: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(.white)
-        .accessibilityLabel("Phương án \(number), \(choice.title)")
+        .accessibilityLabel("Option \(number), \(choice.title)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

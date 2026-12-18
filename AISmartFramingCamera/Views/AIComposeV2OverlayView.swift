@@ -105,7 +105,7 @@ public struct AIComposeV2OverlayView: View {
                                 .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                 .scaleEffect(0.62)
                                 .frame(width: 12, height: 12)
-                            Text("Đang phân tích bố cục…")
+                            Text("Analyzing composition…")
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundColor(.white.opacity(0.92))
                                 .shadow(color: .black.opacity(0.75), radius: 3, y: 1)
@@ -246,7 +246,7 @@ public struct AIComposeV2TopDirectorBar: View {
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Đóng AI Compose 2")
+            .accessibilityLabel("Close AI Compose 2")
         }
         .frame(height: 44)
     }
@@ -433,6 +433,6 @@ private struct LiveCompositionScoreBadge: View {
                 .foregroundColor(accent.opacity(0.96))
         }
         .frame(width: 26, height: 26)
-        .accessibilityLabel("Điểm bố cục \(clamped) trên 100")
+        .accessibilityLabel("Composition score \(clamped) out of 100")
     }
 }

@@ -34,7 +34,7 @@ public struct MasterWatermarkConfigSheet: View {
                     .padding(16)
                 }
             }
-            .navigationTitle("Khung Chữ Ký Master")
+            .navigationTitle("Master Watermark Frame")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -52,10 +52,10 @@ public struct MasterWatermarkConfigSheet: View {
         VStack(spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Đóng Khung Master")
+                    Text("Enable Master Frame")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(AlignTheme.studioInkPrimary)
-                    Text("Tự động đính kèm chữ ký viền Leica cho ảnh")
+                    Text("Automatically add a Leica-style signature border to photos")
                         .font(.system(size: 12))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                 }
@@ -69,10 +69,10 @@ public struct MasterWatermarkConfigSheet: View {
 
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Áp dụng cho Video")
+                    Text("Apply to Video")
                         .font(.system(size: 14.5, weight: .medium))
                         .foregroundColor(AlignTheme.studioInkPrimary)
-                    Text("Ghép khung dưới đáy giữ nguyên độ phân giải & âm thanh gốc")
+                    Text("Adds bottom frame while keeping original resolution and audio")
                         .font(.system(size: 11.5))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                 }
@@ -91,11 +91,11 @@ public struct MasterWatermarkConfigSheet: View {
     @ViewBuilder
     private var deviceNameSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("TÊN THIẾT BỊ / THƯƠNG HIỆU")
+            Text("DEVICE / BRAND NAME")
                 .font(.system(size: 11, weight: .bold, design: .monospaced))
                 .foregroundColor(Color(red: 161/255, green: 161/255, blue: 170/255))
 
-            TextField("Nhập tên hiển thị...", text: $viewModel.masterWatermarkDeviceName)
+            TextField("Enter display name...", text: $viewModel.masterWatermarkDeviceName)
                 .font(.system(size: 14, weight: .medium))
                 .padding(12)
                 .background(Color(red: 36/255, green: 36/255, blue: 41/255))
@@ -172,7 +172,7 @@ public struct MasterWatermarkConfigSheet: View {
             HStack(spacing: 8) {
                 logoStyleButton(title: "Logo App", style: .alignStudio, icon: "viewfinder")
                 logoStyleButton(title: "Apple", style: .appleIcon, icon: "apple.logo")
-                logoStyleButton(title: "Ống kính", style: .aperturePro, icon: "camera.aperture")
+                logoStyleButton(title: "Lens", style: .aperturePro, icon: "camera.aperture")
                 logoStyleButton(title: "Ẩn", style: .none, icon: "slash.circle")
             }
 
@@ -180,7 +180,7 @@ public struct MasterWatermarkConfigSheet: View {
                 HStack(spacing: 8) {
                     Image(systemName: "photo.badge.plus")
                         .font(.system(size: 14))
-                    Text(hasCustomLogo ? "Đã chọn ảnh tự chọn (Nhấn để đổi)" : "Tải logo từ Thư viện ảnh")
+                    Text(hasCustomLogo ? "Custom logo selected (Tap to change)" : "Load logo from Photos")
                         .font(.system(size: 13, weight: .medium))
                 }
                 .frame(maxWidth: .infinity)
@@ -212,7 +212,7 @@ public struct MasterWatermarkConfigSheet: View {
     @ViewBuilder
     private var previewSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("XEM TRƯỚC KHUNG WATERMARK")
+            Text("WATERMARK PREVIEW")
                 .font(.system(size: 11, weight: .bold, design: .monospaced))
                 .foregroundColor(Color(red: 161/255, green: 161/255, blue: 170/255))
 

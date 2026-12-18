@@ -20,9 +20,9 @@ public struct PhotoboothTopBar: View {
         let target = mode.targetTakeCount(for: layout)
         switch mode {
         case .exact:
-            return "Đúng \(slots)"
+            return "Exact \(slots)"
         case .plusTwo, .doublePool:
-            return "Chụp \(target) chọn \(slots)"
+            return "Shoot \(target), pick \(slots)"
         }
     }
 
@@ -50,7 +50,7 @@ public struct PhotoboothTopBar: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Thoát Photobooth")
+            .accessibilityLabel("Exit Photobooth")
 
             Spacer(minLength: 2)
 
@@ -79,14 +79,14 @@ public struct PhotoboothTopBar: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(viewModel.isPhotoboothSequenceRunning)
-                .accessibilityLabel("Chọn bố cục và khung in Photobooth")
+                .accessibilityLabel("Choose Photobooth layout and frame")
 
                 Rectangle()
                     .fill(AlignTheme.studioHairlineSubtle)
                     .frame(width: 0.5, height: 15)
 
                 Menu {
-                    Section("Số ảnh chụp mỗi lượt") {
+                    Section("Shots per Session") {
                         ForEach(PhotoboothCapturePoolMode.allCases) { mode in
                             Button(action: {
                                 viewModel.setPhotoboothCapturePoolMode(mode)
@@ -105,13 +105,13 @@ public struct PhotoboothTopBar: View {
                             viewModel.togglePhotoboothPoseCue()
                         }) {
                             Label(
-                                viewModel.isPhotoboothPoseCueEnabled ? "Tắt gợi ý tạo dáng" : "Bật gợi ý tạo dáng",
+                                viewModel.isPhotoboothPoseCueEnabled ? "Hide Pose Cues" : "Show Pose Cues",
                                 systemImage: viewModel.isPhotoboothPoseCueEnabled ? "checkmark.circle.fill" : "circle"
                             )
                         }
                     }
                 } label: {
-                    Text(poolMode == .exact ? "Đúng \(layout.slotCount)" : "\(poolMode.targetTakeCount(for: layout))→\(layout.slotCount)")
+                    Text(poolMode == .exact ? "Exact \(layout.slotCount)" : "\(poolMode.targetTakeCount(for: layout))→\(layout.slotCount)")
                         .font(.system(size: compact ? 11.5 : 12, weight: .medium, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkPrimary)
                         .padding(.horizontal, compact ? 8 : 10)
@@ -119,7 +119,7 @@ public struct PhotoboothTopBar: View {
                         .contentShape(Rectangle())
                 }
                 .disabled(viewModel.isPhotoboothSequenceRunning)
-                .accessibilityLabel("Chọn chế độ chụp nhiều ảnh để chọn")
+                .accessibilityLabel("Choose multi-take selection mode")
 
                 Rectangle()
                     .fill(AlignTheme.studioHairlineSubtle)
@@ -142,7 +142,7 @@ public struct PhotoboothTopBar: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(viewModel.isPhotoboothSequenceRunning)
-                .accessibilityLabel("Thay đổi thời gian đếm ngược Photobooth")
+                .accessibilityLabel("Change Photobooth countdown timer")
             }
             .padding(.horizontal, 3)
             .frame(height: 36)
@@ -172,7 +172,7 @@ public struct PhotoboothTopBar: View {
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
-            .accessibilityLabel("Chọn ảnh từ Thư viện")
+            .accessibilityLabel("Pick photo from Library")
             .onChangeCompatible(of: selectedPickerItems) { items in
                 guard !items.isEmpty else { return }
                 let pickedItems = items
@@ -292,7 +292,7 @@ public struct PhotoboothViewfinderOverlay: View {
                                     .frame(width: 5.5, height: 5.5)
 
                                 if let retakeIdx {
-                                    Text("Chụp lại ô #\(retakeIdx + 1)")
+                                    Text("Retake slot #\(retakeIdx + 1)")
                                         .font(.system(size: 12, weight: .semibold, design: .rounded))
                                         .foregroundColor(AlignTheme.studioInkPrimary)
                                 } else {
@@ -517,7 +517,7 @@ public struct PhotoboothViewfinderOverlay: View {
 
     private func retakeStatusBottomRow(slotIndex: Int) -> some View {
         HStack(spacing: 10) {
-            Text("Bấm chụp để thay khung #\(slotIndex + 1)")
+            Text("Tap shutter to replace slot #\(slotIndex + 1)")
                 .font(.system(size: 12.5, weight: .medium, design: .rounded))
                 .foregroundColor(AlignTheme.studioInkPrimary)
                 .lineLimit(1)
@@ -528,7 +528,7 @@ public struct PhotoboothViewfinderOverlay: View {
                 viewModel.cancelPhotoboothRetakeTarget()
                 viewModel.openPhotoboothEditor()
             }) {
-                Text("Quay lại")
+                Text("Back")
                     .font(.system(size: 12.5, weight: .semibold, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkPrimary)
                     .padding(.horizontal, 14)
@@ -574,10 +574,10 @@ public struct PhotoboothViewfinderOverlay: View {
                 )
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Đã chụp \(currentCount)/\(targetCount)")
+                Text("Shot \(currentCount)/\(targetCount)")
                     .font(.system(size: 12.5, weight: .semibold, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkPrimary)
-                Text("Giữ ảnh này hay chụp lại?")
+                Text("Keep this photo or retake?")
                     .font(.system(size: 11, weight: .regular, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkSecondary)
             }
@@ -587,7 +587,7 @@ public struct PhotoboothViewfinderOverlay: View {
             Button(action: {
                 viewModel.retryPendingPhotoboothTake()
             }) {
-                Text("Chụp lại")
+                Text("Retake")
                     .font(.system(size: 12.5, weight: .medium, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkPrimary)
                     .padding(.horizontal, 12)
@@ -769,8 +769,8 @@ public struct PhotoboothViewfinderOverlay: View {
         let activeFrame = viewModel.photoboothStripConfig.frameStyle
         let targetTakes = viewModel.photoboothCapturePoolMode.targetTakeCount(for: activeLayout)
         let ctaLabel = targetTakes > activeLayout.slotCount
-            ? "Bắt đầu chụp (\(targetTakes)→\(activeLayout.slotCount) ảnh)"
-            : "Bắt đầu chụp (\(activeLayout.slotCount) ảnh)"
+            ? "Start Shooting (\(targetTakes)→\(activeLayout.slotCount) shots)"
+            : "Start Shooting (\(activeLayout.slotCount) shots)"
 
         return NavigationStack {
             VStack(spacing: 0) {
@@ -804,7 +804,7 @@ public struct PhotoboothViewfinderOverlay: View {
                 .background(AlignTheme.studioSurface.ignoresSafeArea(edges: .bottom))
             }
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle("Chọn khung trước khi chụp")
+            .navigationTitle("Choose Frame Before Shooting")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
@@ -828,7 +828,7 @@ public struct PhotoboothViewfinderOverlay: View {
         return VStack(alignment: .leading, spacing: 18) {
             // 1. Bố cục (đủ 10 bố cục kể cả Polaroid & Tạp chí 3 khung)
             VStack(alignment: .leading, spacing: 8) {
-                Text("Bố cục")
+                Text("Layout")
                     .font(.system(size: 12, weight: .semibold, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .padding(.horizontal, 16)
@@ -844,7 +844,7 @@ public struct PhotoboothViewfinderOverlay: View {
                                     Text(item.shortBadge)
                                         .font(.system(size: 12.5, weight: isSel ? .semibold : .medium, design: .rounded))
                                         .foregroundColor(AlignTheme.studioInkPrimary)
-                                    Text("\(item.slotCount) ảnh")
+                                    Text("\(item.slotCount) shots")
                                         .font(.system(size: 10, weight: .regular, design: .rounded))
                                         .foregroundColor(isSel ? AlignTheme.studioInkPrimary.opacity(0.75) : AlignTheme.studioInkSecondary)
                                 }
@@ -869,7 +869,7 @@ public struct PhotoboothViewfinderOverlay: View {
 
             // 2. Chế độ chụp nhiều chọn ảnh đẹp + Gợi ý tạo dáng
             VStack(alignment: .leading, spacing: 8) {
-                Text("Chụp chọn ảnh")
+                Text("Take Selection")
                     .font(.system(size: 12, weight: .semibold, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .padding(.horizontal, 16)
@@ -879,8 +879,8 @@ public struct PhotoboothViewfinderOverlay: View {
                         let isSel = (viewModel.photoboothCapturePoolMode == mode)
                         let target = mode.targetTakeCount(for: activeLayout)
                         let label = mode == .exact
-                            ? "Đúng \(activeLayout.slotCount)"
-                            : "Chụp \(target) chọn \(activeLayout.slotCount)"
+                            ? "Exact \(activeLayout.slotCount)"
+                            : "Shoot \(target), pick \(activeLayout.slotCount)"
                         Button(action: {
                             viewModel.setPhotoboothCapturePoolMode(mode)
                         }) {
@@ -908,7 +908,7 @@ public struct PhotoboothViewfinderOverlay: View {
 
                 // Bật nhanh mã QR ngay khi chọn khung trước lúc chụp (dùng được trên mọi khung & bố cục)
                 Toggle(isOn: $viewModel.photoboothStripConfig.showQRStamp) {
-                    Text("Thêm mã QR vào khung")
+                    Text("Add QR Code to Frame")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkPrimary)
                 }
@@ -1127,7 +1127,7 @@ public struct PhotoboothBottomControlDeck: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isRunning)
-                .accessibilityLabel("Chọn bố cục và khung Photobooth")
+                .accessibilityLabel("Choose Photobooth layout and frame")
 
                 liveBackdropTriggerButton
                     .frame(maxWidth: .infinity)
@@ -1145,10 +1145,10 @@ public struct PhotoboothBottomControlDeck: View {
                     }()
                     let flashLabel: String = {
                         switch flashMode {
-                        case .on: return "Đèn: Bật"
-                        case .auto: return "Đèn: Auto"
-                        case .off: return "Đèn: Tắt"
-                        @unknown default: return "Đèn"
+                        case .on: return "Flash: On"
+                        case .auto: return "Flash: Auto"
+                        case .off: return "Flash: Off"
+                        @unknown default: return "Flash"
                         }
                     }()
                     let flashActive = (flashMode == .on)
@@ -1180,7 +1180,7 @@ public struct PhotoboothBottomControlDeck: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isRunning)
-                .accessibilityLabel("Chuyển chế độ đèn Flash")
+                .accessibilityLabel("Toggle Flash mode")
             }
             .padding(.horizontal, compact ? 16 : 20)
             .padding(.bottom, 4)
@@ -1264,7 +1264,7 @@ public struct PhotoboothBottomControlDeck: View {
         }
         .buttonStyle(.plain)
         .disabled(!hasPhotos || viewModel.isPhotoboothSequenceRunning)
-        .accessibilityLabel(hasPhotos ? "Mở trình chỉnh sửa Photobooth (\(count) ảnh)" : "Chưa có ảnh Photobooth")
+        .accessibilityLabel(hasPhotos ? "Open Photobooth editor (\(count) photos)" : "No Photobooth photos yet")
     }
 
     private var liveBackdropTriggerButton: some View {
@@ -1292,7 +1292,7 @@ public struct PhotoboothBottomControlDeck: View {
                     Image(systemName: "person.crop.rectangle")
                         .font(.system(size: 12, weight: .medium))
                 }
-                Text(isOn ? activeBG.displayName : "Phông nền")
+                Text(isOn ? activeBG.displayName : "Backdrop")
                     .font(.system(size: 11.5, weight: (isTrayOpen || isOn) ? .semibold : .medium, design: .rounded))
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
@@ -1316,6 +1316,6 @@ public struct PhotoboothBottomControlDeck: View {
         }
         .buttonStyle(.plain)
         .disabled(viewModel.isPhotoboothSequenceRunning)
-        .accessibilityLabel("Chọn phông nền studio giả lập trực tiếp")
+        .accessibilityLabel("Choose live virtual studio backdrop")
     }
 }

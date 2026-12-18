@@ -478,7 +478,7 @@ public struct PhotoInteractiveCropOverlayView: View {
         if let _ = cropState.aspectRatio.numericRatio {
             ratioTag = cropState.aspectRatio.rawValue
         } else if cropState.lockOriginalAspect {
-            ratioTag = "Gốc (Khóa)"
+            ratioTag = "Original (Locked)"
         } else {
             ratioTag = "Tự do"
         }
@@ -771,11 +771,11 @@ public struct PhotoDarkroomLiveThumbCard: View {
         .buttonStyle(.plain)
         .contextMenu {
             Button(action: onToggleFavorite) {
-                Label(isFavorited ? "Bỏ khỏi Yêu thích" : "Thêm vào Yêu thích", systemImage: isFavorited ? "heart.slash" : "heart")
+                Label(isFavorited ? "Remove from Favorites" : "Add to Favorites", systemImage: isFavorited ? "heart.slash" : "heart")
             }
             if let onDeleteCustom {
                 Button(role: .destructive, action: onDeleteCustom) {
-                    Label("Xóa công thức", systemImage: "trash")
+                    Label("Delete Recipe", systemImage: "trash")
                 }
             }
         }
@@ -796,15 +796,15 @@ public struct PhotoDarkroomLiveThumbCard: View {
 // MARK: - Complete Zero-Stacking 4-Tab Darkroom Studio Bottom Deck (In-Place Replacement)
 public struct PhotoDarkroomStudioDeckView: View {
     private enum DetailSubParam: String, CaseIterable, Identifiable {
-        case sharpness = "Độ nét"
+        case sharpness = "Sharpness"
         case clarity = "Clarity"
         var id: String { rawValue }
     }
 
     private enum HSLSubAxis: String, CaseIterable, Identifiable {
-        case hue = "Sắc màu"
-        case saturation = "Bão hòa"
-        case luminance = "Độ sáng"
+        case hue = "Hue"
+        case saturation = "Saturation"
+        case luminance = "Luminance"
         var id: String { rawValue }
     }
 
@@ -973,11 +973,11 @@ public struct PhotoDarkroomStudioDeckView: View {
 
     private func applePhotosTabTitle(for tab: PhotoDarkroomMainTab) -> String {
         switch tab {
-        case .adjust: return "Điều chỉnh"
-        case .looks: return "Bộ lọc"
+        case .adjust: return "Adjust"
+        case .looks: return "Looks"
         case .effects: return "Hiệu ứng"
         case .aiEdit: return "Sửa AI"
-        case .crop: return "Cắt xén"
+        case .crop: return "Crop"
         }
     }
 
@@ -1094,9 +1094,9 @@ public struct PhotoDarkroomStudioDeckView: View {
     private func looksSubTabTitle(for sub: PhotoLooksSubTab) -> String {
         switch sub {
         case .films: return "Phim"
-        case .recipes: return "Công thức"
-        case .mine: return "Của tôi"
-        case .favorites: return "Yêu thích"
+        case .recipes: return "Recipes"
+        case .mine: return "Mine"
+        case .favorites: return "Favorites"
         }
     }
 
@@ -1158,7 +1158,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                 )
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Quay lại")
+        .accessibilityLabel("Back")
     }
 
     private func resetChipButton(action: @escaping () -> Void) -> some View {
@@ -1170,7 +1170,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                 )
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Đặt lại thông số")
+        .accessibilityLabel("Reset parameters")
     }
 
     // MARK: - TAB 1: BỘ LỌC (Looks & Recipes — Borderless on Pure Black)
@@ -1209,7 +1209,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(.trailing, 14)
-                .accessibilityLabel("Xem tất cả màu phim và công thức")
+                .accessibilityLabel("Browse all film looks and recipes")
             }
             .padding(.top, 2)
 
@@ -1344,7 +1344,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                 .buttonStyle(.plain)
 
                 if customRecipes.isEmpty {
-                    Text("Lưu màu phim, hiệu ứng và thông số\nthành công thức riêng để dùng lại.")
+                    Text("Save film looks, effects, and edits\nas a custom recipe to reuse.")
                         .font(.system(size: 11.0, weight: .regular, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                         .lineSpacing(2.5)
@@ -1399,7 +1399,7 @@ public struct PhotoDarkroomStudioDeckView: View {
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 if favFilms.isEmpty && favRecipes.isEmpty {
-                    Text("Nhấn giữ vào màu phim hoặc công thức\nđể lưu nhanh vào Yêu thích.")
+                    Text("Long-press a film look or recipe\nto add it to Favorites.")
                         .font(.system(size: 11.0, weight: .regular, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                         .lineSpacing(2.5)
@@ -1464,7 +1464,7 @@ public struct PhotoDarkroomStudioDeckView: View {
     }
 
     private var inPlaceFilmIntensityView: some View {
-        let title = editState.activeRecipeName ?? (FilmPreset(rawValue: editState.presetRawValue)?.cameraDisplayTag ?? "Màu phim")
+        let title = editState.activeRecipeName ?? (FilmPreset(rawValue: editState.presetRawValue)?.cameraDisplayTag ?? "Film Look")
         let canReset = abs(editState.filmIntensity - 1.0) > 0.01
         return VStack(spacing: 12) {
             HStack(spacing: 10) {
@@ -1478,7 +1478,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                         .tracking(0.5)
                         .foregroundColor(AlignTheme.studioInkPrimary)
                         .lineLimit(1)
-                    Text("Cường độ màu phim")
+                    Text("Film Look Intensity")
                         .font(.system(size: 10.0, weight: .medium, design: .rounded))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                 }
@@ -1538,7 +1538,7 @@ public struct PhotoDarkroomStudioDeckView: View {
             ZStack {
                 if isEditingAIDial {
                     HStack(spacing: 6) {
-                        Text("AI Tự động")
+                        Text("Auto AI")
                             .font(.system(size: 13.0, weight: .semibold, design: .default))
                             .foregroundColor(Color.white.opacity(0.95))
 
@@ -1573,7 +1573,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                     Spacer()
                     if isEditingAIDial {
                         Button(action: { onToggleAIEnhance() }) {
-                            Text(editState.isAIEnhanced ? "Bật" : "Tắt")
+                            Text(editState.isAIEnhanced ? "On" : "Off")
                                 .font(.system(size: 11.0, weight: .semibold, design: .default))
                                 .foregroundColor(editState.isAIEnhanced ? .black : Color.white.opacity(0.74))
                                 .padding(.horizontal, 10)
@@ -1592,7 +1592,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                                 .frame(width: 24, height: 24)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Đặt lại \(activeTool.localizedSubtitle)")
+                        .accessibilityLabel("Reset \(activeTool.localizedSubtitle)")
                     }
                 }
             }
@@ -2165,11 +2165,11 @@ public struct PhotoDarkroomStudioDeckView: View {
     private func effectHeaderAccessory(for kind: PhotoEffectKind) -> some View {
         switch kind {
         case .grain:
-            twoParamToggleHeader(primaryLabel: "Hạt phim", secondaryLabel: "Cỡ hạt", canUseSecondary: editState.effects.grain >= 0.01)
+            twoParamToggleHeader(primaryLabel: "Grain", secondaryLabel: "Size", canUseSecondary: editState.effects.grain >= 0.01)
         case .vignette:
-            twoParamToggleHeader(primaryLabel: "Tối góc", secondaryLabel: "Bán kính", canUseSecondary: editState.effects.vignette >= 0.01)
+            twoParamToggleHeader(primaryLabel: "Vignette", secondaryLabel: "Radius", canUseSecondary: editState.effects.vignette >= 0.01)
         case .bloom:
-            twoParamToggleHeader(primaryLabel: "Tỏa sáng", secondaryLabel: "Độ lan", canUseSecondary: editState.effects.bloom >= 0.01)
+            twoParamToggleHeader(primaryLabel: "Bloom", secondaryLabel: "Spread", canUseSecondary: editState.effects.bloom >= 0.01)
         case .flare:
             HStack(spacing: 6) {
                 Text(kind.localizedSubtitle)
@@ -2195,7 +2195,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                     .foregroundColor(AlignTheme.studioInkPrimary)
                 Menu {
                     ForEach(0..<8, id: \.self) { idx in
-                        Button("Mẫu lọt sáng \(idx + 1)") {
+                        Button("Light Leak \(idx + 1)") {
                             applyImmediateChange {
                                 $0.effects.leakPattern = idx
                                 if $0.effects.leak < 0.05 { $0.effects.leak = 0.55 }
@@ -2242,7 +2242,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                     .foregroundColor(AlignTheme.studioInkPrimary)
                 Menu {
                     ForEach(0..<5, id: \.self) { idx in
-                        Button("Bụi phim \(idx + 1)") {
+                        Button("Film Dust \(idx + 1)") {
                             applyImmediateChange {
                                 $0.effects.dustSeed = idx
                                 if $0.effects.dust < 0.05 { $0.effects.dust = 0.50 }
@@ -2250,7 +2250,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                         }
                     }
                 } label: {
-                    compactVariantPill("Bụi \(editState.effects.dustSeed + 1)/5")
+                    compactVariantPill("Dust \(editState.effects.dustSeed + 1)/5")
                 }
                 Button(action: {
                     applyImmediateChange {
@@ -2596,7 +2596,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                         applyImmediateChange { $0.tools.crop = .identity }
                         selectedCropSubTool = nil
                     }) {
-                        Text("Đặt lại khung cắt")
+                        Text("Reset Crop")
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundColor(Color.white.opacity(0.72))
                             .padding(.horizontal, 10)
@@ -2610,7 +2610,7 @@ public struct PhotoDarkroomStudioDeckView: View {
             HStack(spacing: 0) {
                 studioCircleTile(
                     icon: .aspectRatio,
-                    label: ratioModified ? cropAspectStatusLabel : "Tỷ lệ",
+                    label: ratioModified ? cropAspectStatusLabel : "Aspect",
                     isModified: ratioModified
                 ) {
                     selectedCropSubTool = .aspectRatio
@@ -2619,7 +2619,7 @@ public struct PhotoDarkroomStudioDeckView: View {
 
                 studioCircleTile(
                     icon: .straighten,
-                    label: angleModified ? String(format: "%+.1f°", editState.tools.crop.straightenDegrees) : "Cân góc",
+                    label: angleModified ? String(format: "%+.1f°", editState.tools.crop.straightenDegrees) : "Straighten",
                     isModified: angleModified
                 ) {
                     selectedCropSubTool = .straighten
@@ -2758,7 +2758,7 @@ public struct PhotoDarkroomStudioDeckView: View {
                     backChipButton {
                         withAnimation(.easeInOut(duration: 0.16)) { selectedCropSubTool = nil }
                     }
-                    Text("CÂN THẲNG GÓC")
+                    Text("STRAIGHTEN")
                         .font(.system(size: 11.0, weight: .bold, design: .monospaced))
                         .tracking(0.5)
                         .foregroundColor(AlignTheme.studioInkPrimary)
@@ -2878,8 +2878,8 @@ public struct PhotoDarkroomCatalogSheetView: View {
         NavigationStack {
             VStack(spacing: 12) {
                 Picker("", selection: $browseRecipes) {
-                    Text("Phim màu").tag(false)
-                    Text("Công thức").tag(true)
+                    Text("Film Looks").tag(false)
+                    Text("Recipes").tag(true)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16)
@@ -2954,11 +2954,11 @@ public struct PhotoDarkroomCatalogSheetView: View {
             }
             .padding(.top, 8)
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle(browseRecipes ? "Tất cả Công thức" : "Tất cả Màu phim")
+            .navigationTitle(browseRecipes ? "All Recipes" : "All Film Looks")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                         .foregroundColor(AlignTheme.studioInkPrimary)
                 }
             }
@@ -2982,11 +2982,11 @@ public struct PhotoSaveRecipeSheetView: View {
     public var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Lưu toàn bộ màu phim (\(activePresetName)), hiệu ứng và thông số chỉnh hiện tại thành công thức riêng để áp dụng nhanh cho các ảnh sau.")
+                Text("Save the current film look (\(activePresetName)), effects, and adjustments as a custom recipe.")
                     .font(.system(size: 13, weight: .regular, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkSecondary)
 
-                TextField("Tên công thức (vd: Nắng Chiều Sài Gòn)", text: $recipeName)
+                TextField("Recipe name (e.g. Golden Hour)", text: $recipeName)
                     .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(AlignTheme.studioInkPrimary)
                     .padding(13)
@@ -2997,11 +2997,11 @@ public struct PhotoSaveRecipeSheetView: View {
 
                 Button(action: {
                     let trimmed = recipeName.trimmingCharacters(in: .whitespacesAndNewlines)
-                    let finalName = trimmed.isEmpty ? "CÔNG THỨC MỚI" : trimmed
+                    let finalName = trimmed.isEmpty ? "NEW RECIPE" : trimmed
                     onSave(finalName)
                     dismiss()
                 }) {
-                    Text("Lưu công thức")
+                    Text("Save Recipe")
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
                         .foregroundColor(AlignTheme.studioActivePillInk)
                         .frame(maxWidth: .infinity)
@@ -3014,11 +3014,11 @@ public struct PhotoSaveRecipeSheetView: View {
             }
             .padding(20)
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle("Tạo Công thức mới")
+            .navigationTitle("New Recipe")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarLeading) {
-                    Button("Hủy") { dismiss() }
+                    Button("Cancel") { dismiss() }
                         .foregroundColor(AlignTheme.studioInkSecondary)
                 }
             }

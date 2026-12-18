@@ -250,7 +250,7 @@ public struct VideoMotionBoxOverlayLayer: View {
                             Image(systemName: "viewfinder")
                                 .font(.system(size: 20, weight: .light))
                                 .foregroundColor(.white.opacity(0.90))
-                            Text("Đang nhận diện chủ thể...")
+                            Text("Detecting subject...")
                                 .font(.system(size: 13.5, weight: .medium, design: .rounded))
                                 .foregroundColor(.white)
                                 .shadow(color: .black.opacity(0.55), radius: 6, y: 1)
@@ -268,10 +268,10 @@ public struct VideoMotionBoxOverlayLayer: View {
                     }
                     .buttonStyle(.plain)
                     .padding(.top, 12)
-                    .accessibilityLabel("Chọn lại chủ thể khác")
+                    .accessibilityLabel("Pick a different subject")
                 } else {
                     // Quiet top guidance pill (Samsung f_03)
-                    Text(isCorrectionMode ? "Chạm đúng chủ thể để sửa mốc" : "Chạm hoặc kéo chọn chủ thể")
+                    Text(isCorrectionMode ? "Tap subject to correct anchor" : "Tap or drag to select subject")
                         .font(.system(size: 12.5, weight: .medium, design: .rounded))
                         .foregroundColor(.white)
                         .padding(.horizontal, 13)
@@ -570,7 +570,7 @@ public struct VideoMotionSelectionBottomBar: View {
 
                 HStack(spacing: 12) {
                     Button(action: onCancel) {
-                        Text("Hủy")
+                        Text("Cancel")
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
                             .foregroundColor(.white.opacity(0.86))
                             .frame(width: 92, height: 44)
@@ -579,7 +579,7 @@ public struct VideoMotionSelectionBottomBar: View {
                     .buttonStyle(.plain)
 
                     Button(action: onConfirm) {
-                        Text(isCorrectionMode ? "Cập nhật mốc" : "Theo dõi")
+                        Text(isCorrectionMode ? "Update Anchor" : "Track")
                             .font(.system(size: 14.5, weight: .semibold, design: .rounded))
                             .foregroundColor(.black)
                             .frame(maxWidth: .infinity)
@@ -602,7 +602,7 @@ public struct VideoMotionSelectionBottomBar: View {
                 .padding(.horizontal, 18)
 
                 Button(action: onCancel) {
-                    Text("Hủy")
+                    Text("Cancel")
                         .font(.system(size: 14, weight: .medium, design: .rounded))
                         .foregroundColor(.white.opacity(0.68))
                         .frame(height: 36)
@@ -666,7 +666,7 @@ public struct VideoMotionBorderlessProgressOverlay: View {
                         .multilineTextAlignment(.center)
                 }
                 Button(action: onCancel) {
-                    Text("Hủy")
+                    Text("Cancel")
                         .font(.system(size: 13.5, weight: .medium, design: .rounded))
                         .foregroundColor(.white)
                         .padding(.horizontal, 24)
@@ -750,15 +750,15 @@ public struct VideoMotionPreviewBottomBar: View {
 
     private var quietCaption: String? {
         if isComparingOriginal {
-            return "Đang xem bản gốc"
+            return "Viewing original"
         }
         if hitZoomCap {
-            return "Đã giới hạn độ phóng để giữ độ nét"
+            return "Zoom capped to preserve sharpness"
         }
         if occludedFrames > 0 {
-            return "Đã nối mượt đoạn chủ thể bị che khuất"
+            return "Smoothed occluded tracking segment"
         }
-        return "Giữ vào video để so sánh bản gốc"
+        return "Hold video to compare original"
     }
 
     public var body: some View {
@@ -801,7 +801,7 @@ public struct VideoMotionPreviewBottomBar: View {
             // Row 3: Monochrome Neutral "Chọn lại" + Snow White "Xong"
             HStack(spacing: 12) {
                 Button(action: onReselectSubject) {
-                    Text("Chọn lại")
+                    Text("Reselect")
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
                         .foregroundColor(.white.opacity(0.88))
                         .frame(maxWidth: .infinity)

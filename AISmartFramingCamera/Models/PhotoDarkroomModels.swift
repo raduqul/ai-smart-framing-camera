@@ -3,8 +3,8 @@ import CoreGraphics
 
 // MARK: - Darkroom Navigation Tabs (5-Tab Clean Architecture)
 public enum PhotoDarkroomMainTab: String, CaseIterable, Identifiable, Sendable {
-    case looks = "Màu"
-    case adjust = "Chỉnh"
+    case looks = "Looks"
+    case adjust = "Adjust"
     case effects = "Hiệu ứng"
     case aiEdit = "Sửa AI"
     case crop = "Cắt"
@@ -90,7 +90,7 @@ public enum PhotoCropSubTool: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .aspectRatio: return "TỶ LỆ"
-        case .straighten: return "CÂN GÓC"
+        case .straighten: return "STRAIGHTEN"
         case .rotate90: return "XOAY 90°"
         case .flipHorizontal: return "LẬT NGANG"
         }
@@ -99,9 +99,9 @@ public enum PhotoCropSubTool: String, CaseIterable, Identifiable, Sendable {
 
 public enum PhotoLooksSubTab: String, CaseIterable, Identifiable, Sendable {
     case films = "PHIM"
-    case recipes = "CÔNG THỨC"
-    case mine = "CỦA TÔI"
-    case favorites = "YÊU THÍCH"
+    case recipes = "RECIPES"
+    case mine = "MINE"
+    case favorites = "FAVORITES"
 
     public var id: String { rawValue }
 }
@@ -146,20 +146,20 @@ public enum PhotoEffectKind: String, CaseIterable, Identifiable, Sendable {
 
     public var localizedSubtitle: String {
         switch self {
-        case .grain: return "Hạt phim"
-        case .vignette: return "Tối góc"
-        case .halation: return "Quầng đỏ"
-        case .bloom: return "Tỏa sáng"
-        case .flare: return "Lóa nắng"
-        case .leak: return "Lọt sáng"
-        case .burn: return "Cháy mép"
-        case .expired: return "Hết hạn"
+        case .grain: return "Grain"
+        case .vignette: return "Vignette"
+        case .halation: return "Halation"
+        case .bloom: return "Bloom"
+        case .flare: return "Sun Flare"
+        case .leak: return "Light Leak"
+        case .burn: return "Edge Burn"
+        case .expired: return "Expired Film"
         case .fade: return "Phai mờ"
-        case .dust: return "Bụi phim"
-        case .prism: return "Lăng kính"
-        case .star: return "Sao sáng"
-        case .date: return "Ngày giờ"
-        case .frame: return "Khung ảnh"
+        case .dust: return "Film Dust"
+        case .prism: return "Prism"
+        case .star: return "Starburst"
+        case .date: return "Date Stamp"
+        case .frame: return "Frame"
         }
     }
 
@@ -241,21 +241,21 @@ public enum PhotoToolKind: String, CaseIterable, Identifiable, Sendable {
     public var localizedSubtitle: String {
         switch self {
         case .crop: return "Cắt & Xoay"
-        case .brilliance: return "Độ chói"
-        case .exposure: return "Phơi sáng"
-        case .warmth: return "Độ ấm"
-        case .tint: return "Sắc độ"
-        case .contrast: return "Tương phản"
-        case .brightness: return "Độ sáng"
-        case .blackPoint: return "Điểm đen"
-        case .whites: return "Điểm trắng"
-        case .highlights: return "Vùng sáng"
-        case .shadows: return "Vùng tối"
-        case .saturation: return "Bão hòa"
+        case .brilliance: return "Brilliance"
+        case .exposure: return "Exposure"
+        case .warmth: return "Warmth"
+        case .tint: return "Tint"
+        case .contrast: return "Contrast"
+        case .brightness: return "Luminance"
+        case .blackPoint: return "Black Point"
+        case .whites: return "Whites"
+        case .highlights: return "Highlights"
+        case .shadows: return "Shadows"
+        case .saturation: return "Saturation"
         case .vibrance: return "Rực rỡ"
-        case .hsl: return "Màu HSL"
-        case .curves: return "Đường cong"
-        case .detail: return "Độ nét"
+        case .hsl: return "HSL Color"
+        case .curves: return "Curves"
+        case .detail: return "Sharpness"
         case .noiseReduction: return "Khử nhiễu"
         }
     }
@@ -294,10 +294,10 @@ public enum PhotoFlareStyle: Int, CaseIterable, Identifiable, Codable, Sendable 
 
     public var displayName: String {
         switch self {
-        case .topLeftSun: return "Nắng trái"
-        case .topRightSun: return "Nắng phải"
+        case .topLeftSun: return "Left Sun"
+        case .topRightSun: return "Right Sun"
         case .anamorphicStreak: return "Tia ngang"
-        case .opticalHalo: return "Quầng tròn"
+        case .opticalHalo: return "Optical Halo"
         }
     }
 }
@@ -312,10 +312,10 @@ public enum PhotoBurnEdge: Int, CaseIterable, Identifiable, Codable, Sendable {
 
     public var displayName: String {
         switch self {
-        case .left: return "Mép trái"
-        case .right: return "Mép phải"
-        case .top: return "Mép trên"
-        case .bottom: return "Mép dưới"
+        case .left: return "Left Edge"
+        case .right: return "Right Edge"
+        case .top: return "Top Edge"
+        case .bottom: return "Bottom Edge"
         }
     }
 }
@@ -330,8 +330,8 @@ public enum PhotoPrismAxis: Int, CaseIterable, Identifiable, Codable, Sendable {
     public var displayName: String {
         switch self {
         case .horizontal: return "Ngang"
-        case .vertical: return "Dọc"
-        case .diagonal: return "Chéo"
+        case .vertical: return "Vertical"
+        case .diagonal: return "Diagonal"
         }
     }
 }
@@ -344,8 +344,8 @@ public enum PhotoStarPoints: Int, CaseIterable, Identifiable, Codable, Sendable 
 
     public var displayName: String {
         switch self {
-        case .four: return "4 cánh"
-        case .six: return "6 cánh"
+        case .four: return "4-Point"
+        case .six: return "6-Point"
         }
     }
 }
@@ -360,7 +360,7 @@ public enum PhotoDateStampMode: String, CaseIterable, Identifiable, Codable, Sen
 
     public var displayName: String {
         switch self {
-        case .off: return "Tắt"
+        case .off: return "Off"
         case .classicQuartz: return "Quartz"
         case .retroLED: return "LED 90s"
         case .compactSlanted: return "Compact"
@@ -382,11 +382,11 @@ public enum PhotoFrameStyle: String, CaseIterable, Identifiable, Codable, Sendab
 
     public var displayName: String {
         switch self {
-        case .off: return "Tắt"
+        case .off: return "Off"
         case .leicaWhite: return "Trắng Leica"
-        case .studioBlack: return "Đen Studio"
+        case .studioBlack: return "Studio Black"
         case .filmBorderWhite: return "Viền Trắng"
-        case .filmBorderBlack: return "Viền Đen"
+        case .filmBorderBlack: return "Black Border"
         case .polaroidClassic: return "Polaroid"
         }
     }
@@ -411,8 +411,8 @@ public enum PhotoFrameLogoOption: String, CaseIterable, Identifiable, Codable, S
         switch self {
         case .alignStudio: return "Align Studio"
         case .appleIcon: return "Apple"
-        case .aperturePro: return "Ống kính"
-        case .customImage: return "Ảnh riêng"
+        case .aperturePro: return "Lens"
+        case .customImage: return "Custom"
         case .none: return "Ẩn logo"
         }
     }
@@ -819,13 +819,13 @@ public enum PhotoHSLColorChannel: Int, CaseIterable, Identifiable, Codable, Send
 
     public var displayName: String {
         switch self {
-        case .red: return "Đỏ"
+        case .red: return "Red"
         case .orange: return "Cam"
-        case .yellow: return "Vàng"
-        case .green: return "Lục"
-        case .aqua: return "Ngọc"
+        case .yellow: return "Yellow"
+        case .green: return "Green"
+        case .aqua: return "Aqua"
         case .blue: return "Lam"
-        case .purple: return "Tím"
+        case .purple: return "Purple"
         case .magenta: return "Hồng"
         }
     }
@@ -961,8 +961,8 @@ public struct PhotoHSLState: Equatable, Hashable, Codable, Sendable {
 // MARK: - 4-Channel Interactive Tone Curves State (RGB, R, G, B with Monotone Cubic Hermite Spline)
 public enum PhotoCurveChannel: String, CaseIterable, Identifiable, Codable, Sendable {
     case rgb = "RGB"
-    case red = "Đỏ"
-    case green = "Lục"
+    case red = "Red"
+    case green = "Green"
     case blue = "Lam"
 
     public var id: String { rawValue }
@@ -2205,7 +2205,7 @@ public struct DetectedQRCode: Equatable, Sendable, Identifiable {
         case .deepLink(let urlString, let schemeLabel):
             if urlString.lowercased().hasPrefix("tel:") {
                 let phone = String(urlString.dropFirst(4))
-                return "Gọi \(phone)"
+                return "Call \(phone)"
             }
             if urlString.lowercased().hasPrefix("mailto:") {
                 let addr = String(urlString.dropFirst(7)).components(separatedBy: "?").first ?? ""
@@ -2213,7 +2213,7 @@ public struct DetectedQRCode: Equatable, Sendable, Identifiable {
             }
             return schemeLabel
         case .wifi(let ssid, _, _, _):
-            return ssid.isEmpty ? "Mạng Wi-Fi" : "Wi-Fi · \(ssid)"
+            return ssid.isEmpty ? "Wi-Fi Network" : "Wi-Fi · \(ssid)"
         case .vietQR(let bankName, let accountNumber, let amountText, _, _):
             var parts: [String] = []
             parts.append(bankName ?? "VietQR")
@@ -2226,17 +2226,17 @@ public struct DetectedQRCode: Equatable, Sendable, Identifiable {
         case .cccdVN(_, let fullName, _, _, _, _):
             return fullName.isEmpty ? "CCCD Việt Nam" : "CCCD · \(fullName)"
         case .geoLocation(let lat, let lon, let label):
-            if let label, !label.isEmpty { return "Bản đồ · \(label)" }
-            return String(format: "Bản đồ · %.4f, %.4f", lat, lon)
+            if let label, !label.isEmpty { return "Maps · \(label)" }
+            return String(format: "Maps · %.4f, %.4f", lat, lon)
         case .calendarEvent(let title, _, _, _):
-            return title.isEmpty ? "Sự kiện lịch" : "Lịch · \(title)"
+            return title.isEmpty ? "Calendar Event" : "Calendar · \(title)"
         case .otpAuth(let issuer, let account, _):
             let tag = issuer.isEmpty ? account : (account.isEmpty ? issuer : "\(issuer) (\(account))")
-            return tag.isEmpty ? "Mã bảo mật 2FA" : "2FA · \(tag)"
+            return tag.isEmpty ? "2FA Security Code" : "2FA · \(tag)"
         case .contact(let displayName, let phone, _, _):
-            if !displayName.isEmpty { return "Liên hệ · \(displayName)" }
-            if let phone, !phone.isEmpty { return "Liên hệ · \(phone)" }
-            return "Danh bạ"
+            if !displayName.isEmpty { return "Contact · \(displayName)" }
+            if let phone, !phone.isEmpty { return "Contact · \(phone)" }
+            return "Contacts"
         case .productBarcode(let code, let formatLabel):
             return "\(formatLabel) · \(code)"
         case .plainText(let text):
@@ -2244,23 +2244,23 @@ public struct DetectedQRCode: Equatable, Sendable, Identifiable {
                 .replacingOccurrences(of: "\r\n", with: " ")
                 .replacingOccurrences(of: "\n", with: " ")
                 .trimmingCharacters(in: .whitespacesAndNewlines)
-            return compact.isEmpty ? "Mã QR" : compact
+            return compact.isEmpty ? "QR Code" : compact
         }
     }
 
     public var categoryLabel: String {
         switch kind {
-        case .webURL: return "Liên kết Web"
+        case .webURL: return "Web Link"
         case .deepLink(_, let schemeLabel): return schemeLabel
         case .wifi: return "Wi-Fi"
         case .vietQR(let bankName, _, _, _, _):
-            return bankName.map { "VietQR · \($0)" } ?? "VietQR / Ngân hàng"
-        case .cccdVN: return "Căn cước công dân"
-        case .geoLocation: return "Vị trí bản đồ"
-        case .calendarEvent: return "Sự kiện lịch"
-        case .otpAuth: return "Xác thực 2 lớp (2FA)"
-        case .contact: return "Danh bạ"
-        case .productBarcode(_, let formatLabel): return "Mã vạch \(formatLabel)"
+            return bankName.map { "VietQR · \($0)" } ?? "VietQR / Bank"
+        case .cccdVN: return "Citizen ID"
+        case .geoLocation: return "Map Location"
+        case .calendarEvent: return "Calendar Event"
+        case .otpAuth: return "Two-Factor Auth (2FA)"
+        case .contact: return "Contacts"
+        case .productBarcode(_, let formatLabel): return "Barcode \(formatLabel)"
         case .plainText: return "Nội dung QR"
         }
     }
@@ -2321,17 +2321,17 @@ public struct DetectedQRCode: Equatable, Sendable, Identifiable {
 
     public var copySuccessMessage: String {
         switch kind {
-        case .webURL, .deepLink: return "Đã sao chép liên kết"
-        case .wifi(_, let password, _, _): return password.isEmpty ? "Đã sao chép tên Wi-Fi" : "Đã sao chép mật khẩu Wi-Fi"
+        case .webURL, .deepLink: return "Link copied"
+        case .wifi(_, let password, _, _): return password.isEmpty ? "Wi-Fi name copied" : "Wi-Fi password copied"
         case .vietQR(_, let accountNumber, _, _, _):
-            return (accountNumber?.isEmpty == false) ? "Đã sao chép STK \(accountNumber!)" : "Đã sao chép chuỗi VietQR"
-        case .cccdVN(let idNumber, _, _, _, _, _): return "Đã sao chép số CCCD \(idNumber)"
-        case .geoLocation: return "Đã sao chép tọa độ"
-        case .calendarEvent: return "Đã sao chép sự kiện"
-        case .otpAuth: return "Đã sao chép liên kết 2FA"
-        case .contact(_, let phone, _, _): return (phone?.isEmpty == false) ? "Đã sao chép SĐT \(phone!)" : "Đã sao chép danh bạ"
-        case .productBarcode(let code, _): return "Đã sao chép mã \(code)"
-        case .plainText: return "Đã sao chép nội dung QR"
+            return (accountNumber?.isEmpty == false) ? "Copied account \(accountNumber!)" : "Copied VietQR string"
+        case .cccdVN(let idNumber, _, _, _, _, _): return "Copied ID \(idNumber)"
+        case .geoLocation: return "Coordinates copied"
+        case .calendarEvent: return "Event copied"
+        case .otpAuth: return "2FA URI copied"
+        case .contact(_, let phone, _, _): return (phone?.isEmpty == false) ? "Copied phone \(phone!)" : "Contact copied"
+        case .productBarcode(let code, _): return "Copied code \(code)"
+        case .plainText: return "QR content copied"
         }
     }
 }
@@ -2549,7 +2549,7 @@ public enum QRCodePayloadParser {
                 if let beneficiary = m38["01"] {
                     let benTLV = parseEMVCoTLV(beneficiary)
                     if let bin = benTLV["00"] {
-                        bankName = vietnamBankBINMap[bin] ?? "Ngân hàng (\(bin))"
+                        bankName = vietnamBankBINMap[bin] ?? "Bank (\(bin))"
                     }
                     if let acc = benTLV["01"], !acc.isEmpty {
                         accountNumber = acc
@@ -2629,7 +2629,7 @@ public enum QRCodePayloadParser {
         if let colonIndex = trimmed.firstIndex(of: ":") {
             let scheme = String(trimmed[..<colonIndex]).lowercased()
             let allowedSchemes: [String: String] = [
-                "tel": "Gọi điện",
+                "tel": "Call",
                 "mailto": "Email",
                 "sms": "Tin nhắn",
                 "smsto": "Tin nhắn",
@@ -2645,7 +2645,7 @@ public enum QRCodePayloadParser {
                 "youtube": "Mở YouTube",
                 "tg": "Mở Telegram",
                 "whatsapp": "Mở WhatsApp",
-                "maps": "Mở Bản đồ"
+                "maps": "Open Maps"
             ]
             if let label = allowedSchemes[scheme] {
                 let normalizedURLString: String
@@ -2958,7 +2958,7 @@ public enum AppPermissionKind: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .camera: return "Camera"
-        case .photos: return "Thư viện ảnh"
+        case .photos: return "Photo Library"
         case .microphone: return "Micro"
         }
     }
@@ -2966,11 +2966,11 @@ public enum AppPermissionKind: String, CaseIterable, Identifiable, Sendable {
     public var subtitle: String {
         switch self {
         case .camera:
-            return "Mở khung ngắm thời gian thực, căn bố cục AI Neural Engine và quét mã QR."
+            return "Real-time viewfinder, Neural Engine AI framing, and QR scanning."
         case .photos:
-            return "Lưu ảnh RAW/HEIF, video và xem ảnh gần nhất. Vẫn chụp được nếu bỏ qua."
+            return "Save RAW/HEIF photos, videos, and view recents. Optional to shoot."
         case .microphone:
-            return "Thu âm thanh Stereo và đo mức âm khi quay video & Dual Cam. Tùy chọn khi chụp ảnh."
+            return "Stereo audio recording and level meters for video & Dual Cam. Optional for photos."
         }
     }
 
@@ -3008,10 +3008,10 @@ public enum AppPermissionGrantState: Int, Equatable, Sendable {
 
     public var statusBadgeText: String? {
         switch self {
-        case .granted: return "ĐÃ CẤP"
+        case .granted: return "GRANTED"
         case .limited: return "GIỚI HẠN"
-        case .denied: return "CÀI ĐẶT ↗"
-        case .requesting: return "ĐANG XIN…"
+        case .denied: return "SETTINGS ↗"
+        case .requesting: return "REQUESTING…"
         case .notDetermined: return nil
         }
     }
@@ -3089,41 +3089,41 @@ public struct AppPermissionSnapshot: Equatable, Sendable {
 
     public var primaryCTATitle: String {
         if camera.needsSettingsRedirect {
-            return "Mở Cài đặt Camera"
+            return "Open Camera Settings"
         }
         if let next = nextPendingPermission {
             if grantedCount == 0 {
-                return "Tiếp tục & Cấp quyền"
+                return "Continue & Allow"
             }
             if next == .camera {
-                return "Cấp quyền Camera"
+                return "Allow Camera"
             }
             return "Cấp quyền \(next.title)"
         }
-        return canEnterCamera ? "Bắt đầu chụp" : "Cấp quyền Camera"
+        return canEnterCamera ? "Start Shooting" : "Allow Camera"
     }
 
     public var headlineText: String {
         if isAllSatisfied {
-            return "Ống kính đã sẵn sàng."
+            return "Lens is ready."
         }
         if camera.needsSettingsRedirect {
             return "Cần mở quyền Camera."
         }
         if camera.isSatisfied {
-            return "Hoàn tất thiết lập."
+            return "Setup complete."
         }
-        return "Chuẩn bị ống kính."
+        return "Preparing camera."
     }
 
     public var subtitleText: String {
         if isAllSatisfied {
-            return "Toàn bộ cảm biến AI, thư viện RAW và micro Stereo đã được kích hoạt."
+            return "AI sensors, RAW capture, and Stereo microphone are all enabled."
         }
         if camera.needsSettingsRedirect {
-            return "Bạn đã tắt quyền Camera trước đó. Mở Cài đặt iOS để bật lại cho AlignAI Studio."
+            return "Camera access was denied earlier. Open iOS Settings to enable it for Align Studio."
         }
-        return "Cấp quyền từng bước để mở khóa khung ngắm AI, lưu ảnh chất lượng cao và thu âm Stereo."
+        return "Grant permissions step by step for AI framing, high-res saving, and Stereo audio."
     }
 }
 

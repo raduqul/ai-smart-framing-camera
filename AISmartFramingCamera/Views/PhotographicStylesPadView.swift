@@ -1001,7 +1001,7 @@ private struct PhotographicStyleCornerResetButton: View {
         }
         .buttonStyle(PlainButtonStyle())
         .disabled(!liveHUD.isModifiedFromDefault)
-        .accessibilityLabel("Đặt lại bảng màu về mặc định")
+        .accessibilityLabel("Reset style pad to default")
     }
 }
 
@@ -1202,7 +1202,7 @@ public struct PhotographicStylesBottomControlDeck: View {
                     ? -22
                     : (isLandscape ? (compact ? 47 : 51) : -6)
             )
-            .accessibilityLabel("Chụp ảnh ngay với phong cách màu hiện tại")
+            .accessibilityLabel("Shoot now with current style")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(.spring(response: 0.42, dampingFraction: 0.80), value: orientation)
@@ -1322,7 +1322,7 @@ private struct PhotographicStyleTextureDeckView: View {
                     }
                 )
             } else {
-                Text("Xem trước Kết cấu & Hạt 60 FPS trực tiếp")
+                Text("Live 60 FPS Texture & Grain Preview")
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundColor(Color.white.opacity(0.46))
                     .frame(height: 36)
@@ -1424,7 +1424,7 @@ private struct PhotographicStyleRecipesSheet: View {
                 VStack(alignment: .leading, spacing: 18) {
                     // Save Current Style Card
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("LƯU CÔNG THỨC HIỆN TẠI")
+                        Text("SAVE CURRENT RECIPE")
                             .font(.system(size: 10.5, weight: .bold, design: .rounded))
                             .tracking(0.6)
                             .foregroundColor(Color.white.opacity(0.55))
@@ -1436,7 +1436,7 @@ private struct PhotographicStyleRecipesSheet: View {
                             .foregroundColor(AlignTheme.studioInkPrimary)
 
                         HStack(spacing: 8) {
-                            TextField("Tên công thức (vd: Nắng chiều)...", text: $newRecipeName)
+                            TextField("Recipe name (e.g. Sunset)...", text: $newRecipeName)
                                 .font(.system(size: 13.5, weight: .medium, design: .rounded))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 12)
@@ -1452,7 +1452,7 @@ private struct PhotographicStyleRecipesSheet: View {
                                 viewModel.saveCurrentPhotographicRecipe(name: name)
                                 newRecipeName = ""
                             }) {
-                                Text("Lưu")
+                                Text("Save")
                                     .font(.system(size: 13, weight: .bold, design: .rounded))
                                     .foregroundColor(AlignTheme.studioAccentInk)
                                     .padding(.horizontal, 16)
@@ -1478,7 +1478,7 @@ private struct PhotographicStyleRecipesSheet: View {
 
                     if !viewModel.savedPhotographicRecipes.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("CÔNG THỨC CỦA BẠN")
+                            Text("YOUR RECIPES")
                                 .font(.system(size: 10.5, weight: .bold, design: .rounded))
                                 .tracking(0.6)
                                 .foregroundColor(Color.white.opacity(0.55))
@@ -1490,7 +1490,7 @@ private struct PhotographicStyleRecipesSheet: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("CÔNG THỨC CHUẨN NHIẾP ẢNH")
+                        Text("CURATED RECIPES")
                             .font(.system(size: 10.5, weight: .bold, design: .rounded))
                             .tracking(0.6)
                             .foregroundColor(Color.white.opacity(0.55))
@@ -1503,11 +1503,11 @@ private struct PhotographicStyleRecipesSheet: View {
                 .padding(16)
             }
             .background(Color(red: 0.07, green: 0.07, blue: 0.08).ignoresSafeArea())
-            .navigationTitle("Công thức bảng màu")
+            .navigationTitle("Style Recipes")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                         .foregroundColor(AlignTheme.studioAccent)
                 }
             }

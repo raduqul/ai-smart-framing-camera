@@ -12,9 +12,9 @@ import PhotosUI
 
 // MARK: - Settings Tab Compatibility Enum (Preserved for Snapshot Runner Compatibility)
 public enum SettingsSheetTab: String, CaseIterable, Identifiable {
-    case capture = "Chụp"
-    case ai = "Bố cục"
-    case advanced = "Nâng cao"
+    case capture = "Capture"
+    case ai = "Layout"
+    case advanced = "Advanced"
 
     public var id: String { rawValue }
     public var shortTitle: String { rawValue }
@@ -40,7 +40,7 @@ public struct SettingsSheetView: View {
     }
 
     private var activeAIEngineSummary: String {
-        viewModel.useGeminiForAnalysis ? geminiService.selectedProvider.shortBadge : "Trên máy"
+        viewModel.useGeminiForAnalysis ? geminiService.selectedProvider.shortBadge : "On-Device"
     }
 
     private var activeCompositionRuleSummary: String {
@@ -49,15 +49,15 @@ public struct SettingsSheetView: View {
         }
         switch viewModel.activeCompositionRule {
         case .ruleOfThirds: return "Quy tắc 1/3"
-        case .goldenRatio: return "Tỷ lệ vàng"
+        case .goldenRatio: return "Golden Ratio"
         case .goldenSpiral: return "Xoắn ốc"
-        case .centerSymmetry: return "Tâm đối xứng"
-        case .leadingLines: return "Đường dẫn"
-        case .diagonal: return "Đường chéo"
+        case .centerSymmetry: return "Center Symmetry"
+        case .leadingLines: return "Leading Lines"
+        case .diagonal: return "Diagonal"
         case .frameInFrame: return "Khung lồng"
-        case .negativeSpace: return "Không gian âm"
-        case .lookingRoom: return "Hướng nhìn"
-        case .dynamicAI: return "AI Tự động"
+        case .negativeSpace: return "Negative Space"
+        case .lookingRoom: return "Looking Room"
+        case .dynamicAI: return "Auto AI"
         }
     }
 
@@ -69,7 +69,7 @@ public struct SettingsSheetView: View {
                 VStack(spacing: 0) {
                     // Clean Header Bar (Circular Back/Close Button + Centered Title)
                     ZStack {
-                        Text("Cài đặt")
+                        Text("Settings")
                             .font(.system(size: 16.5, weight: .semibold))
                             .foregroundColor(.white)
 
@@ -78,7 +78,7 @@ public struct SettingsSheetView: View {
                                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                 dismiss()
                             }
-                            .accessibilityLabel("Đóng cài đặt")
+                            .accessibilityLabel("Close settings")
                             Spacer()
                         }
                     }
@@ -92,7 +92,7 @@ public struct SettingsSheetView: View {
                     ScrollView(.vertical, showsIndicators: false) {
                         VStack(alignment: .leading, spacing: 0) {
                             // MARK: Group 1 — Máy ảnh
-                            sectionHeader("Máy ảnh")
+                            sectionHeader("Camera")
 
                             flatToggleRow(title: "Direct RAW", isOn: $viewModel.isDirectRAWEnabled) {
                                 AlignDirectRAWIcon(color: .white.opacity(0.88))
@@ -100,7 +100,7 @@ public struct SettingsSheetView: View {
 
                             if viewModel.isDirectRAWEnabled {
                                 NavigationLink(destination: DirectRAWSettingsView(viewModel: viewModel)) {
-                                    flatNavRowContent(title: "Cấu hình Direct RAW", trailingValue: directRAWStore.activeConfig.name) {
+                                    flatNavRowContent(title: "Direct RAW Config", trailingValue: directRAWStore.activeConfig.name) {
                                         Image(systemName: "slider.horizontal.3")
                                             .font(.system(size: 15, weight: .regular))
                                             .foregroundColor(.white.opacity(0.84))
@@ -109,18 +109,18 @@ public struct SettingsSheetView: View {
                                 .buttonStyle(.plain)
                             }
 
-                            flatToggleRow(title: "Lưu kèm ảnh gốc", isOn: $viewModel.isSaveOriginalPhotoEnabled) {
+                            flatToggleRow(title: "Also Save Original", isOn: $viewModel.isSaveOriginalPhotoEnabled) {
                                 AlignSaveOriginalIcon(color: .white.opacity(0.88))
                             }
 
-                            flatToggleRow(title: "Làm nét ảnh", isOn: $viewModel.isAISharpenEnabled) {
+                            flatToggleRow(title: "AI Sharpen", isOn: $viewModel.isAISharpenEnabled) {
                                 AlignOpticalSharpenIcon(color: .white.opacity(0.88))
                             }
 
                             if viewModel.isAISharpenEnabled && !geminiService.hasImageEditProviderKey {
                                 NavigationLink(destination: AIEngineSettingsView(viewModel: viewModel)) {
                                     HStack(spacing: 8) {
-                                        Text("Cần thêm khóa Pollinations hoặc Gemini trong Động cơ AI")
+                                        Text("Requires a Pollinations or Gemini key in AI Engine")
                                             .font(.system(size: 12.5, weight: .regular))
                                             .foregroundColor(Color.white.opacity(0.48))
                                             .lineLimit(1)
@@ -134,13 +134,13 @@ public struct SettingsSheetView: View {
                                 .buttonStyle(.plain)
                             }
 
-                            flatToggleRow(title: "Khung nhận diện chủ thể", isOn: $viewModel.showDetectionBoxes) {
+                            flatToggleRow(title: "Subject Detection Boxes", isOn: $viewModel.showDetectionBoxes) {
                                 AlignSubjectBoxIcon(color: .white.opacity(0.88))
                             }
 
                             if !LiquidGlassRuntime.usesNativeIOS26LiquidGlass {
                                 flatToggleRow(
-                                    title: "Kính lỏng (Thanh chế độ)",
+                                    title: "Liquid Glass (Mode Bar)",
                                     isOn: Binding(
                                         get: { isIOS17LiquidGlassEnabled },
                                         set: { next in
@@ -160,10 +160,10 @@ public struct SettingsSheetView: View {
                             sectionDivider
 
                             // MARK: Group 2 — Bố cục & AI
-                            sectionHeader("Bố cục & AI")
+                            sectionHeader("Composition & AI")
 
                             NavigationLink(destination: CompositionGuidelinesPickerView(viewModel: viewModel, initialTab: .guidelines)) {
-                                flatNavRowContent(title: "Bố cục & Khung ngắm", trailingValue: activeCompositionRuleSummary) {
+                                flatNavRowContent(title: "Composition & Guides", trailingValue: activeCompositionRuleSummary) {
                                     AlignCompositionRuleIcon(color: .white.opacity(0.88))
                                 }
                             }
@@ -175,7 +175,7 @@ public struct SettingsSheetView: View {
 
                             if viewModel.isAIComposeV2BetaEnabled {
                                 NavigationLink(destination: AIComposeV2SettingsView(viewModel: viewModel)) {
-                                    flatNavRowContent(title: "Cấu hình AI Compose 2", trailingValue: viewModel.aiComposeV2ConfigSummary) {
+                                    flatNavRowContent(title: "AI Compose 2 Config", trailingValue: viewModel.aiComposeV2ConfigSummary) {
                                         Image(systemName: "slider.horizontal.3")
                                             .font(.system(size: 15, weight: .regular))
                                             .foregroundColor(.white.opacity(0.84))
@@ -184,16 +184,16 @@ public struct SettingsSheetView: View {
                                 .buttonStyle(.plain)
                             }
 
-                            flatToggleRow(title: "Tự động chụp khi đúng bố cục", isOn: $viewModel.isAutoCaptureOnAlignEnabled) {
+                            flatToggleRow(title: "Auto-Capture When Aligned", isOn: $viewModel.isAutoCaptureOnAlignEnabled) {
                                 AlignAutoCaptureIcon(color: .white.opacity(0.88))
                             }
 
-                            flatToggleRow(title: "Hiển thị tia hướng dẫn", isOn: $viewModel.isGuidanceRayEnabled) {
+                            flatToggleRow(title: "Show Guidance Ray", isOn: $viewModel.isGuidanceRayEnabled) {
                                 AlignGuidanceRayIcon(color: .white.opacity(0.88))
                             }
 
                             NavigationLink(destination: AIEngineSettingsView(viewModel: viewModel)) {
-                                flatNavRowContent(title: "Động cơ AI", trailingValue: activeAIEngineSummary) {
+                                flatNavRowContent(title: "AI Engine", trailingValue: activeAIEngineSummary) {
                                     AlignAIEngineIcon(color: .white.opacity(0.88))
                                 }
                             }
@@ -202,17 +202,17 @@ public struct SettingsSheetView: View {
                             sectionDivider
 
                             // MARK: Group 3 — Dịch vụ
-                            sectionHeader("Dịch vụ")
+                            sectionHeader("Service")
 
                             NavigationLink(destination: FeedbackView()) {
-                                flatNavRowContent(title: "Góp ý & Hỗ trợ") {
+                                flatNavRowContent(title: "Feedback & Support") {
                                     AlignFeedbackIcon(color: .white.opacity(0.88))
                                 }
                             }
                             .buttonStyle(.plain)
 
                             NavigationLink(destination: SupportDeveloperView()) {
-                                flatNavRowContent(title: "Ủng hộ tác giả") {
+                                flatNavRowContent(title: "Support the Developer") {
                                     AlignDonateCupIcon(color: .white.opacity(0.88))
                                 }
                             }
@@ -227,8 +227,8 @@ public struct SettingsSheetView: View {
 
                             NavigationLink(destination: LiquidGlassDiagnosticsView()) {
                                 flatNavRowContent(
-                                    title: "Chẩn đoán Liquid Glass",
-                                    trailingValue: LiquidGlassDiagnostics.shared.isEnabled ? "Đang ghi" : "Tắt"
+                                    title: "Liquid Glass Diagnostics",
+                                    trailingValue: LiquidGlassDiagnostics.shared.isEnabled ? "Logging" : "Off"
                                 ) {
                                     Image(systemName: "waveform.path.ecg")
                                         .font(.system(size: 15, weight: .regular))
@@ -346,7 +346,7 @@ public struct SettingsSheetView: View {
                     }
                 } label: {
                     HStack(spacing: 4) {
-                        Text(isMasterExpanded ? "Thu gọn" : "Mở rộng")
+                        Text(isMasterExpanded ? "Collapse" : "Expand")
                             .font(.system(size: 12.5, weight: .medium))
                         Image(systemName: isMasterExpanded ? "chevron.up" : "chevron.down")
                             .font(.system(size: 10, weight: .semibold))
@@ -362,7 +362,7 @@ public struct SettingsSheetView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(isMasterExpanded ? "Thu gọn tùy biến Khung Master" : "Mở rộng tùy biến Khung Master")
+                .accessibilityLabel(isMasterExpanded ? "Collapse Master Frame options" : "Expand Master Frame options")
 
                 Toggle("", isOn: $viewModel.isMasterWatermarkEnabled)
                     .labelsHidden()
@@ -375,14 +375,14 @@ public struct SettingsSheetView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     // 1. Chữ ký
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Chữ ký")
+                        Text("Signature")
                             .font(.system(size: 12.5, weight: .regular))
                             .foregroundColor(Color.white.opacity(0.46))
 
                         TextField(
                             "",
                             text: $viewModel.masterWatermarkDeviceName,
-                            prompt: Text("Nhập chữ ký thiết bị...").foregroundColor(Color.white.opacity(0.30))
+                            prompt: Text("Enter device signature...").foregroundColor(Color.white.opacity(0.30))
                         )
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.white.opacity(0.94))
@@ -427,12 +427,12 @@ public struct SettingsSheetView: View {
                             HStack(spacing: 6) {
                                 appLogoChip
                                 logoChip("Apple", style: .appleIcon, icon: "apple.logo")
-                                logoChip("Ống kính", style: .aperturePro, icon: "camera.aperture")
+                                logoChip("Lens", style: .aperturePro, icon: "camera.aperture")
                                 PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
                                     HStack(spacing: 5) {
                                         Image(systemName: "photo")
                                             .font(.system(size: 11, weight: .regular))
-                                        Text(hasCustomLogo ? "Ảnh riêng" : "Tự chọn")
+                                        Text(hasCustomLogo ? "Custom" : "Auto Pick")
                                             .font(.system(size: 12, weight: isCustomStyle ? .semibold : .regular))
                                     }
                                     .padding(.horizontal, 11)
@@ -465,7 +465,7 @@ public struct SettingsSheetView: View {
 
                         HStack(spacing: 4) {
                             themeSegment("Trắng Leica", theme: .white, dot: .white)
-                            themeSegment("Đen Studio", theme: .black, dot: Color(white: 0.16))
+                            themeSegment("Studio Black", theme: .black, dot: Color(white: 0.16))
                         }
                         .padding(3)
                         .background(
@@ -628,14 +628,14 @@ public struct AIEngineSettingsView: View {
                 Task { _ = await geminiService.fetchAvailableModels() }
             }
         }
-        .confirmationDialog("Xóa khóa API?", isPresented: $showDeleteKeyConfirmation, titleVisibility: .visible) {
-            Button("Xóa khóa API", role: .destructive) {
+        .confirmationDialog("Delete API key?", isPresented: $showDeleteKeyConfirmation, titleVisibility: .visible) {
+            Button("Delete API Key", role: .destructive) {
                 geminiService.apiKey = ""
                 geminiKeyInput = ""
                 testResult = nil
-                toastMessage = "Đã xóa khóa API"
+                toastMessage = "API key deleted"
             }
-            Button("Hủy", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         }
         .onChangeCompatible(of: toastMessage) { newMsg in
             guard let newMsg, !newMsg.isEmpty else { return }
@@ -650,7 +650,7 @@ public struct AIEngineSettingsView: View {
 
     private var headerBar: some View {
         ZStack {
-            Text("Động cơ AI")
+            Text("AI Engine")
                 .font(.system(size: 16.5, weight: .semibold))
                 .foregroundColor(.white)
 
@@ -668,7 +668,7 @@ public struct AIEngineSettingsView: View {
 
     private var engineModeSwitcher: some View {
         HStack(spacing: 4) {
-            modeSegment(title: "Trên máy", isSelected: !viewModel.useGeminiForAnalysis) {
+            modeSegment(title: "On-Device", isSelected: !viewModel.useGeminiForAnalysis) {
                 UISelectionFeedbackGenerator().selectionChanged()
                 withAnimation(.spring(response: 0.25, dampingFraction: 0.86)) {
                     viewModel.useGeminiForAnalysis = false
@@ -707,7 +707,7 @@ public struct AIEngineSettingsView: View {
         let provider = geminiService.selectedProvider
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 12) {
-                Text("Nhà cung cấp")
+                Text("Provider")
                     .font(.system(size: 15.5, weight: .regular))
                     .foregroundColor(.white.opacity(0.92))
 
@@ -719,7 +719,7 @@ public struct AIEngineSettingsView: View {
                             providerMenuButton(prov)
                         }
                     }
-                    Section("Khác") {
+                    Section("Other") {
                         ForEach(commercialProviders) { prov in
                             providerMenuButton(prov)
                         }
@@ -779,7 +779,7 @@ public struct AIEngineSettingsView: View {
         let provider = geminiService.selectedProvider
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("Khóa API")
+                Text("API Key")
                     .font(.system(size: 15.5, weight: .regular))
                     .foregroundColor(.white.opacity(0.92))
 
@@ -790,7 +790,7 @@ public struct AIEngineSettingsView: View {
                         Circle()
                             .fill(AlignTheme.studioPositive)
                             .frame(width: 5.5, height: 5.5)
-                        Text("Đã lưu")
+                        Text("Saved")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(AlignTheme.studioPositive)
                     }
@@ -830,7 +830,7 @@ public struct AIEngineSettingsView: View {
                 }
 
                 Button(action: pasteAPIKeyFromClipboard) {
-                    Text("Dán")
+                    Text("Paste")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundColor(.white.opacity(0.90))
                         .padding(.horizontal, 12)
@@ -881,14 +881,14 @@ public struct AIEngineSettingsView: View {
 
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 12) {
-                Text("Mô hình")
+                Text("Model")
                     .font(.system(size: 15.5, weight: .regular))
                     .foregroundColor(.white.opacity(0.92))
 
                 Spacer(minLength: 8)
 
                 Menu {
-                    Section("Đề xuất") {
+                    Section("Recommended") {
                         ForEach(curatedModels) { model in
                             curatedModelButton(model)
                         }
@@ -909,7 +909,7 @@ public struct AIEngineSettingsView: View {
                                 await MainActor.run { toastMessage = msg }
                             }
                         } label: {
-                            Label("Đồng bộ danh sách từ API", systemImage: "arrow.triangle.2.circlepath")
+                            Label("Sync Model List from API", systemImage: "arrow.triangle.2.circlepath")
                         }
 
                         Button {
@@ -917,7 +917,7 @@ public struct AIEngineSettingsView: View {
                                 showCustomModelField.toggle()
                             }
                         } label: {
-                            Label(showCustomModelField ? "Ẩn mã tùy chỉnh" : "Nhập mã tùy chỉnh...", systemImage: "character.cursor.ibeam")
+                            Label(showCustomModelField ? "Hide Custom ID" : "Enter Custom ID...", systemImage: "character.cursor.ibeam")
                         }
                     }
                 } label: {
@@ -952,7 +952,7 @@ public struct AIEngineSettingsView: View {
                     TextField(
                         "",
                         text: $customModelInput,
-                        prompt: Text("Nhập mã Model ID...").foregroundColor(Color.white.opacity(0.30))
+                        prompt: Text("Enter Model ID...").foregroundColor(Color.white.opacity(0.30))
                     )
                     .font(.system(size: 12.5, design: .monospaced))
                     .foregroundColor(.white.opacity(0.92))
@@ -1035,7 +1035,7 @@ public struct AIEngineSettingsView: View {
                             .scaleEffect(0.76)
                             .tint(.black)
                     }
-                    Text(isTestingKey ? "Đang kiểm tra..." : "Kiểm tra kết nối")
+                    Text(isTestingKey ? "Testing..." : "Test Connection")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(.black)
 
@@ -1160,17 +1160,17 @@ public struct AIEngineSettingsView: View {
                 viewModel.useGeminiForAnalysis = true
             }
             if announceToast {
-                toastMessage = "Đã lưu khóa \(geminiService.selectedProvider.shortBadge)"
+                toastMessage = "Saved \(geminiService.selectedProvider.shortBadge) key"
             }
         } else if announceToast {
-            toastMessage = "Đã xóa khóa API"
+            toastMessage = "API key deleted"
         }
     }
 
     private func pasteAPIKeyFromClipboard() {
         guard let pasted = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
               !pasted.isEmpty else {
-            toastMessage = "Bộ nhớ tạm đang trống"
+            toastMessage = "Clipboard is empty"
             return
         }
         UISelectionFeedbackGenerator().selectionChanged()
@@ -1235,7 +1235,7 @@ public struct SupportDeveloperView: View {
             VStack(spacing: 0) {
                 // Header
                 ZStack {
-                    Text("Ủng hộ tác giả")
+                    Text("Support the Developer")
                         .font(.system(size: 16.5, weight: .semibold))
                         .foregroundColor(.white)
 
@@ -1267,7 +1267,7 @@ public struct SupportDeveloperView: View {
                                         .stroke(Color.white.opacity(0.12), lineWidth: 0.6)
                                 )
 
-                            Text("Mời tác giả một ly cà phê")
+                            Text("Buy the developer a coffee")
                                 .font(.system(size: 15, weight: .regular))
                                 .foregroundColor(Color.white.opacity(0.68))
                         }
@@ -1287,10 +1287,10 @@ public struct SupportDeveloperView: View {
                                     Image(systemName: "wifi.slash")
                                         .font(.system(size: 22, weight: .light))
                                         .foregroundColor(Color.white.opacity(0.45))
-                                    Text("Không tải được mã QR")
+                                    Text("Could not load QR code")
                                         .font(.system(size: 13))
                                         .foregroundColor(Color.white.opacity(0.55))
-                                    Button("Thử lại") {
+                                    Button("Retry") {
                                         qrReloadID = UUID()
                                     }
                                     .font(.system(size: 13, weight: .medium))
@@ -1319,13 +1319,13 @@ public struct SupportDeveloperView: View {
                         // Flat Clean Bank Info Rows (Zero Card Boxing)
                         VStack(spacing: 0) {
                             detailDivider
-                            bankRow(label: "Ngân hàng", value: "MB Bank")
+                            bankRow(label: "Bank", value: "MB Bank")
                             detailDivider
-                            bankRow(label: "Chủ tài khoản", value: accountHolder)
+                            bankRow(label: "Account Holder", value: accountHolder)
                             detailDivider
 
                             HStack {
-                                Text("Số tài khoản")
+                                Text("Account Number")
                                     .font(.system(size: 14.5, weight: .regular))
                                     .foregroundColor(Color.white.opacity(0.52))
 
@@ -1338,9 +1338,9 @@ public struct SupportDeveloperView: View {
                                 Button {
                                     UIPasteboard.general.string = accountNumber
                                     UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                                    showToast("Đã sao chép STK: \(accountNumber)")
+                                    showToast("Copied account: \(accountNumber)")
                                 } label: {
-                                    Text("Sao chép")
+                                    Text("Copy")
                                         .font(.system(size: 12.5, weight: .semibold))
                                         .foregroundColor(.black)
                                         .padding(.horizontal, 12)
@@ -1824,7 +1824,7 @@ public struct CompositionRuleSettingsView: View {
 
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("Quy tắc bố cục")
+                        Text("Composition Rule")
                             .font(.system(size: 13, weight: .regular))
                             .foregroundColor(Color.white.opacity(0.42))
                             .padding(.horizontal, 20)
@@ -1853,7 +1853,7 @@ public struct CompositionRuleSettingsView: View {
 
     private var headerBar: some View {
         ZStack {
-            Text("Bố cục & Khung ngắm")
+            Text("Composition & Guides")
                 .font(.system(size: 16.5, weight: .semibold))
                 .foregroundColor(.white)
 
@@ -1862,7 +1862,7 @@ public struct CompositionRuleSettingsView: View {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     dismiss()
                 }
-                .accessibilityLabel("Quay lại")
+                .accessibilityLabel("Back")
                 Spacer()
             }
         }
@@ -1925,10 +1925,10 @@ public struct AIComposeV2SettingsView: View {
     private let surfaceColor = Color(white: 0.105)
 
     private let geminiOverrideOptions: [(id: String, title: String, subtitle: String)] = [
-        ("", "Theo Động cơ AI", "Dùng đúng model & chuỗi dự phòng trong mục Động cơ AI"),
-        ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite", "Nhanh ~2–3s · Ổn định lâu dài"),
-        ("gemini-3.6-flash", "Gemini 3.6 Flash", "Tọa độ khung cắt 0..1000 chính xác cao"),
-        ("gemini-3.8-flash", "Gemini 3.8 Flash", "Tư duy thẩm mỹ & bố cục chuyên sâu")
+        ("", "Follow AI Engine", "Use the model and fallback chain configured in AI Engine"),
+        ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite", "Fast ~2–3s · Stable"),
+        ("gemini-3.6-flash", "Gemini 3.6 Flash", "High-precision 0..1000 crop coordinates"),
+        ("gemini-3.8-flash", "Gemini 3.8 Flash", "Advanced aesthetic & framing reasoning")
     ]
 
     public init(viewModel: CameraViewModel) {
@@ -1951,7 +1951,7 @@ public struct AIComposeV2SettingsView: View {
                     }
                     .buttonStyle(.plain)
 
-                    Text("Cấu hình AI Compose 2")
+                    Text("AI Compose 2 Config")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(.white.opacity(0.96))
 
@@ -1968,7 +1968,7 @@ public struct AIComposeV2SettingsView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         // 1. Engine Source Mode (Independent from AI Compose 1)
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionTitle("Nguồn phân tích")
+                            sectionTitle("Analysis Source")
                             VStack(spacing: 0) {
                                 ForEach(Array(AIComposeV2EngineMode.allCases.enumerated()), id: \.element.id) { idx, mode in
                                     let isSelected = viewModel.aiComposeV2EngineMode == mode
@@ -2003,7 +2003,7 @@ public struct AIComposeV2SettingsView: View {
 
                         // 2. Framing Style (Steers BOTH Local scoring & Cloud prompt)
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionTitle("Phong cách khung hình")
+                            sectionTitle("Framing Style")
                             VStack(spacing: 0) {
                                 ForEach(Array(AIComposeV2FramingStyle.allCases.enumerated()), id: \.element.id) { idx, style in
                                     let isSelected = viewModel.aiComposeV2FramingStyle == style
@@ -2045,14 +2045,14 @@ public struct AIComposeV2SettingsView: View {
 
                         // 3. Optical Zoom & Live Score HUD Behavior
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionTitle("Thu phóng & hiển thị kính ngắm")
+                            sectionTitle("Zoom & Viewfinder Display")
                             VStack(spacing: 0) {
                                 Toggle(isOn: $viewModel.aiComposeV2AutoOpticalZoom) {
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text("Tự động trượt tới tiêu cự đề xuất")
+                                        Text("Auto-Slide to Suggested Zoom")
                                             .font(.system(size: 15, weight: .regular))
                                             .foregroundColor(.white.opacity(0.92))
-                                        Text("Tắt để giữ toàn khung không che tầm nhìn, chạm nút tiêu cự trên thanh điều khiển phía trên khi muốn thu phóng.")
+                                        Text("Turn off to keep the full view unobstructed; tap the focal length pill above to zoom manually.")
                                             .font(.system(size: 12, weight: .regular))
                                             .foregroundColor(.white.opacity(0.46))
                                     }
@@ -2065,10 +2065,10 @@ public struct AIComposeV2SettingsView: View {
 
                                 Toggle(isOn: $viewModel.aiComposeV2ShowLiveScore) {
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text("Điểm bố cục trực tiếp (0–100)")
+                                        Text("Live Composition Score (0–100)")
                                             .font(.system(size: 15, weight: .regular))
                                             .foregroundColor(.white.opacity(0.92))
-                                        Text("Hiển thị vòng điểm cân bằng quang học gọn nhẹ trên thanh điều khiển phía trên (ngoài kính ngắm).")
+                                        Text("Show a compact balance score ring in the top bar outside the viewfinder.")
                                             .font(.system(size: 12, weight: .regular))
                                             .foregroundColor(.white.opacity(0.46))
                                     }
@@ -2084,7 +2084,7 @@ public struct AIComposeV2SettingsView: View {
                         if viewModel.aiComposeV2EngineMode != .localOnly {
                             if viewModel.geminiService.selectedProvider == .googleGemini {
                                 VStack(alignment: .leading, spacing: 8) {
-                                    sectionTitle("Model Cloud riêng cho AI Compose 2")
+                                    sectionTitle("Custom Cloud Model for AI Compose 2")
                                     VStack(spacing: 0) {
                                         ForEach(Array(geminiOverrideOptions.enumerated()), id: \.element.id) { idx, opt in
                                             let isSelected = viewModel.aiComposeV2CloudModelID == opt.id
@@ -2144,10 +2144,10 @@ public struct AIComposeV2SettingsView: View {
                                     } label: {
                                         HStack(spacing: 12) {
                                             VStack(alignment: .leading, spacing: 2) {
-                                                Text(isTestingCloud ? "Đang kiểm tra API Cloud…" : "Kiểm tra kết nối Cloud ngay")
+                                                Text(isTestingCloud ? "Testing Cloud API…" : "Test Cloud Connection")
                                                     .font(.system(size: 15, weight: .medium))
                                                     .foregroundColor(.white.opacity(0.94))
-                                                Text("Nhà cung cấp: \(viewModel.geminiService.selectedProvider.displayName)")
+                                                Text("Provider: \(viewModel.geminiService.selectedProvider.displayName)")
                                                     .font(.system(size: 12, weight: .regular))
                                                     .foregroundColor(.white.opacity(0.46))
                                             }
@@ -2263,7 +2263,7 @@ private struct LiquidGlassDiagnosticsView: View {
             VStack(spacing: 0) {
                 // Header
                 ZStack {
-                    Text("Chẩn đoán Liquid Glass")
+                    Text("Liquid Glass Diagnostics")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
 
@@ -2279,7 +2279,7 @@ private struct LiquidGlassDiagnosticsView: View {
                                 .frame(width: 34, height: 34)
                                 .background(Circle().fill(Color.white.opacity(0.10)))
                         }
-                        .accessibilityLabel("Chia sẻ báo cáo chẩn đoán Liquid Glass")
+                        .accessibilityLabel("Share Liquid Glass diagnostics report")
                     }
                 }
                 .padding(.horizontal, 14)
@@ -2293,10 +2293,10 @@ private struct LiquidGlassDiagnosticsView: View {
                         // Debug Telemetry Toggle (default OFF -> 0% overhead in normal use)
                         HStack(spacing: 12) {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text("Ghi log vòng đời (Debug)")
+                                Text("Lifecycle Logging (Debug)")
                                     .font(.system(size: 15, weight: .medium))
                                     .foregroundColor(.white)
-                                Text("Mặc định tắt. Bật khi cần chẩn đoán vào/ra camera hoặc kiểm tra rơi về fallback.")
+                                Text("Off by default. Enable to debug camera lifecycle or fallback triggers.")
                                     .font(.system(size: 12))
                                     .foregroundColor(.white.opacity(0.48))
                             }
@@ -2318,35 +2318,35 @@ private struct LiquidGlassDiagnosticsView: View {
                         // Live Resource Counters
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
-                                Text("TRẠNG THÁI TÀI NGUYÊN SỐNG")
+                                Text("LIVE RESOURCE STATUS")
                                     .font(.system(size: 11, weight: .semibold, design: .monospaced))
                                     .foregroundColor(.white.opacity(0.45))
                                 Spacer()
-                                Button("Làm mới") { reloadData() }
+                                Button("Refresh") { reloadData() }
                                     .font(.system(size: 12, weight: .medium))
                                     .foregroundColor(AlignTheme.studioAccent)
                             }
 
-                            diagRow("Chế độ đang chạy", envObserver.effectiveTier.rawValue)
-                            diagRow("Lý do fallback", envObserver.fallbackReason.displayTextVN)
+                            diagRow("Active Tier", envObserver.effectiveTier.rawValue)
+                            diagRow("Fallback Reason", envObserver.fallbackReason.displayTextVN)
                             diagRow("Nhiệt / Nguồn", LiquidGlassRuntime.environmentThermalPowerSummaryVN)
-                            diagRow("Host Views sống", "\(snapshot.liveHostViews) (tạo \(snapshot.totalSurfacesCreated) / huỷ \(snapshot.totalSurfacesDestroyed))")
+                            diagRow("Live Host Views", "\(snapshot.liveHostViews) (created \(snapshot.totalSurfacesCreated) / destroyed \(snapshot.totalSurfacesDestroyed))")
                             diagRow("IOSurface sống", "\(snapshot.liveIOSurfaces) (\(String(format: "%.2f", Double(snapshot.liveIOSurfaceBytes) / 1_048_576.0)) MB)")
                             diagRow("Backdrop textures", "\(snapshot.liveBackdropTextures) (\(String(format: "%.2f", Double(snapshot.liveBackdropBytes) / 1_048_576.0)) MB · \(snapshot.currentBackdropOwner))")
-                            diagRow("Vào lại / Nền", "cam=\(snapshot.cameraEnterCount) · bg=\(snapshot.backgroundCount) · fg=\(snapshot.foregroundCount)")
-                            diagRow("Lỗi CmdBuffer", "\(snapshot.failedCommandBuffers) · khung hình=\(snapshot.totalLiveFramesRendered)")
+                            diagRow("Re-enter / BG", "cam=\(snapshot.cameraEnterCount) · bg=\(snapshot.backgroundCount) · fg=\(snapshot.foregroundCount)")
+                            diagRow("CmdBuffer Errors", "\(snapshot.failedCommandBuffers) · frames=\(snapshot.totalLiveFramesRendered)")
                             diagRow("Thời gian GPU", "ingest=\(String(format: "%.2f", snapshot.lastBackdropIngestMs))ms · batch=\(String(format: "%.2f", snapshot.lastBatchRenderMs))ms")
-                            diagRow("RAM tiến trình", "\(String(format: "%.1f", snapshot.residentMemoryMB)) MB")
+                            diagRow("Process RAM", "\(String(format: "%.1f", snapshot.residentMemoryMB)) MB")
                         }
                         .padding(14)
                         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(white: 0.10)))
 
                         // Session Log Selector
                         HStack(spacing: 8) {
-                            sessionTabButton(title: "Phiên hiện tại", index: 0)
-                            sessionTabButton(title: "Phiên trước", index: 1)
+                            sessionTabButton(title: "Current Session", index: 0)
+                            sessionTabButton(title: "Previous Session", index: 1)
                             Spacer()
-                            Button(copiedToast ? "Đã chép" : "Sao chép") {
+                            Button(copiedToast ? "Copied" : "Copy") {
                                 UIPasteboard.general.string = LiquidGlassDiagnostics.shared.exportCombinedReportText()
                                 copiedToast = true
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copiedToast = false }
@@ -2357,7 +2357,7 @@ private struct LiquidGlassDiagnosticsView: View {
                             .padding(.vertical, 6)
                             .background(Capsule().fill(Color.white.opacity(0.14)))
 
-                            Button("Xoá") {
+                            Button("Clear") {
                                 LiquidGlassDiagnostics.shared.clearLogs()
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { reloadData() }
                             }

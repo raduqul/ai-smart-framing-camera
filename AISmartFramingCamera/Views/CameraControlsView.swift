@@ -245,7 +245,7 @@ struct CameraModeSegmentedSwitcher: View {
                         } else if photoTabTapCount >= 3 {
                             HapticFeedbackService.shared.triggerLight()
                             let remain = 5 - photoTabTapCount
-                            viewModel.showHUDNotice("Chạm thêm \(remain) lần vào ẢNH để mở Photobooth")
+                            viewModel.showHUDNotice("Tap PHOTO \(remain) more times to open Photobooth")
                         }
                     } else {
                         photoTabTapCount = 0
@@ -329,7 +329,7 @@ struct CameraModeSegmentedSwitcher: View {
                                     .glassEffectID("active_mode_glass_lens", in: modeAnimationNamespace)
                             }
                         }
-                        .accessibilityLabel("Chế độ \(item.rawValue)")
+                        .accessibilityLabel("\(item.rawValue) mode")
                 }
             }
             .padding(Self.trackPadding)
@@ -404,7 +404,7 @@ struct CameraModeSegmentedSwitcher: View {
                                             .matchedGeometryEffect(id: "fallback_mode_pill", in: modeAnimationNamespace)
                                     }
                                 }
-                                .accessibilityLabel("Chế độ \(item.rawValue)")
+                                .accessibilityLabel("\(item.rawValue) mode")
                         }
                     }
                     .padding(Self.trackPadding)
@@ -617,7 +617,7 @@ struct MainCaptureButton: View {
         .contentShape(Circle())
         .animation(.spring(response: 0.22, dampingFraction: 0.72), value: isTouchingShutter)
         .gesture(dragAndTapGesture(isForVideo: false))
-        .accessibilityLabel("Nút chụp ảnh: Chạm để chụp, giữ kéo sang trái để bật AI Bố cục")
+        .accessibilityLabel("Shutter: Tap to shoot, hold and drag left for AI Compose")
     }
 
     // MARK: - Machined Tactile Video Shutter (Crisp Outer Ring & Matte Crimson Core)
@@ -644,7 +644,7 @@ struct MainCaptureButton: View {
             .contentShape(Circle())
         }
         .buttonStyle(LiquidGlassTactileButtonStyle(pressedScale: 0.94))
-        .accessibilityLabel("Nút quay video: Chạm để bắt đầu hoặc dừng quay")
+        .accessibilityLabel("Record: Tap to start or stop recording")
     }
 
     // MARK: - Gesture Handler (Tap & Drag to AI Dock for Photo Mode)
@@ -860,7 +860,7 @@ struct GalleryThumbnailButton: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(LiquidGlassTactileButtonStyle(pressedScale: 0.92))
-        .accessibilityLabel("Mở thư viện ảnh")
+        .accessibilityLabel("Open photo library")
     }
 }
 
@@ -896,7 +896,7 @@ struct CameraFlipButton: View {
         .buttonStyle(CleanStudioOrbButtonStyle(isHighlighted: false, pressedScale: 0.91))
         .frame(width: 50, height: 50)
         .opacity(availability.isAvailable ? 1.0 : 0.36)
-        .accessibilityLabel("Đổi camera trước và sau")
+        .accessibilityLabel("Switch front and rear camera")
     }
 }
 
@@ -965,7 +965,7 @@ struct AIViewfinderButton: View {
         .frame(width: 44, height: 44)
         .animation(.easeOut(duration: 0.18), value: activeHighlight)
         .opacity(availability.isAvailable ? 1.0 : 0.34)
-        .accessibilityLabel(availability.isAvailable ? "Nút AI Bố cục" : (availability.detailReason ?? "AI Bố cục đang khóa"))
+        .accessibilityLabel(availability.isAvailable ? "AI Compose button" : (availability.detailReason ?? "AI Compose locked"))
     }
 
     private var isPulsing: Bool {
@@ -1045,7 +1045,7 @@ public struct SelectedCameraBadgeButton: View {
         .buttonStyle(CleanStudioOrbButtonStyle(isHighlighted: activeHighlight, pressedScale: 0.91))
         .frame(width: 44, height: 44)
         .opacity(availability.isAvailable ? 1.0 : 0.34)
-        .accessibilityLabel(viewModel.isFilmSimulationActive ? "Bảng màu máy ảnh \(viewModel.selectedFilmPreset.displayName)" : "Màu giả lập đang tắt, chạm để mở bảng màu")
+        .accessibilityLabel(viewModel.isFilmSimulationActive ? "Film look \(viewModel.selectedFilmPreset.displayName)" : "Film simulation off, tap to open looks")
     }
 }
 

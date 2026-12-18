@@ -31,7 +31,7 @@ public struct AudioVULevelMeterView: View {
         .padding(.vertical, 6)
         .background(StudioGlassCapsule(tintOpacity: 0.52, borderOpacity: 0.14))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Mức âm thanh: Trái \(leftPct)%, Phải \(rightPct)%")
+        .accessibilityLabel("Audio level: Left \(leftPct)%, Right \(rightPct)%")
     }
 
     @ViewBuilder

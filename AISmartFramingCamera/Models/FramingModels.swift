@@ -40,30 +40,30 @@ public enum CompositionRule: String, CaseIterable, Identifiable, Sendable {
     public var displayNameVietnamese: String {
         switch self {
         case .ruleOfThirds: return "Quy tắc 1/3"
-        case .goldenRatio: return "Tỷ lệ vàng (1.618)"
+        case .goldenRatio: return "Golden Ratio (1.618)"
         case .goldenSpiral: return "Xoắn ốc Fibonacci"
-        case .centerSymmetry: return "Tâm đối xứng"
-        case .leadingLines: return "Đường dẫn thị giác"
-        case .diagonal: return "Đường chéo / Tam giác động"
+        case .centerSymmetry: return "Center Symmetry"
+        case .leadingLines: return "Leading Lines"
+        case .diagonal: return "Diagonal / Dynamic Triangle"
         case .frameInFrame: return "Khung trong khung"
-        case .negativeSpace: return "Không gian âm"
-        case .lookingRoom: return "Khoảng thở hướng nhìn"
-        case .dynamicAI: return "AI Tự động tối ưu"
+        case .negativeSpace: return "Negative Space"
+        case .lookingRoom: return "Looking Room"
+        case .dynamicAI: return "AI Auto Optimal"
         }
     }
 
     public var descriptionVietnamese: String {
         switch self {
-        case .ruleOfThirds: return "Đặt chủ thể tại 4 điểm giao thoa kinh điển"
-        case .goldenRatio: return "Bố cục tỷ lệ vàng 1:1.618 chuẩn thị giác"
-        case .goldenSpiral: return "Đường xoắn ốc dẫn dắt ánh nhìn vào tâm điểm"
-        case .centerSymmetry: return "Căn chủ thể chính xác tại tâm đối xứng"
-        case .leadingLines: return "Dùng đường nét hội tụ dẫn mắt người xem vào chủ thể"
-        case .diagonal: return "Tạo năng lượng thị giác qua đường chéo và tam giác động"
-        case .frameInFrame: return "Tạo chiều sâu và tập trung bằng khung cảnh tự nhiên bao quanh"
-        case .negativeSpace: return "Tối giản khoảng trống xung quanh để tôn vinh chủ thể"
-        case .lookingRoom: return "Mở rộng không gian phía trước hướng mắt nhìn của người mẫu"
-        case .dynamicAI: return "Tự động đề xuất bố cục nghệ thuật theo ngữ cảnh"
+        case .ruleOfThirds: return "Place subject on the 4 classic power points"
+        case .goldenRatio: return "Classic 1:1.618 golden ratio composition"
+        case .goldenSpiral: return "Spiral flow guiding the eye to the focal point"
+        case .centerSymmetry: return "Align subject precisely at the center of symmetry"
+        case .leadingLines: return "Use converging lines to lead the eye to the subject"
+        case .diagonal: return "Create visual energy with diagonals and dynamic triangles"
+        case .frameInFrame: return "Add depth using natural framing around the subject"
+        case .negativeSpace: return "Use clean negative space to isolate the subject"
+        case .lookingRoom: return "Leave breathing room in front of the subject's gaze"
+        case .dynamicAI: return "Automatically suggests the best composition for the scene"
         }
     }
 
@@ -185,17 +185,17 @@ public enum AISessionState: Equatable {
     public var displayMessage: String {
         switch self {
         case .idle:
-            return "Nhấn nút AI để bắt đầu phân tích"
+            return "Tap AI to start analyzing"
         case .analyzing:
-            return "AI đang phân tích cảnh vật..."
+            return "AI analyzing scene..."
         case .targetPlaced(let locked):
-            return locked ? "Mục tiêu đã khóa — Di chuyển tâm trắng vào vòng vàng" : "Di chuyển máy để căn chỉnh bố cục"
+            return locked ? "Target locked — Align white dot into gold circle" : "Move camera to align composition"
         case .alignmentPerfect:
-            return "\u{2713} Khớp hoàn hảo! Chuẩn bị chụp..."
+            return "\u{2713} Perfect alignment! Capturing..."
         case .capturing:
-            return "Đang chụp ảnh..."
+            return "Capturing photo..."
         case .done:
-            return "Hoàn tất!"
+            return "Done!"
         }
     }
 
@@ -236,9 +236,9 @@ public enum TrackingQuality: Equatable {
 
 // MARK: - Tracking Sensitivity Preset
 public enum TrackingSensitivityPreset: String, CaseIterable, Identifiable {
-    case low = "Thấp (Ổn định, chống giật)"
-    case medium = "Vừa (Cân bằng tiêu chuẩn)"
-    case high = "Cao (Phản hồi tức thì)"
+    case low = "Low (Steady, smooth)"
+    case medium = "Medium (Balanced)"
+    case high = "High (Instant response)"
 
     public var id: String { rawValue }
 
@@ -478,19 +478,19 @@ public enum DetectedSceneType: String, CaseIterable, Sendable {
 
     public var localizedName: String {
         switch self {
-        case .portrait: return "Chân dung (Portrait)"
-        case .pet: return "Thú cưng (Pet)"
-        case .landscape: return "Phong cảnh (Landscape)"
-        case .sunset: return "Hoàng hôn (Golden Hour)"
-        case .architecture: return "Kiến trúc (Architecture)"
-        case .sky: return "Bầu trời / Mây (Sky)"
-        case .water: return "Mặt nước (Water)"
-        case .foliage: return "Cây cối / Lá (Foliage)"
-        case .night: return "Ban đêm (Night Scene)"
+        case .portrait: return "Portrait"
+        case .pet: return "Pet"
+        case .landscape: return "Landscape"
+        case .sunset: return "Golden Hour"
+        case .architecture: return "Architecture"
+        case .sky: return "Sky & Clouds"
+        case .water: return "Water"
+        case .foliage: return "Foliage"
+        case .night: return "Night Scene"
         case .food: return "Ẩm thực (Food)"
-        case .macro: return "Cận cảnh (Macro)"
-        case .street: return "Đường phố (Street)"
-        case .general: return "Tự nhiên (Natural)"
+        case .macro: return "Macro"
+        case .street: return "Street"
+        case .general: return "Natural"
         }
     }
 }
@@ -568,10 +568,10 @@ public enum FramingAlignmentState: Equatable {
 
     public var statusDescription: String {
         switch self {
-        case .analyzing: return "Đang phân tích bối cảnh AI..."
-        case .guiding: return "Di chuyển máy để căn chỉnh bố cục"
-        case .aligned: return "Bố cục hoàn hảo! Giữ chắc tay"
-        case .locked: return "Khung hình khóa mục tiêu"
+        case .analyzing: return "Analyzing AI scene..."
+        case .guiding: return "Move camera to align composition"
+        case .aligned: return "Perfect composition! Hold steady"
+        case .locked: return "Target locked"
         }
     }
 
@@ -2000,12 +2000,12 @@ public enum ViewfinderGridStyle: String, CaseIterable, Identifiable, Sendable {
 
     public var shortLabel: String {
         switch self {
-        case .off: return "Tắt"
+        case .off: return "Off"
         case .ruleOfThirds: return "1/3"
-        case .goldenRatio: return "Tỷ lệ vàng"
-        case .diagonal: return "Đường chéo"
-        case .square4x4: return "Vuông 4×4"
-        case .centerCrosshair: return "Tâm ngắm"
+        case .goldenRatio: return "Golden Ratio"
+        case .diagonal: return "Diagonal"
+        case .square4x4: return "4×4 Square"
+        case .centerCrosshair: return "Crosshair"
         }
     }
 
@@ -2142,9 +2142,9 @@ public struct WindowedZoomKeyframe: Sendable, Equatable {
 
 // MARK: - Kieu Khung Thong Tin Dien Anh Cho Video (Cinema EXIF Frame)
 public enum VideoInfoFrameStyle: String, CaseIterable, Identifiable, Sendable {
-    case off = "Tắt"
-    case cinemaBottomBar = "Thanh Điện Ảnh"
-    case galleryMatteFrame = "Viền Triển Lãm"
+    case off = "Off"
+    case cinemaBottomBar = "Cinema Bar"
+    case galleryMatteFrame = "Gallery Matte"
     case hudTelemetry = "Viewfinder HUD"
 
     public var id: String { rawValue }
@@ -2161,10 +2161,10 @@ public enum VideoInfoFrameStyle: String, CaseIterable, Identifiable, Sendable {
 
 // MARK: - Kieu Khung Xuat Video Chat Luong Goc (Khung Master + Cinema EXIF)
 public enum VideoExportFrameStyle: String, CaseIterable, Identifiable, Sendable {
-    case off = "Tắt"
+    case off = "Off"
     case masterFrame = "Khung Master"
-    case cinemaBottomBar = "Thanh Điện Ảnh"
-    case galleryMatteFrame = "Viền Triển Lãm"
+    case cinemaBottomBar = "Cinema Bar"
+    case galleryMatteFrame = "Gallery Matte"
     case hudTelemetry = "Viewfinder HUD"
 
     public var id: String { rawValue }

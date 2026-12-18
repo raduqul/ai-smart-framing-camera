@@ -147,17 +147,17 @@ public struct DirectRAWSettingsView: View {
     private let frameOptions: [Int] = [4, 6, 8, 12, 16]
 
     private enum TuningTier: String, CaseIterable, Identifiable {
-        case basic = "Cơ bản"
-        case advanced = "Chuyên sâu"
+        case basic = "Basic"
+        case advanced = "Advanced"
         var id: String { rawValue }
     }
 
     private enum AdvancedSection: String, CaseIterable, Identifiable {
-        case capture = "Thu RAW & Phơi sáng"
-        case merge   = "Gộp khung DFT & Chống bóng ma"
-        case denoise = "Khử nhiễu tách kênh Luma / Chroma"
-        case sharpen = "Làm nét đa tần số & Chống Halo"
-        case toneColor = "Dải sáng, Đường cong & Màu sắc"
+        case capture = "RAW Capture & Exposure"
+        case merge   = "DFT Merge & Anti-Ghost"
+        case denoise = "Luma / Chroma Denoise"
+        case sharpen = "Multi-Band Sharpen & Halo Clamp"
+        case toneColor = "Tone, Curves & Color"
         var id: String { rawValue }
     }
 
@@ -172,7 +172,7 @@ public struct DirectRAWSettingsView: View {
         case .fallbackStandard(let reason):
             return reason
         case .inactive:
-            return "Sẵn sàng thu Bayer RAW thuần khi chụp"
+            return "Ready for pure Bayer RAW capture"
         }
     }
 
@@ -247,12 +247,12 @@ public struct DirectRAWSettingsView: View {
                 do {
                     let imported = try store.importXMLFile(from: url)
                     loadConfigIntoDraft(imported)
-                    toastMessage = "Đã nhập \(imported.name)"
+                    toastMessage = "Imported \(imported.name)"
                 } catch {
                     toastMessage = error.localizedDescription
                 }
             case .failure(let error):
-                toastMessage = "Không thể mở XML: \(error.localizedDescription)"
+                toastMessage = "Could not open XML: \(error.localizedDescription)"
             }
         }
         .fileImporter(
@@ -270,17 +270,17 @@ public struct DirectRAWSettingsView: View {
                         draftConfig.color.lutIntensity = 0.75
                     }
                     commitLiveEdit()
-                    toastMessage = "Đã nhập LUT: \(name)"
+                    toastMessage = "Imported LUT: \(name)"
                 } catch {
                     toastMessage = "Lỗi nhập LUT: \(error.localizedDescription)"
                 }
             case .failure(let error):
-                toastMessage = "Không thể mở LUT: \(error.localizedDescription)"
+                toastMessage = "Could not open LUT: \(error.localizedDescription)"
             }
         }
-        .alert("Lưu cấu hình riêng", isPresented: $isShowingSaveAsAlert) {
-            TextField("Tên cấu hình", text: $saveAsNameInput)
-            Button("Lưu") {
+        .alert("Save Custom Profile", isPresented: $isShowingSaveAsAlert) {
+            TextField("Profile name", text: $saveAsNameInput)
+            Button("Save") {
                 var toSave = draftConfig
                 let trimmed = saveAsNameInput.trimmingCharacters(in: .whitespacesAndNewlines)
                 if !trimmed.isEmpty { toSave.name = trimmed }
@@ -290,28 +290,28 @@ public struct DirectRAWSettingsView: View {
                 }
                 let saved = store.saveEditedConfig(toSave)
                 loadConfigIntoDraft(saved)
-                toastMessage = "Đã lưu \(saved.name)"
+                toastMessage = "Saved \(saved.name)"
             }
-            Button("Hủy", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Cấu hình được lưu thành tệp .xml để tự động ghi nhớ và dễ chia sẻ.")
+            Text("Saved as an .xml file for automatic recall and sharing.")
         }
-        .alert("Đổi tên cấu hình", isPresented: Binding(
+        .alert("Rename Profile", isPresented: Binding(
             get: { renamingConfigID != nil },
             set: { if !$0 { renamingConfigID = nil } }
         )) {
-            TextField("Tên mới", text: $renameNameInput)
-            Button("Lưu") {
+            TextField("New name", text: $renameNameInput)
+            Button("Save") {
                 if let id = renamingConfigID,
                    let renamed = store.renameCustomConfig(id: id, newName: renameNameInput) {
                     if store.activeConfigID == renamed.id {
                         loadConfigIntoDraft(renamed)
                     }
-                    toastMessage = "Đã đổi tên thành \(renamed.name)"
+                    toastMessage = "Renamed to \(renamed.name)"
                 }
                 renamingConfigID = nil
             }
-            Button("Hủy", role: .cancel) { renamingConfigID = nil }
+            Button("Cancel", role: .cancel) { renamingConfigID = nil }
         }
     }
 
@@ -319,7 +319,7 @@ public struct DirectRAWSettingsView: View {
 
     private var headerBar: some View {
         ZStack {
-            Text("Cấu hình Direct RAW")
+            Text("Direct RAW Config")
                 .font(.system(size: 16.5, weight: .semibold))
                 .foregroundColor(.white)
 
@@ -351,19 +351,19 @@ public struct DirectRAWSettingsView: View {
                     }
 
                     Button {
-                        saveAsNameInput = "\(draftConfig.name) (Bản riêng)"
+                        saveAsNameInput = "\(draftConfig.name) (Custom)"
                         isShowingSaveAsAlert = true
                     } label: {
-                        Label("Lưu thành bản mới", systemImage: "doc.badge.plus")
+                        Label("Save as New", systemImage: "doc.badge.plus")
                     }
 
                     if store.hasUnsavedBuiltInTweaks {
                         Button {
                             store.discardLiveBuiltInDraft()
                             loadConfigIntoDraft(store.activeConfig)
-                            toastMessage = "Đã khôi phục bản mẫu gốc"
+                            toastMessage = "Restored default preset"
                         } label: {
-                            Label("Khôi phục bản mẫu", systemImage: "arrow.uturn.backward")
+                            Label("Reset Preset", systemImage: "arrow.uturn.backward")
                         }
                     }
                 } label: {
@@ -375,7 +375,7 @@ public struct DirectRAWSettingsView: View {
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
-                .accessibilityLabel("Tùy chọn cấu hình XML")
+                .accessibilityLabel("XML profile options")
             }
         }
         .padding(.horizontal, 12)
@@ -401,7 +401,7 @@ public struct DirectRAWSettingsView: View {
     private var configLibrarySection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                sectionTitle("Bộ cấu hình XML")
+                sectionTitle("XML Profiles")
                 Spacer()
                 Button {
                     UISelectionFeedbackGenerator().selectionChanged()
@@ -458,24 +458,24 @@ public struct DirectRAWSettingsView: View {
                                 Button {
                                     let copy = store.duplicateConfig(cfg)
                                     loadConfigIntoDraft(copy)
-                                    toastMessage = "Đã tạo bản sao \(copy.name)"
+                                    toastMessage = "Duplicated \(copy.name)"
                                 } label: {
-                                    Label("Nhân bản", systemImage: "plus.square.on.square")
+                                    Label("Duplicate", systemImage: "plus.square.on.square")
                                 }
 
                                 Button {
                                     renameNameInput = cfg.name
                                     renamingConfigID = cfg.id
                                 } label: {
-                                    Label("Đổi tên", systemImage: "pencil")
+                                    Label("Rename", systemImage: "pencil")
                                 }
 
                                 Button(role: .destructive) {
                                     store.deleteCustomConfig(id: cfg.id)
                                     loadConfigIntoDraft(store.activeConfig)
-                                    toastMessage = "Đã xóa \(cfg.name)"
+                                    toastMessage = "Deleted \(cfg.name)"
                                 } label: {
-                                    Label("Xóa", systemImage: "trash")
+                                    Label("Delete", systemImage: "trash")
                                 }
                             } label: {
                                 Image(systemName: "ellipsis")
@@ -484,7 +484,7 @@ public struct DirectRAWSettingsView: View {
                                     .frame(width: 36, height: 44)
                                     .contentShape(Rectangle())
                             }
-                            .accessibilityLabel("Tùy chọn cho \(cfg.name)")
+                            .accessibilityLabel("Options for \(cfg.name)")
                         }
                     }
                     .padding(.leading, 14)
@@ -503,27 +503,27 @@ public struct DirectRAWSettingsView: View {
             // Quiet inline notice when tweaking an immutable built-in preset (changes ALREADY apply live on next shot!)
             if store.hasUnsavedBuiltInTweaks {
                 HStack(spacing: 10) {
-                    Text("Đang áp dụng thay đổi tạm")
+                    Text("Unsaved changes active")
                         .font(.system(size: 12.5))
                         .foregroundColor(.white.opacity(0.62))
                         .lineLimit(1)
 
                     Spacer(minLength: 4)
 
-                    Button("Hoàn tác") {
+                    Button("Undo") {
                         UISelectionFeedbackGenerator().selectionChanged()
                         store.discardLiveBuiltInDraft()
                         loadConfigIntoDraft(store.activeConfig)
-                        toastMessage = "Đã khôi phục bản mẫu"
+                        toastMessage = "Restored preset"
                     }
                     .font(.system(size: 12.5, weight: .medium))
                     .foregroundColor(.white.opacity(0.62))
                     .frame(minHeight: 34)
                     .buttonStyle(.plain)
 
-                    Button("Lưu riêng") {
+                    Button("Save Copy") {
                         UISelectionFeedbackGenerator().selectionChanged()
-                        saveAsNameInput = "\(draftConfig.name) (Tùy chỉnh)"
+                        saveAsNameInput = "\(draftConfig.name) (Edited)"
                         isShowingSaveAsAlert = true
                     }
                     .font(.system(size: 12.5, weight: .semibold))
@@ -582,11 +582,11 @@ public struct DirectRAWSettingsView: View {
         VStack(alignment: .leading, spacing: 18) {
             // Card 1: Thu & Gộp ảnh
             VStack(alignment: .leading, spacing: 8) {
-                sectionTitle("Thu & Gộp ảnh")
+                sectionTitle("Capture & Merge")
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text("Số khung hình gộp")
+                            Text("Merged Frames")
                                 .font(.system(size: 14.5))
                                 .foregroundColor(.white.opacity(0.90))
                             Spacer()
@@ -617,7 +617,7 @@ public struct DirectRAWSettingsView: View {
                             }
                         }
 
-                        Text("Ít khung chụp nhanh hơn; nhiều khung sạch nhiễu hơn trong thiếu sáng.")
+                        Text("Fewer frames shoot faster; more frames reduce low-light noise.")
                             .font(.system(size: 12))
                             .foregroundColor(.white.opacity(0.42))
                     }
@@ -626,8 +626,8 @@ public struct DirectRAWSettingsView: View {
                     cardHairline(leading: 14)
 
                     sliderRow(
-                        title: "Giữ vùng sáng (Bù EV)",
-                        hint: "Hạ nhẹ EV giúp không cháy bầu trời hoặc đèn mạnh",
+                        title: "Highlight Protection (EV)",
+                        hint: "Slightly lower EV prevents blown skies or bright lights",
                         value: bindingFloat(\.capture.exposureBiasEV),
                         range: -2.0...0.5,
                         step: 0.05,
@@ -639,10 +639,10 @@ public struct DirectRAWSettingsView: View {
 
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Lưu kèm Linear DNG 16-bit")
+                            Text("Also Save 16-bit Linear DNG")
                                 .font(.system(size: 14.5))
                                 .foregroundColor(.white.opacity(0.90))
-                            Text("Lưu thêm ảnh thô đã gộp vào thư mục RAW của app")
+                            Text("Save merged raw file to the app's RAW folder")
                                 .font(.system(size: 12))
                                 .foregroundColor(.white.opacity(0.42))
                         }
@@ -662,11 +662,11 @@ public struct DirectRAWSettingsView: View {
 
             // Card 2: Độ nét & Khử nhiễu
             VStack(alignment: .leading, spacing: 8) {
-                sectionTitle("Độ nét & Khử nhiễu")
+                sectionTitle("Sharpness & Denoise")
                 VStack(alignment: .leading, spacing: 0) {
                     sliderRow(
-                        title: "Độ sắc nét",
-                        hint: "Cân bằng nét mịn và tương phản vi mô, tự giới hạn viền trắng",
+                        title: "Sharpness",
+                        hint: "Balances fine detail and micro-contrast with halo limiting",
                         value: unifiedSharpnessBinding,
                         range: 0.0...1.6,
                         step: 0.02,
@@ -677,8 +677,8 @@ public struct DirectRAWSettingsView: View {
                     cardHairline(leading: 14)
 
                     sliderRow(
-                        title: "Khử nhiễu màu (Chroma)",
-                        hint: "Loại đốm màu xanh/tím mà không làm bệt chi tiết",
+                        title: "Chroma Denoise",
+                        hint: "Removes color blotches without smearing detail",
                         value: bindingFloat(\.denoise.chromaDenoiseStrength),
                         range: 0.0...1.5,
                         step: 0.02,
@@ -689,8 +689,8 @@ public struct DirectRAWSettingsView: View {
                     cardHairline(leading: 14)
 
                     sliderRow(
-                        title: "Khử nhiễu hạt (Luma)",
-                        hint: "Giữ ở mức thấp để ảnh có gai tự nhiên như máy ảnh",
+                        title: "Luma Denoise",
+                        hint: "Keep low for natural camera-like grain",
                         value: bindingFloat(\.denoise.lumaDenoiseStrength),
                         range: 0.0...1.0,
                         step: 0.02,
@@ -703,11 +703,11 @@ public struct DirectRAWSettingsView: View {
 
             // Card 3: Ánh sáng & Màu sắc
             VStack(alignment: .leading, spacing: 8) {
-                sectionTitle("Ánh sáng & Màu sắc")
+                sectionTitle("Tone & Color")
                 VStack(alignment: .leading, spacing: 0) {
                     sliderRow(
-                        title: "HDR cục bộ (Kéo tối & giữ sáng)",
-                        hint: "Mở chi tiết vùng tối mà không làm ảnh bệt phẳng",
+                        title: "Local HDR (Shadows & Highlights)",
+                        hint: "Lifts shadow detail without flattening contrast",
                         value: unifiedHDRBinding,
                         range: 0.0...1.4,
                         step: 0.02,
@@ -718,7 +718,7 @@ public struct DirectRAWSettingsView: View {
                     cardHairline(leading: 14)
 
                     sliderRow(
-                        title: "Độ đậm màu",
+                        title: "Color Richness",
                         hint: nil,
                         value: bindingFloat(\.color.saturation),
                         range: 0.6...1.5,
@@ -730,8 +730,8 @@ public struct DirectRAWSettingsView: View {
                     cardHairline(leading: 14)
 
                     sliderRow(
-                        title: "Nhiệt độ màu (WB)",
-                        hint: "Âm = lạnh hơn · Dương = ấm hơn",
+                        title: "White Balance (WB)",
+                        hint: "Negative = cooler · Positive = warmer",
                         value: bindingFloat(\.color.wbTemperatureShift),
                         range: -1200...1200,
                         step: 25,
@@ -748,7 +748,7 @@ public struct DirectRAWSettingsView: View {
 
     private var advancedTuningSections: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionTitle("Tinh chỉnh lõi Libpatcher")
+            sectionTitle("Libpatcher Core Tuning")
 
             VStack(spacing: 0) {
                 let all = AdvancedSection.allCases
@@ -801,10 +801,10 @@ public struct DirectRAWSettingsView: View {
         VStack(alignment: .leading, spacing: 14) {
             switch section {
             case .capture:
-                intSliderRow(title: "Số khung gộp (Burst)", value: bindingInt(\.capture.frameCount), range: 4...16, unit: " khung")
-                sliderRow(title: "Bù phơi sáng (EV)", hint: nil, value: bindingFloat(\.capture.exposureBiasEV), range: -2.0...0.5, step: 0.05, format: "%+.2f EV")
+                intSliderRow(title: "Số khung gộp (Burst)", value: bindingInt(\.capture.frameCount), range: 4...16, unit: " frames")
+                sliderRow(title: "Exposure Bias (EV)", hint: nil, value: bindingFloat(\.capture.exposureBiasEV), range: -2.0...0.5, step: 0.05, format: "%+.2f EV")
                 sliderRow(
-                    title: "Tốc độ màn trập sàn (cầm tay)",
+                    title: "Min Handheld Shutter",
                     hint: nil,
                     value: Binding(
                         get: { Float(1.0 / max(1.0 / 2000.0, draftConfig.capture.minHandheldShutterSeconds)) },
@@ -817,9 +817,9 @@ public struct DirectRAWSettingsView: View {
                     step: 2,
                     format: "1/%.0fs"
                 )
-                intSliderRow(title: "Khung cứu cháy sáng (Highlight)", value: bindingInt(\.capture.highlightRecoveryFrames), range: 0...3, unit: " khung")
+                intSliderRow(title: "Highlight Recovery Frames", value: bindingInt(\.capture.highlightRecoveryFrames), range: 0...3, unit: " frames")
                 HStack {
-                    Text("Lưu kèm Linear DNG 16-bit")
+                    Text("Also Save 16-bit Linear DNG")
                         .font(.system(size: 13.5))
                         .foregroundColor(.white.opacity(0.84))
                     Spacer()
@@ -832,56 +832,56 @@ public struct DirectRAWSettingsView: View {
                 }
 
             case .merge:
-                sliderRow(title: "Cường độ gộp Wiener", hint: nil, value: bindingFloat(\.merge.temporalMergeStrength), range: 0.30...4.0, step: 0.05, format: "%.2f")
-                sliderRow(title: "Độ gắt chống bóng ma (Ghost)", hint: nil, value: bindingFloat(\.merge.ghostRejectionStrictness), range: 0.20...2.5, step: 0.05, format: "%.2f")
-                sliderRow(title: "Tái tạo vi chi tiết (Sabre)", hint: nil, value: bindingFloat(\.merge.sabreDetailAccumulation), range: 0.0...1.0, step: 0.02, format: "%.2f")
-                sliderRow(title: "Lọc không gian trong DFT", hint: "0.00 = thuần thời gian, nét sâu nhất", value: bindingFloat(\.merge.spatialPreMergeDenoise), range: 0.0...1.0, step: 0.02, format: "%.2f")
+                sliderRow(title: "Wiener Merge Strength", hint: nil, value: bindingFloat(\.merge.temporalMergeStrength), range: 0.30...4.0, step: 0.05, format: "%.2f")
+                sliderRow(title: "Ghost Rejection Strictness", hint: nil, value: bindingFloat(\.merge.ghostRejectionStrictness), range: 0.20...2.5, step: 0.05, format: "%.2f")
+                sliderRow(title: "Micro-Detail (Sabre)", hint: nil, value: bindingFloat(\.merge.sabreDetailAccumulation), range: 0.0...1.0, step: 0.02, format: "%.2f")
+                sliderRow(title: "DFT Spatial Pre-Filter", hint: "0.00 = temporal only, sharpest", value: bindingFloat(\.merge.spatialPreMergeDenoise), range: 0.0...1.0, step: 0.02, format: "%.2f")
                 sliderRow(title: "Hệ số nhiễu Shot (Alpha)", hint: nil, value: bindingFloat(\.merge.noiseModelAlphaScale), range: 0.25...3.0, step: 0.05, format: "%.2fx")
                 sliderRow(title: "Hệ số nhiễu Read (Beta)", hint: nil, value: bindingFloat(\.merge.noiseModelBetaScale), range: 0.25...3.0, step: 0.05, format: "%.2fx")
 
             case .denoise:
-                sliderRow(title: "Khử nhiễu màu (Chroma)", hint: nil, value: bindingFloat(\.denoise.chromaDenoiseStrength), range: 0.0...1.5, step: 0.02, format: "%.2f")
-                sliderRow(title: "Bán kính lọc màu", hint: nil, value: bindingFloat(\.denoise.chromaDenoiseRadius), range: 1.0...4.0, step: 0.1, format: "%.1f px")
-                sliderRow(title: "Khử nhiễu độ sáng (Luma)", hint: nil, value: bindingFloat(\.denoise.lumaDenoiseStrength), range: 0.0...1.0, step: 0.02, format: "%.2f")
-                sliderRow(title: "Bảo toàn cạnh sắc (Luma Edge)", hint: nil, value: bindingFloat(\.denoise.lumaEdgePreserve), range: 0.2...2.5, step: 0.05, format: "%.2f")
-                sliderRow(title: "Giữ hạt mịn tự nhiên", hint: nil, value: bindingFloat(\.denoise.preserveFineGrain), range: 0.0...1.0, step: 0.02, format: "%.2f")
+                sliderRow(title: "Chroma Denoise", hint: nil, value: bindingFloat(\.denoise.chromaDenoiseStrength), range: 0.0...1.5, step: 0.02, format: "%.2f")
+                sliderRow(title: "Chroma Filter Radius", hint: nil, value: bindingFloat(\.denoise.chromaDenoiseRadius), range: 1.0...4.0, step: 0.1, format: "%.1f px")
+                sliderRow(title: "Luma Denoise Strength", hint: nil, value: bindingFloat(\.denoise.lumaDenoiseStrength), range: 0.0...1.0, step: 0.02, format: "%.2f")
+                sliderRow(title: "Luma Edge Preservation", hint: nil, value: bindingFloat(\.denoise.lumaEdgePreserve), range: 0.2...2.5, step: 0.05, format: "%.2f")
+                sliderRow(title: "Preserve Natural Grain", hint: nil, value: bindingFloat(\.denoise.preserveFineGrain), range: 0.0...1.0, step: 0.02, format: "%.2f")
 
             case .sharpen:
-                sliderRow(title: "Độ nét siêu mịn (1px)", hint: nil, value: bindingFloat(\.sharpen.sharpnessFine), range: 0.0...2.0, step: 0.02, format: "%.2f")
-                sliderRow(title: "Độ nét trung bình (2–3px)", hint: nil, value: bindingFloat(\.sharpen.sharpnessMedium), range: 0.0...2.0, step: 0.02, format: "%.2f")
-                sliderRow(title: "Tương phản vi mô", hint: nil, value: bindingFloat(\.sharpen.microContrast), range: 0.0...1.5, step: 0.02, format: "%.2f")
-                sliderRow(title: "Ngưỡng lọc nhiễu vùng phẳng", hint: nil, value: bindingFloat(\.sharpen.sharpenNoiseThreshold), range: 0.0...0.06, step: 0.001, format: "%.3f")
-                sliderRow(title: "Giới hạn chống viền (Halo Clamp)", hint: nil, value: bindingFloat(\.sharpen.haloClampLimit), range: 0.005...0.12, step: 0.002, format: "%.3f")
+                sliderRow(title: "Fine Sharpness (1px)", hint: nil, value: bindingFloat(\.sharpen.sharpnessFine), range: 0.0...2.0, step: 0.02, format: "%.2f")
+                sliderRow(title: "Medium Sharpness (2–3px)", hint: nil, value: bindingFloat(\.sharpen.sharpnessMedium), range: 0.0...2.0, step: 0.02, format: "%.2f")
+                sliderRow(title: "Micro-Contrast", hint: nil, value: bindingFloat(\.sharpen.microContrast), range: 0.0...1.5, step: 0.02, format: "%.2f")
+                sliderRow(title: "Flat-Area Noise Threshold", hint: nil, value: bindingFloat(\.sharpen.sharpenNoiseThreshold), range: 0.0...0.06, step: 0.001, format: "%.3f")
+                sliderRow(title: "Halo Clamp Limit", hint: nil, value: bindingFloat(\.sharpen.haloClampLimit), range: 0.005...0.12, step: 0.002, format: "%.3f")
 
             case .toneColor:
                 // Live C++20 Tone Curve Graph
                 DirectRAWToneCurveGraph(tone: draftConfig.tone)
 
-                sliderRow(title: "Kéo sáng vùng tối (Shadow LTM)", hint: nil, value: bindingFloat(\.tone.shadowLift), range: 0.0...1.5, step: 0.02, format: "%.2f")
-                sliderRow(title: "Nén vùng sáng (Highlight Roll-off)", hint: nil, value: bindingFloat(\.tone.highlightCompression), range: 0.0...1.5, step: 0.02, format: "%.2f")
-                sliderRow(title: "Tương phản cục bộ (Laplacian)", hint: nil, value: bindingFloat(\.tone.localContrast), range: 0.0...1.5, step: 0.02, format: "%.2f")
-                sliderRow(title: "Điểm đen (Black Point)", hint: nil, value: bindingFloat(\.tone.blackPoint), range: -0.05...0.08, step: 0.002, format: "%+.3f")
-                sliderRow(title: "Gamma trung tính", hint: nil, value: bindingFloat(\.tone.midtoneGamma), range: 0.75...1.35, step: 0.01, format: "%.2f")
-                sliderRow(title: "Đường cong · Vùng tối", hint: nil, value: bindingFloat(\.tone.curveShadows), range: -0.30...0.30, step: 0.01, format: "%+.2f")
-                sliderRow(title: "Đường cong · Tối sâu", hint: nil, value: bindingFloat(\.tone.curveDarks), range: -0.30...0.30, step: 0.01, format: "%+.2f")
-                sliderRow(title: "Đường cong · Trung tính", hint: nil, value: bindingFloat(\.tone.curveMidtones), range: -0.30...0.30, step: 0.01, format: "%+.2f")
-                sliderRow(title: "Đường cong · Vùng sáng", hint: nil, value: bindingFloat(\.tone.curveLights), range: -0.30...0.30, step: 0.01, format: "%+.2f")
-                sliderRow(title: "Đường cong · Sáng cao", hint: nil, value: bindingFloat(\.tone.curveHighlights), range: -0.30...0.30, step: 0.01, format: "%+.2f")
+                sliderRow(title: "Shadow Lift (LTM)", hint: nil, value: bindingFloat(\.tone.shadowLift), range: 0.0...1.5, step: 0.02, format: "%.2f")
+                sliderRow(title: "Highlight Roll-off", hint: nil, value: bindingFloat(\.tone.highlightCompression), range: 0.0...1.5, step: 0.02, format: "%.2f")
+                sliderRow(title: "Local Contrast (Laplacian)", hint: nil, value: bindingFloat(\.tone.localContrast), range: 0.0...1.5, step: 0.02, format: "%.2f")
+                sliderRow(title: "Black Point", hint: nil, value: bindingFloat(\.tone.blackPoint), range: -0.05...0.08, step: 0.002, format: "%+.3f")
+                sliderRow(title: "Midtone Gamma", hint: nil, value: bindingFloat(\.tone.midtoneGamma), range: 0.75...1.35, step: 0.01, format: "%.2f")
+                sliderRow(title: "Curve · Shadows", hint: nil, value: bindingFloat(\.tone.curveShadows), range: -0.30...0.30, step: 0.01, format: "%+.2f")
+                sliderRow(title: "Curve · Darks", hint: nil, value: bindingFloat(\.tone.curveDarks), range: -0.30...0.30, step: 0.01, format: "%+.2f")
+                sliderRow(title: "Curve · Midtones", hint: nil, value: bindingFloat(\.tone.curveMidtones), range: -0.30...0.30, step: 0.01, format: "%+.2f")
+                sliderRow(title: "Curve · Lights", hint: nil, value: bindingFloat(\.tone.curveLights), range: -0.30...0.30, step: 0.01, format: "%+.2f")
+                sliderRow(title: "Curve · Highlights", hint: nil, value: bindingFloat(\.tone.curveHighlights), range: -0.30...0.30, step: 0.01, format: "%+.2f")
 
                 cardHairline(leading: 0)
 
-                sliderRow(title: "Nhiệt độ màu (WB Kelvin)", hint: nil, value: bindingFloat(\.color.wbTemperatureShift), range: -1500...1500, step: 25, format: "%+.0f K")
-                sliderRow(title: "Sắc độ Xanh ↔ Hồng (Tint)", hint: nil, value: bindingFloat(\.color.wbTintShift), range: -50...50, step: 1, format: "%+.0f")
-                sliderRow(title: "Độ bão hòa (Saturation)", hint: nil, value: bindingFloat(\.color.saturation), range: 0.5...1.6, step: 0.02, format: "%.2f")
-                sliderRow(title: "Độ tươi bảo vệ da (Vibrance)", hint: nil, value: bindingFloat(\.color.vibrance), range: -0.5...0.8, step: 0.02, format: "%+.2f")
-                sliderRow(title: "Kênh Đỏ (Red Gain)", hint: nil, value: bindingFloat(\.color.redGain), range: 0.80...1.20, step: 0.01, format: "%.2f")
-                sliderRow(title: "Kênh Xanh lá (Green Gain)", hint: nil, value: bindingFloat(\.color.greenGain), range: 0.80...1.20, step: 0.01, format: "%.2f")
-                sliderRow(title: "Kênh Xanh dương (Blue Gain)", hint: nil, value: bindingFloat(\.color.blueGain), range: 0.80...1.20, step: 0.01, format: "%.2f")
+                sliderRow(title: "WB Temperature (K)", hint: nil, value: bindingFloat(\.color.wbTemperatureShift), range: -1500...1500, step: 25, format: "%+.0f K")
+                sliderRow(title: "Green ↔ Magenta Tint", hint: nil, value: bindingFloat(\.color.wbTintShift), range: -50...50, step: 1, format: "%+.0f")
+                sliderRow(title: "Saturation", hint: nil, value: bindingFloat(\.color.saturation), range: 0.5...1.6, step: 0.02, format: "%.2f")
+                sliderRow(title: "Skin-Safe Vibrance", hint: nil, value: bindingFloat(\.color.vibrance), range: -0.5...0.8, step: 0.02, format: "%+.2f")
+                sliderRow(title: "Red Gain", hint: nil, value: bindingFloat(\.color.redGain), range: 0.80...1.20, step: 0.01, format: "%.2f")
+                sliderRow(title: "Green Gain", hint: nil, value: bindingFloat(\.color.greenGain), range: 0.80...1.20, step: 0.01, format: "%.2f")
+                sliderRow(title: "Blue Gain", hint: nil, value: bindingFloat(\.color.blueGain), range: 0.80...1.20, step: 0.01, format: "%.2f")
 
                 // 3D .cube LUT Selection & Import
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text("Bảng màu 3D LUT (.cube)")
+                        Text("3D LUT (.cube)")
                             .font(.system(size: 13.5))
                             .foregroundColor(.white.opacity(0.84))
                         Spacer()
@@ -899,7 +899,7 @@ public struct DirectRAWSettingsView: View {
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 6) {
-                            lutChip(label: "Không dùng", fileName: "")
+                            lutChip(label: "None", fileName: "")
                             ForEach(store.availableLUTFiles, id: \.self) { lut in
                                 lutChip(label: lut.replacingOccurrences(of: ".cube", with: ""), fileName: lut)
                             }
@@ -908,7 +908,7 @@ public struct DirectRAWSettingsView: View {
 
                     if !draftConfig.color.lutFileName.isEmpty {
                         sliderRow(
-                            title: "Cường độ 3D LUT",
+                            title: "3D LUT Strength",
                             hint: nil,
                             value: bindingFloat(\.color.lutIntensity),
                             range: 0.0...1.0,
@@ -932,7 +932,7 @@ public struct DirectRAWSettingsView: View {
                 }
             } label: {
                 HStack(spacing: 10) {
-                    Text("Thông số lần chụp gần nhất")
+                    Text("Last Capture Diagnostics")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.white.opacity(0.76))
                     Spacer()
@@ -955,12 +955,12 @@ public struct DirectRAWSettingsView: View {
                 cardHairline(leading: 14)
                 if let diag = diagnosticsStore.lastShot {
                     VStack(alignment: .leading, spacing: 10) {
-                        diagMetricRow("Ống kính & Định dạng", "\(diag.lensName) · \(diag.pixelFormatFourCC) (\(diag.bayerPhase))")
-                        diagMetricRow("Độ phân giải & Thời gian", "\(diag.outputWidth)×\(diag.outputHeight) · \(diag.mergedFrames)/\(diag.totalFrames) khung · \(Int(diag.elapsedMs.rounded()))ms")
-                        diagMetricRow("Phơi sáng & WB", "ISO \(Int(diag.iso.rounded())) · \(diag.formattedShutter) · \(Int(diag.solvedCCT.rounded()))K")
+                        diagMetricRow("Lens & Format", "\(diag.lensName) · \(diag.pixelFormatFourCC) (\(diag.bayerPhase))")
+                        diagMetricRow("Resolution & Time", "\(diag.outputWidth)×\(diag.outputHeight) · \(diag.mergedFrames)/\(diag.totalFrames) frames · \(Int(diag.elapsedMs.rounded()))ms")
+                        diagMetricRow("Exposure & WB", "ISO \(Int(diag.iso.rounded())) · \(diag.formattedShutter) · \(Int(diag.solvedCCT.rounded()))K")
                         diagMetricRow("Raw ADU (min/p50/p98/max)", "\(diag.engine.rawMin) / \(diag.engine.rawP50) / \(diag.engine.rawP98) / \(diag.engine.rawMax)")
                         diagMetricRow(
-                            "Căn bit & Mức chuẩn",
+                            "Bit Alignment & Levels",
                             ">>\(diag.engine.appliedRightShift) · BL \(Int(diag.engine.dngBlackLevelMean.rounded())) · WL \(Int(diag.engine.dngWhiteLevel.rounded()))→\(Int(diag.engine.effectiveWhiteLevel.rounded()))"
                         )
                         diagMetricRow(
@@ -968,19 +968,19 @@ public struct DirectRAWSettingsView: View {
                             String(format: "Base %+.2f EV · Gain %.2f→%.2f", diag.engine.dngBaselineExposureEV, diag.engine.rawColorScienceGain, diag.engine.governedExposureGain)
                         )
                         diagMetricRow(
-                            "Đầu ra BGRA & EXIF",
-                            String(format: "Luma %.2f (clip %.1f%%) · EXIF %@", diag.engine.outputLumaMean, diag.engine.outputWhiteClipRatio * 100, diag.hasExifCameraInfo ? "Đầy đủ" : "Cơ bản")
+                            "BGRA Output & EXIF",
+                            String(format: "Luma %.2f (clip %.1f%%) · EXIF %@", diag.engine.outputLumaMean, diag.engine.outputWhiteClipRatio * 100, diag.hasExifCameraInfo ? "Full" : "Basic")
                         )
 
                         Button {
                             UIPasteboard.general.string = diag.formattedReport
                             UISelectionFeedbackGenerator().selectionChanged()
-                            toastMessage = "Đã sao chép thông số"
+                            toastMessage = "Diagnostics copied"
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "doc.on.doc")
                                     .font(.system(size: 12.5))
-                                Text("Sao chép thông số")
+                                Text("Copy Diagnostics")
                                     .font(.system(size: 13, weight: .medium))
                             }
                             .foregroundColor(.white.opacity(0.86))
@@ -996,7 +996,7 @@ public struct DirectRAWSettingsView: View {
                     }
                     .padding(14)
                 } else {
-                    Text("Chưa có ảnh Direct RAW nào trong phiên này.")
+                    Text("No Direct RAW captures in this session yet.")
                         .font(.system(size: 13))
                         .foregroundColor(.white.opacity(0.45))
                         .padding(14)

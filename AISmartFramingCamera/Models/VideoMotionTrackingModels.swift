@@ -29,7 +29,7 @@ public enum MotionTrackAspectRatio: String, CaseIterable, Identifiable, Codable,
 public enum MotionTrackFramingScale: String, CaseIterable, Identifiable, Codable, Sendable {
     case close = "Cận"
     case medium = "Trung"
-    case wide = "Toàn"
+    case wide = "Wide"
 
     public var id: String { rawValue }
 
@@ -52,8 +52,8 @@ public enum MotionTrackFramingScale: String, CaseIterable, Identifiable, Codable
 }
 
 public enum MotionTrackSmoothness: String, CaseIterable, Identifiable, Codable, Sendable {
-    case cinema = "Điện ảnh"
-    case tight = "Bám sát"
+    case cinema = "Cinema"
+    case tight = "Tight"
 
     public var id: String { rawValue }
 
@@ -85,10 +85,10 @@ public enum MotionSubjectCategory: Int32, Codable, Sendable, Equatable {
 
     public var accessibilityLabel: String {
         switch self {
-        case .custom: return "Vùng tự chọn"
-        case .person: return "Người"
-        case .animal: return "Thú cưng"
-        case .vehicle: return "Phương tiện"
+        case .custom: return "Custom Region"
+        case .person: return "Person"
+        case .animal: return "Pet"
+        case .vehicle: return "Vehicle"
         case .object: return "Vật thể"
         }
     }
@@ -231,19 +231,19 @@ public enum MotionTrackError: LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case .missingVideoTrack:
-            return "Không tìm thấy luồng hình ảnh hợp lệ trong video."
+            return "No valid video track found."
         case .videoTooShort:
-            return "Video quá ngắn (< 0,4 giây) để theo dõi chuyển động."
+            return "Video is too short (< 0.4s) for motion tracking."
         case .noFramesDecoded:
-            return "Không giải mã được khung hình nào từ video."
+            return "Could not decode any frames from video."
         case .insufficientDiskSpace(let req, let avail):
-            return "Bộ nhớ trống không đủ để xuất video (cần khoảng \(req) MB, còn \(avail) MB)."
+            return "Not enough free storage to export video (need ~\(req) MB, \(avail) MB free)."
         case .memoryPressureAbort:
-            return "Thiết bị đang thiếu RAM khả dụng. Hãy đóng bớt ứng dụng nền rồi thử lại."
+            return "Low available memory. Close background apps and try again."
         case .solverFailed:
-            return "Không tính được quỹ đạo theo dõi hợp lệ cho chủ thể này."
+            return "Could not compute a valid tracking path for this subject."
         case .cancelled:
-            return "Đã hủy theo dõi chuyển động."
+            return "Motion tracking cancelled."
         }
     }
 }

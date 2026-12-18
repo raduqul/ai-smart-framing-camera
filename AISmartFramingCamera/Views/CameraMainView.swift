@@ -289,10 +289,10 @@ public struct CameraMainView: View {
                                 if !viewModel.isCameraHibernating && !viewModel.isFrozenVeilVisible && !viewModel.isCameraReady {
                                     VStack(spacing: 8) {
                                         Spacer()
-                                        Text("Đang kết nối camera")
+                                        Text("Connecting to camera")
                                             .font(.caption.weight(.medium))
                                             .foregroundColor(AlignTheme.studioInkSecondary)
-                                        Button("Thử lại") {
+                                        Button("Retry") {
                                             viewModel.requestPermissionsAndStart()
                                         }
                                         .buttonStyle(.bordered)
@@ -904,7 +904,7 @@ struct TopCameraBar: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(LiquidGlassTactileButtonStyle(pressedScale: 0.88))
-                    .accessibilityLabel("Đèn flash")
+                    .accessibilityLabel("Flash")
 
                     Rectangle()
                         .fill(Color.white.opacity(0.14))
@@ -959,7 +959,7 @@ struct TopCameraBar: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(LiquidGlassTactileButtonStyle(pressedScale: 0.88))
-                    .accessibilityLabel("Chế độ Live Photo")
+                    .accessibilityLabel("Live Photo mode")
 
                     Button(action: {
                         viewModel.toggleWindowedZoomSmart()
@@ -975,7 +975,7 @@ struct TopCameraBar: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(LiquidGlassTactileButtonStyle(pressedScale: 0.88))
-                    .accessibilityLabel("Chế độ khung ngắm Windowed Zoom")
+                    .accessibilityLabel("Windowed Zoom viewfinder")
 
                     Button(action: {
                         let generator = UIImpactFeedbackGenerator(style: .medium)
@@ -990,7 +990,7 @@ struct TopCameraBar: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(LiquidGlassTactileButtonStyle(pressedScale: 0.88))
-                    .accessibilityLabel("Mở kho chức năng máy ảnh")
+                    .accessibilityLabel("Open camera tools")
                 }
                 .padding(.horizontal, 8)
                 .frame(height: 36)
@@ -1232,7 +1232,7 @@ struct CompositionRuleSheet: View {
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
-                        Text("Chọn quy tắc bố cục để hệ thống tự động nhận diện chủ thể và đưa ra hướng dẫn căn góc tối ưu.")
+                        Text("Choose a composition rule to automatically detect subjects and guide optimal framing.")
                             .font(.system(size: 13))
                             .foregroundColor(Color(red: 0.58, green: 0.60, blue: 0.66))
                             .padding(.horizontal, 4)
@@ -1245,7 +1245,7 @@ struct CompositionRuleSheet: View {
                 bottomActionBar
             }
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle("Bố cục thông minh")
+            .navigationTitle("Smart Framing")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -1280,7 +1280,7 @@ struct CompositionRuleSheet: View {
                 }) {
                     HStack(spacing: 8) {
                         Image(systemName: "stop.fill")
-                        Text("Dừng căn bố cục")
+                        Text("Stop Framing")
                     }
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundColor(.white)
@@ -1296,7 +1296,7 @@ struct CompositionRuleSheet: View {
                 }) {
                     HStack(spacing: 8) {
                         Image(systemName: "viewfinder")
-                        Text("Bắt đầu căn bố cục")
+                        Text("Start Framing")
                     }
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundColor(AlignTheme.studioAccentInk)
@@ -1404,15 +1404,15 @@ struct CameraPermissionOnboardingView: View {
                         .shadow(color: Color.black.opacity(0.55), radius: 14, y: 6)
 
                         VStack(spacing: 6) {
-                            Text(snapshot.isAllSatisfied ? "Sẵn sàng chụp" : "Cấp quyền cho Align Studio")
+                            Text(snapshot.isAllSatisfied ? "Ready to Shoot" : "Grant Permissions for Align Studio")
                                 .font(.system(size: isCompact ? 23 : 26, weight: .bold))
                                 .foregroundColor(.white)
                                 .multilineTextAlignment(.center)
 
                             Text(
                                 snapshot.isAllSatisfied
-                                    ? "Mọi quyền đã sẵn sàng để bạn bắt đầu chụp và quay."
-                                    : "Cho phép truy cập các quyền cần thiết để chụp, quay và lưu ảnh vào máy."
+                                    ? "All permissions are ready for photos and video."
+                                    : "Allow required permissions to shoot and save photos and video."
                             )
                             .font(.system(size: isCompact ? 13.5 : 14.5))
                             .foregroundColor(.white.opacity(0.58))
@@ -1488,14 +1488,14 @@ struct CameraPermissionOnboardingView: View {
                             Button(action: {
                                 viewModel.completePermissionOnboardingAndEnterCamera()
                             }) {
-                                Text("Để sau")
+                                Text("Not Now")
                                     .font(.system(size: 14, weight: .medium))
                                     .foregroundColor(.white.opacity(0.60))
                                     .padding(.vertical, 4)
                             }
                             .buttonStyle(.plain)
                         } else {
-                            Text("Bạn luôn có thể thay đổi quyền trong Cài đặt iPhone.")
+                            Text("You can change permissions anytime in iPhone Settings.")
                                 .font(.system(size: 12))
                                 .foregroundColor(.white.opacity(0.38))
                                 .multilineTextAlignment(.center)
@@ -1515,15 +1515,15 @@ struct CameraPermissionOnboardingView: View {
 
     private func primaryButtonTitle(for snapshot: AppPermissionSnapshot) -> String {
         if viewModel.isSteppingPermissionsSequentially {
-            return "Đang yêu cầu quyền…"
+            return "Requesting access…"
         }
         if snapshot.isAllSatisfied {
-            return "Bắt đầu chụp"
+            return "Start Shooting"
         }
         if snapshot.camera.needsSettingsRedirect {
-            return "Mở Cài đặt"
+            return "Open Settings"
         }
-        return "Tiếp tục"
+        return "Continue"
     }
 }
 
@@ -1554,7 +1554,7 @@ private struct PermissionChecklistRowView: View {
                             .foregroundColor(.white)
 
                         if !kind.isRequired && !state.isSatisfied {
-                            Text("Tùy chọn")
+                            Text("Options")
                                 .font(.system(size: 11.5, weight: .regular))
                                 .foregroundColor(.white.opacity(0.42))
                         }
@@ -1592,7 +1592,7 @@ private struct PermissionChecklistRowView: View {
                 .tint(.white)
 
         case .denied:
-            Text("Cài đặt")
+            Text("Settings")
                 .font(.system(size: 12.5, weight: .semibold))
                 .foregroundColor(.white.opacity(0.88))
                 .padding(.horizontal, 11)
@@ -1600,7 +1600,7 @@ private struct PermissionChecklistRowView: View {
                 .background(Capsule().fill(Color.white.opacity(0.14)))
 
         case .notDetermined:
-            Text("Bật")
+            Text("On")
                 .font(.system(size: 12.5, weight: .semibold))
                 .foregroundColor(.white.opacity(0.88))
                 .padding(.horizontal, 12)
@@ -1830,7 +1830,7 @@ struct DrawerFunctionButton: View {
     var body: some View {
         let isEnabled = availability.isAvailable
         let effectiveActive = isEnabled && isActive
-        let displayedSubtitle = isEnabled ? subtitle : (availability.shortHint ?? "Không khả dụng")
+        let displayedSubtitle = isEnabled ? subtitle : (availability.shortHint ?? "Unavailable")
 
         Button(action: {
             if isEnabled {
@@ -1917,7 +1917,7 @@ private struct AlignDrawerCircleTile<IconContent: View>: View {
 
         Button(action: {
             if !isEnabled {
-                onBlocked?(availability.detailReason ?? "Tính năng tạm khóa ở chế độ hiện tại")
+                onBlocked?(availability.detailReason ?? "Unavailable in current mode")
                 return
             }
             let generator = UISelectionFeedbackGenerator()
@@ -1991,7 +1991,7 @@ struct CameraFunctionDrawerView: View {
                     if viewModel.captureMode.isVideo {
                         // Video Mode — Row 1: Chất lượng · Mã hóa · Lưới · Màu phim
                         AlignDrawerCircleTile(
-                            title: "Chất lượng",
+                            title: "Quality",
                             isActive: viewModel.selectedVideoFormatOption.width >= 3840,
                             availability: viewModel.featureAvailability(.videoQualityAndCodec),
                             onBlocked: handleBlocked,
@@ -2001,7 +2001,7 @@ struct CameraFunctionDrawerView: View {
                         }
 
                         AlignDrawerCircleTile(
-                            title: "Mã hóa",
+                            title: "Codec",
                             isActive: viewModel.selectedVideoCodec == .hevc,
                             availability: viewModel.featureAvailability(.videoQualityAndCodec),
                             onBlocked: handleBlocked,
@@ -2019,7 +2019,7 @@ struct CameraFunctionDrawerView: View {
                         }
 
                         AlignDrawerCircleTile(
-                            title: "Màu phim",
+                            title: "Film Look",
                             isActive: viewModel.isFilmSimulationActive,
                             availability: viewModel.featureAvailability(.filmColor),
                             onBlocked: handleBlocked,
@@ -2030,7 +2030,7 @@ struct CameraFunctionDrawerView: View {
 
                         // Video Mode — Row 2: Tỷ lệ · Chân trời · Dual Cam · Cài đặt
                         AlignDrawerCircleTile(
-                            title: "Tỷ lệ",
+                            title: "Aspect",
                             isActive: viewModel.isWindowedZoomActive,
                             availability: viewModel.featureAvailability(.aspectRatio),
                             onBlocked: handleBlocked,
@@ -2040,7 +2040,7 @@ struct CameraFunctionDrawerView: View {
                         }
 
                         AlignDrawerCircleTile(
-                            title: "Chân trời",
+                            title: "Horizon",
                             isActive: viewModel.isHorizonLockEnabled,
                             availability: viewModel.featureAvailability(.horizonLock),
                             onBlocked: handleBlocked,
@@ -2063,7 +2063,7 @@ struct CameraFunctionDrawerView: View {
                     } else {
                         // Photo Mode — Row 1: Tỷ lệ · Hẹn giờ · Lưới · Màu phim
                         AlignDrawerCircleTile(
-                            title: "Tỷ lệ",
+                            title: "Aspect",
                             isActive: viewModel.isWindowedZoomActive,
                             availability: viewModel.featureAvailability(.aspectRatio),
                             onBlocked: handleBlocked,
@@ -2073,7 +2073,7 @@ struct CameraFunctionDrawerView: View {
                         }
 
                         AlignDrawerCircleTile(
-                            title: viewModel.captureTimerSeconds == 0 ? "Hẹn giờ" : "\(viewModel.captureTimerSeconds)s",
+                            title: viewModel.captureTimerSeconds == 0 ? "Timer" : "\(viewModel.captureTimerSeconds)s",
                             isActive: viewModel.captureTimerSeconds > 0,
                             availability: viewModel.featureAvailability(.captureTimer),
                             onBlocked: handleBlocked,
@@ -2091,7 +2091,7 @@ struct CameraFunctionDrawerView: View {
                         }
 
                         AlignDrawerCircleTile(
-                            title: "Màu phim",
+                            title: "Film Look",
                             isActive: viewModel.isFilmSimulationActive,
                             availability: viewModel.featureAvailability(.filmColor),
                             onBlocked: handleBlocked,
@@ -2112,7 +2112,7 @@ struct CameraFunctionDrawerView: View {
                         }
 
                         AlignDrawerCircleTile(
-                            title: "Chân trời",
+                            title: "Horizon",
                             isActive: viewModel.isHorizonLockEnabled,
                             availability: viewModel.featureAvailability(.horizonLock),
                             onBlocked: handleBlocked,
@@ -2172,7 +2172,7 @@ struct CameraFunctionDrawerView: View {
 
     private var settingsTile: some View {
         AlignDrawerCircleTile(
-            title: "Cài đặt",
+            title: "Settings",
             isActive: false,
             action: {
                 withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
@@ -2192,7 +2192,7 @@ struct CameraFunctionDrawerView: View {
 
         return Button(action: {
             if !isEnabled {
-                handleBlocked(availability.detailReason ?? "Tính năng tạm khóa ở chế độ hiện tại")
+                handleBlocked(availability.detailReason ?? "Unavailable in current mode")
                 return
             }
             let generator = UISelectionFeedbackGenerator()
@@ -2218,7 +2218,7 @@ struct CameraFunctionDrawerView: View {
                     Text("Photobooth")
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
                         .foregroundColor(inkColor)
-                    Text(isEnabled ? "Chụp nhiều khung · Chọn ảnh đẹp" : (availability.shortHint ?? "Đang tạm khóa"))
+                    Text(isEnabled ? "Multi-shot · Pick the best" : (availability.shortHint ?? "Locked"))
                         .font(.system(size: 12, weight: .regular, design: .rounded))
                         .foregroundColor(isEnabled ? AlignTheme.studioInkSecondary : AlignTheme.studioInkTertiary)
                         .lineLimit(1)
@@ -2244,7 +2244,7 @@ struct CameraFunctionDrawerView: View {
             .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .buttonStyle(PlainButtonStyle())
-        .accessibilityLabel("Mở chế độ Photobooth")
+        .accessibilityLabel("Open Photobooth")
     }
 
     private func handleBlocked(_ reason: String) {
@@ -2323,7 +2323,7 @@ struct QRCodeFloatingBannerPill: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Xem tất cả \(totalCount) mã QR trong khung hình")
+                .accessibilityLabel("View all \(totalCount) QR codes in frame")
             }
 
             Rectangle()
@@ -2338,7 +2338,7 @@ struct QRCodeFloatingBannerPill: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Sao chép mã QR")
+            .accessibilityLabel("Copy QR code")
 
             Button(action: onDismissTap) {
                 Image(systemName: "xmark")
@@ -2349,7 +2349,7 @@ struct QRCodeFloatingBannerPill: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Ẩn thông báo mã QR")
+            .accessibilityLabel("Dismiss QR banner")
         }
         .frame(maxWidth: max(180, maxWidth))
         .background(StudioGlassCapsule(tintOpacity: 0.26, variant: .regular))
@@ -2370,7 +2370,7 @@ struct QRCodeMultiListSheetView: View {
         NavigationStack {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Phát hiện \(codes.count) mã trong khung hình · Chạm vào mã để xem/mở hoặc ghim trực tiếp trên khung ngắm.")
+                    Text("Detected \(codes.count) codes in frame · Tap to view/open or pin to viewfinder.")
                         .font(.system(size: 12, weight: .regular))
                         .foregroundColor(AlignTheme.studioInkSecondary)
                         .padding(.horizontal, 2)
@@ -2384,7 +2384,7 @@ struct QRCodeMultiListSheetView: View {
                 .padding(16)
             }
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle("Mã trong khung hình (\(codes.count))")
+            .navigationTitle("Codes in Frame (\(codes.count))")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
@@ -2446,7 +2446,7 @@ struct QRCodeMultiListSheetView: View {
                         )
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Ghim mã này trên khung ngắm")
+                .accessibilityLabel("Pin code to viewfinder")
             }
 
             Button(action: {
@@ -2462,7 +2462,7 @@ struct QRCodeMultiListSheetView: View {
                     )
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Sao chép nội dung mã")
+            .accessibilityLabel("Copy code content")
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 11)
@@ -2498,7 +2498,7 @@ struct QRCodeMultiListSheetView: View {
                         .truncationMode(.middle)
 
                     if isActive {
-                        Text("ĐANG CHỌN")
+                        Text("SELECTED")
                             .font(.system(size: 8.5, weight: .bold, design: .monospaced))
                             .foregroundColor(AlignTheme.studioAccent)
                             .padding(.horizontal, 5)
@@ -2548,7 +2548,7 @@ struct QRCodeDetailSheetView: View {
                 onOpenURL: onOpenURL,
                 onDoneAfterAction: { dismiss() }
             )
-            .navigationTitle("Nội dung mã")
+            .navigationTitle("Code Content")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
@@ -2654,13 +2654,13 @@ private struct QRCodeDetailContentView: View {
             if case .vietQR(_, let accountNumber, _, _, let raw) = qrCode.kind,
                accountNumber?.isEmpty == false {
                 Button(action: {
-                    onCopyCustom(raw, "Đã sao chép chuỗi VietQR")
+                    onCopyCustom(raw, "Copied VietQR string")
                     onDoneAfterAction()
                 }) {
                     HStack(spacing: 6) {
                         Image(systemName: "qrcode")
                             .font(.system(size: 12.5, weight: .semibold))
-                        Text("Sao chép toàn bộ chuỗi VietQR")
+                        Text("Copy full VietQR string")
                             .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                     }
                     .foregroundColor(AlignTheme.studioInkPrimary)
@@ -2686,7 +2686,7 @@ private struct QRCodeDetailContentView: View {
                             HStack(spacing: 6) {
                                 Image(systemName: "phone.fill")
                                     .font(.system(size: 12.5, weight: .semibold))
-                                Text("Gọi điện")
+                                Text("Call")
                                     .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                             }
                             .foregroundColor(AlignTheme.studioInkPrimary)
@@ -2727,28 +2727,28 @@ private struct QRCodeDetailContentView: View {
 
     private var primaryOpenLabel: String {
         switch qrCode.kind {
-        case .geoLocation: return "Mở Bản đồ"
-        case .productBarcode: return "Tra cứu sản phẩm"
-        default: return "Mở liên kết"
+        case .geoLocation: return "Open Maps"
+        case .productBarcode: return "Look up product"
+        default: return "Open Link"
         }
     }
 
     private var primaryCopyLabel: String {
         switch qrCode.kind {
         case .wifi(_, let password, _, _):
-            return password.isEmpty ? "Sao chép tên Wi-Fi" : "Sao chép mật khẩu"
+            return password.isEmpty ? "Copy Wi-Fi Name" : "Copy Password"
         case .vietQR(_, let accountNumber, _, _, _):
-            return (accountNumber?.isEmpty == false) ? "Sao chép STK" : "Sao chép VietQR"
+            return (accountNumber?.isEmpty == false) ? "Copy Account No." : "Copy VietQR"
         case .cccdVN:
-            return "Sao chép số CCCD"
+            return "Copy ID Number"
         case .contact(_, let phone, _, _):
-            return (phone?.isEmpty == false) ? "Sao chép SĐT" : "Sao chép danh bạ"
+            return (phone?.isEmpty == false) ? "Copy Phone" : "Copy Contact"
         case .productBarcode:
-            return "Sao chép mã số"
+            return "Copy Code"
         case .otpAuth:
-            return "Sao chép URI 2FA"
+            return "Copy 2FA URI"
         default:
-            return "Sao chép"
+            return "Copy"
         }
     }
 
@@ -2757,19 +2757,19 @@ private struct QRCodeDetailContentView: View {
         VStack(alignment: .leading, spacing: 10) {
             switch qrCode.kind {
             case .wifi(let ssid, let password, let security, let isHidden):
-                detailRow(label: "Tên mạng (SSID)", value: ssid.isEmpty ? "—" : ssid)
+                detailRow(label: "Network (SSID)", value: ssid.isEmpty ? "—" : ssid)
                 Divider().background(AlignTheme.studioHairlineSubtle)
-                detailRow(label: "Mật khẩu", value: password.isEmpty ? "Không có mật khẩu" : password)
+                detailRow(label: "Password", value: password.isEmpty ? "No password" : password)
                 Divider().background(AlignTheme.studioHairlineSubtle)
-                detailRow(label: "Bảo mật", value: isHidden ? "\(security) (Ẩn)" : security)
+                detailRow(label: "Security", value: isHidden ? "\(security) (Hidden)" : security)
 
             case .vietQR(let bankName, let accountNumber, let amountText, let noteText, let raw):
                 if let bankName {
-                    detailRow(label: "Ngân hàng", value: bankName)
+                    detailRow(label: "Bank", value: bankName)
                     Divider().background(AlignTheme.studioHairlineSubtle)
                 }
                 if let accountNumber {
-                    detailRow(label: "Số tài khoản", value: accountNumber)
+                    detailRow(label: "Account Number", value: accountNumber)
                     Divider().background(AlignTheme.studioHairlineSubtle)
                 }
                 if let amountText {
@@ -2795,66 +2795,66 @@ private struct QRCodeDetailContentView: View {
                 detailRow(label: "Số CCCD", value: idNumber)
                 if !fullName.isEmpty {
                     Divider().background(AlignTheme.studioHairlineSubtle)
-                    detailRow(label: "Họ và tên", value: fullName)
+                    detailRow(label: "Full Name", value: fullName)
                 }
                 if !birthDate.isEmpty {
                     Divider().background(AlignTheme.studioHairlineSubtle)
-                    detailRow(label: "Ngày sinh", value: birthDate)
+                    detailRow(label: "Date of Birth", value: birthDate)
                 }
                 if !gender.isEmpty {
                     Divider().background(AlignTheme.studioHairlineSubtle)
-                    detailRow(label: "Giới tính", value: gender)
+                    detailRow(label: "Gender", value: gender)
                 }
                 if !address.isEmpty {
                     Divider().background(AlignTheme.studioHairlineSubtle)
-                    detailRow(label: "Thường trú", value: address)
+                    detailRow(label: "Address", value: address)
                 }
                 if !issueDate.isEmpty {
                     Divider().background(AlignTheme.studioHairlineSubtle)
-                    detailRow(label: "Ngày cấp", value: issueDate)
+                    detailRow(label: "Issue Date", value: issueDate)
                 }
 
             case .geoLocation(let lat, let lon, let label):
                 if let label, !label.isEmpty {
-                    detailRow(label: "Địa điểm", value: label)
+                    detailRow(label: "Location", value: label)
                     Divider().background(AlignTheme.studioHairlineSubtle)
                 }
-                detailRow(label: "Vĩ độ", value: String(format: "%.6f", lat))
+                detailRow(label: "Latitude", value: String(format: "%.6f", lat))
                 Divider().background(AlignTheme.studioHairlineSubtle)
-                detailRow(label: "Kinh độ", value: String(format: "%.6f", lon))
+                detailRow(label: "Longitude", value: String(format: "%.6f", lon))
 
             case .calendarEvent(let title, let startText, let location, _):
-                detailRow(label: "Sự kiện", value: title.isEmpty ? "—" : title)
+                detailRow(label: "Event", value: title.isEmpty ? "—" : title)
                 if let startText, !startText.isEmpty {
                     Divider().background(AlignTheme.studioHairlineSubtle)
-                    detailRow(label: "Bắt đầu", value: startText)
+                    detailRow(label: "Starts", value: startText)
                 }
                 if let location, !location.isEmpty {
                     Divider().background(AlignTheme.studioHairlineSubtle)
-                    detailRow(label: "Địa điểm", value: location)
+                    detailRow(label: "Location", value: location)
                 }
 
             case .otpAuth(let issuer, let account, _):
                 if !issuer.isEmpty {
-                    detailRow(label: "Dịch vụ", value: issuer)
+                    detailRow(label: "Service", value: issuer)
                     Divider().background(AlignTheme.studioHairlineSubtle)
                 }
                 if !account.isEmpty {
-                    detailRow(label: "Tài khoản", value: account)
+                    detailRow(label: "Account", value: account)
                     Divider().background(AlignTheme.studioHairlineSubtle)
                 }
-                Text("Khóa bí mật 2FA đã được ẩn để bảo vệ tài khoản. Chỉ sao chép và dán vào ứng dụng xác thực tin cậy.")
+                Text("2FA secret key is hidden for security. Only paste it into a trusted authenticator app.")
                     .font(.system(size: 12, weight: .regular))
                     .foregroundColor(AlignTheme.studioInkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
 
             case .contact(let displayName, let phone, let email, _):
                 if !displayName.isEmpty {
-                    detailRow(label: "Họ và tên", value: displayName)
+                    detailRow(label: "Full Name", value: displayName)
                 }
                 if let phone, !phone.isEmpty {
                     if !displayName.isEmpty { Divider().background(AlignTheme.studioHairlineSubtle) }
-                    detailRow(label: "Điện thoại", value: phone)
+                    detailRow(label: "Phone", value: phone)
                 }
                 if let email, !email.isEmpty {
                     if !displayName.isEmpty || (phone?.isEmpty == false) {
@@ -2864,9 +2864,9 @@ private struct QRCodeDetailContentView: View {
                 }
 
             case .productBarcode(let code, let formatLabel):
-                detailRow(label: "Định dạng", value: formatLabel)
+                detailRow(label: "Format", value: formatLabel)
                 Divider().background(AlignTheme.studioHairlineSubtle)
-                detailRow(label: "Mã số", value: code)
+                detailRow(label: "Code", value: code)
 
             default:
                 Text(qrCode.rawValue)

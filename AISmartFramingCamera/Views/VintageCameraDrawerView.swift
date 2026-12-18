@@ -311,7 +311,7 @@ private struct VintageLeakAndDateOptionsPanel: View {
             // 1. Light Leak Ngẫu Nhiên + Sky-Blue % Readout
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 6) {
-                    Text("Light Leak Ngẫu Nhiên")
+                    Text("Random Light Leak")
                         .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                         .foregroundColor(.white)
 
@@ -341,7 +341,7 @@ private struct VintageLeakAndDateOptionsPanel: View {
                         )
                     }
                     .buttonStyle(PlainButtonStyle())
-                    .accessibilityLabel("Đổi mẫu vệt rò sáng khác")
+                    .accessibilityLabel("Switch light leak pattern")
                 }
 
                 VintageLightLeakCapsuleSlider(
@@ -367,7 +367,7 @@ private struct VintageLeakAndDateOptionsPanel: View {
                                     .foregroundColor(.black)
                             }
                         }
-                        Text("Tự đổi vệt rò sáng ngẫu nhiên sau mỗi ảnh chụp")
+                        Text("Randomize light leak after each shot")
                             .font(.system(size: 11.0, weight: .medium, design: .rounded))
                             .foregroundColor(Color.white.opacity(0.74))
                     }
@@ -563,7 +563,7 @@ public struct VintageSampleLookPreviewSheet: View {
     }
 
     private var activeCameraSubtitle: String {
-        viewModel.isFilmSimulationActive ? viewModel.selectedFilmPreset.rawValue : "Màu tự nhiên của cảm biến"
+        viewModel.isFilmSimulationActive ? viewModel.selectedFilmPreset.rawValue : "Natural sensor color"
     }
 
     public var body: some View {
@@ -618,7 +618,7 @@ public struct VintageSampleLookPreviewSheet: View {
                                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                                     .fill(Color.white.opacity(0.06))
                                     .overlay(
-                                        Text("Không tìm thấy ảnh mẫu")
+                                        Text("Sample photo not found")
                                             .font(.system(size: 13, weight: .medium))
                                             .foregroundColor(Color.white.opacity(0.6))
                                     )
@@ -638,7 +638,7 @@ public struct VintageSampleLookPreviewSheet: View {
                                 .padding(12)
                         }
                         .overlay(alignment: .bottomLeading) {
-                            Text("Nhấn giữ ảnh để so sánh gốc")
+                            Text("Hold photo to compare original")
                                 .font(.system(size: 10, weight: .medium, design: .rounded))
                                 .foregroundColor(Color.white.opacity(0.75))
                                 .padding(.horizontal, 9)
@@ -693,7 +693,7 @@ public struct VintageSampleLookPreviewSheet: View {
                             HStack(spacing: 5) {
                                 Image(systemName: "calendar")
                                     .font(.system(size: 11, weight: .semibold))
-                                Text("Ngày: \(viewModel.vintageDateStampStyle.displayName)")
+                                Text("Date: \(viewModel.vintageDateStampStyle.displayName)")
                                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                             }
                             .foregroundColor(viewModel.vintageDateStampStyle.isEnabled ? .white : Color.white.opacity(0.80))
@@ -928,7 +928,7 @@ public struct VintageCameraDrawerView: View {
                 )
             }
             .buttonStyle(PlainButtonStyle())
-            .accessibilityLabel("Xem thử màu trên ảnh mẫu")
+            .accessibilityLabel("Preview look on sample photo")
 
             Button(action: {
                 withAnimation(.spring(response: 0.28, dampingFraction: 0.80)) {
@@ -943,7 +943,7 @@ public struct VintageCameraDrawerView: View {
                     .padding(.trailing, 10)
             }
             .buttonStyle(PlainButtonStyle())
-            .accessibilityLabel("Đóng bảng chọn máy ảnh")
+            .accessibilityLabel("Close camera drawer")
         }
     }
 
@@ -962,14 +962,14 @@ public struct VintageCameraDrawerView: View {
                     Text(viewModel.selectedFilmPreset.cameraDisplayTag.uppercased())
                         .font(.system(size: 9.2, weight: .bold, design: .monospaced))
                         .foregroundColor(Color.white.opacity(0.90))
-                    Text(viewModel.isLiveFilmPreviewWindowActive ? "Xem thử" : "Áp khi chụp")
+                    Text(viewModel.isLiveFilmPreviewWindowActive ? "Live Preview" : "Apply on Shot")
                         .font(.system(size: 9.0, weight: .medium, design: .rounded))
                         .foregroundColor(Color.white.opacity(0.54))
                 }
                 .fixedSize()
             }
             .buttonStyle(PlainButtonStyle())
-            .accessibilityLabel("Xem thử lại màu phim trên khung ngắm")
+            .accessibilityLabel("Preview film look on viewfinder")
 
             Slider(value: $viewModel.filmSimulationIntensity, in: 0.1...1.0, step: 0.05)
                 .tint(Color.white)
@@ -1066,7 +1066,7 @@ public struct VintageCameraDrawerView: View {
                 }
 
                 VintageOpticalAccessoryOrb(
-                    title: "Dấu ngày",
+                    title: "Date Stamp",
                     badgeText: dateActive ? viewModel.vintageDateStampStyle.displayName : nil,
                     colors: [
                         Color(red: 0.78, green: 0.16, blue: 0.10),
@@ -1087,7 +1087,7 @@ public struct VintageCameraDrawerView: View {
                 }
 
                 VintageOpticalAccessoryOrb(
-                    title: "Quầng sáng",
+                    title: "Halation",
                     badgeText: haloActive ? "\(Int(round(viewModel.filmTuning.halation * 100)))%" : nil,
                     colors: [
                         Color(red: 0.74, green: 0.24, blue: 0.32),
@@ -1112,7 +1112,7 @@ public struct VintageCameraDrawerView: View {
                 }
 
                 VintageOpticalAccessoryOrb(
-                    title: "Độ phai",
+                    title: "Fade",
                     badgeText: fadeActive ? "\(Int(round(viewModel.filmTuning.fade * 100)))%" : nil,
                     colors: [
                         Color(red: 0.34, green: 0.36, blue: 0.42),
@@ -1137,7 +1137,7 @@ public struct VintageCameraDrawerView: View {
                 }
 
                 VintageOpticalAccessoryOrb(
-                    title: "Hạt phim",
+                    title: "Grain",
                     badgeText: grainActive ? "\(Int(round(viewModel.filmTuning.grain * 100)))%" : nil,
                     colors: [
                         Color(red: 0.26, green: 0.44, blue: 0.62),
@@ -1162,7 +1162,7 @@ public struct VintageCameraDrawerView: View {
                 }
 
                 VintageOpticalAccessoryOrb(
-                    title: "Tinh chỉnh",
+                    title: "Tune",
                     badgeText: nil,
                     colors: [
                         Color(red: 0.46, green: 0.26, blue: 0.64),
@@ -1202,7 +1202,7 @@ public struct VintageCameraDrawerView: View {
 
                 if !viewModel.filmTuning.isIdentity {
                     Button(action: { viewModel.resetFilmTuning() }) {
-                        Text("Đặt lại")
+                        Text("Reset")
                             .font(.system(size: 9.2, weight: .semibold, design: .rounded))
                             .foregroundColor(.white)
                             .padding(.horizontal, 8)

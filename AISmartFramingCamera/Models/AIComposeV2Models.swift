@@ -32,16 +32,16 @@ public enum AIComposeV2EngineMode: String, CaseIterable, Identifiable, Sendable 
 
     public var titleVietnamese: String {
         switch self {
-        case .hybridAuto: return "Tự động (Cloud + Cục bộ)"
-        case .localOnly: return "Chỉ AI cục bộ (Offline)"
-        case .cloudPreferred: return "Ưu tiên Cloud Vision"
+        case .hybridAuto: return "Auto (Cloud + Local)"
+        case .localOnly: return "Local AI Only (Offline)"
+        case .cloudPreferred: return "Prefer Cloud Vision"
         }
     }
 
     public var shortLabel: String {
         switch self {
-        case .hybridAuto: return "Tự động"
-        case .localOnly: return "Cục bộ"
+        case .hybridAuto: return "Auto"
+        case .localOnly: return "Local"
         case .cloudPreferred: return "Cloud"
         }
     }
@@ -56,17 +56,17 @@ public enum AIComposeV2FramingStyle: String, CaseIterable, Identifiable, Sendabl
 
     public var titleVietnamese: String {
         switch self {
-        case .editorial: return "Cân bằng"
-        case .portraitTele: return "Chân dung & Tele"
-        case .geometric: return "Hình học sáng tạo"
+        case .editorial: return "Balanced"
+        case .portraitTele: return "Portrait & Tele"
+        case .geometric: return "Creative Geometry"
         }
     }
 
     public var subtitleVietnamese: String {
         switch self {
-        case .editorial: return "Tự cân bằng giữa toàn cảnh và tiêu cự nén nền theo bối cảnh thật"
-        case .portraitTele: return "Ưu tiên nén nền 50–85mm, chừa hướng nhìn và tách gọn chủ thể"
-        case .geometric: return "Ưu tiên xoắn ốc vàng, đường dẫn, khung lồng và đối xứng ấn tượng"
+        case .editorial: return "Balances wide shots and compressed focal lengths based on the scene"
+        case .portraitTele: return "Prefers 50–85mm compression, looking room, and clean subject separation"
+        case .geometric: return "Prefers golden spirals, leading lines, framing, and bold symmetry"
         }
     }
 }
@@ -115,18 +115,18 @@ public enum AIComposeV2Genre: String, CaseIterable, Sendable, Equatable {
 
     public var titleVietnamese: String {
         switch self {
-        case .portraitCloseup: return "Chân dung cận"
-        case .portraitFullBody: return "Chân dung toàn thân"
-        case .groupPortrait: return "Chụp nhóm"
-        case .petAnimal: return "Thú cưng"
+        case .portraitCloseup: return "Close-up Portrait"
+        case .portraitFullBody: return "Full-Body Portrait"
+        case .groupPortrait: return "Group Shot"
+        case .petAnimal: return "Pet"
         case .foodCulinary: return "Ẩm thực"
-        case .architectureGeometry: return "Kiến trúc"
-        case .streetPerspective: return "Đường phố"
-        case .landscapeHorizon: return "Phong cảnh"
-        case .productObject: return "Sản phẩm"
-        case .minimalistCenter: return "Tối giản"
+        case .architectureGeometry: return "Architecture"
+        case .streetPerspective: return "Street"
+        case .landscapeHorizon: return "Landscape"
+        case .productObject: return "Product"
+        case .minimalistCenter: return "Minimalist"
         case .framedPortal: return "Khung lồng"
-        case .generalScene: return "Đời thường"
+        case .generalScene: return "Everyday"
         }
     }
 

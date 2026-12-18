@@ -249,7 +249,7 @@ public struct VideoPreviewSheetView: View {
     @State private var posterThumbnail: UIImage? = nil
     @State private var isProcessingVideo: Bool = false
     @State private var exportProgress: Double = 0.0
-    @State private var processingTitle: String = "Đang xử lý video chất lượng gốc..."
+    @State private var processingTitle: String = "Processing full-quality video..."
     @State private var statusBannerText: String? = nil
     @State private var exportErrorMessage: String? = nil
     @State private var isSavingToLibrary: Bool = false
@@ -277,7 +277,7 @@ public struct VideoPreviewSheetView: View {
     @State private var selectedSubjectTimestamp: Double = 0.0
     @State private var isScanningSubjects: Bool = false
     @State private var motionAnalyzeProgress: Double = 0.0
-    @State private var motionAnalyzeStatus: String = "Đang theo dõi chủ thể..."
+    @State private var motionAnalyzeStatus: String = "Tracking subject..."
     @State private var cachedTrackGraph: CachedVideoTrackGraph? = nil
     @State private var activeMotionTrackResult: VideoMotionTrackResult? = nil
     @State private var activeMotionComposition: AVVideoComposition? = nil
@@ -417,7 +417,7 @@ public struct VideoPreviewSheetView: View {
                         .background(Circle().fill(Color.white.opacity(0.10)))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Quay lại")
+                .accessibilityLabel("Back")
             } else {
                 Button(action: {
                     playback.teardown()
@@ -430,7 +430,7 @@ public struct VideoPreviewSheetView: View {
                         .background(Circle().fill(Color.white.opacity(0.10)))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Đóng")
+                .accessibilityLabel("Close")
             }
 
             Spacer()
@@ -465,13 +465,13 @@ public struct VideoPreviewSheetView: View {
                 Button(action: {
                     clearMotionTrackingAndRestoreOriginal()
                 }) {
-                    Text("Tắt")
+                    Text("Off")
                         .font(.system(size: 13.5, weight: .medium, design: .rounded))
                         .foregroundColor(.white.opacity(0.68))
                         .frame(minWidth: 36, minHeight: 36)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Tắt theo dõi chủ thể")
+                .accessibilityLabel("Disable subject tracking")
             } else if isInMotionWorkspace {
                 Color.clear
                     .frame(width: 36, height: 36)
@@ -484,7 +484,7 @@ public struct VideoPreviewSheetView: View {
                             .frame(width: 34, height: 34)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Thông số video")
+                    .accessibilityLabel("Video Info")
 
                     // Single Clean Primary Save Pill (Snow White -> Calm Green when Saved)
                     Button(action: {
@@ -509,7 +509,7 @@ public struct VideoPreviewSheetView: View {
                                 Image(systemName: "checkmark")
                                     .font(.system(size: 11.5, weight: .bold))
                             }
-                            Text(hasSavedToPhotos ? "Đã lưu" : "Lưu")
+                            Text(hasSavedToPhotos ? "Saved" : "Save")
                                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                                 .lineLimit(1)
                         }
@@ -533,10 +533,10 @@ public struct VideoPreviewSheetView: View {
     private var motionHeaderTitle: String {
         switch motionMode {
         case .idle: return ""
-        case .selectingSubject: return "Theo dõi chủ thể"
+        case .selectingSubject: return "Subject Tracking"
         case .analyzing: return ""
-        case .previewing: return "Xem trước theo dõi"
-        case .correctingAnchor: return "Sửa mốc theo dõi"
+        case .previewing: return "Tracking Preview"
+        case .correctingAnchor: return "Edit Tracking Anchor"
         }
     }
 
@@ -628,7 +628,7 @@ public struct VideoPreviewSheetView: View {
                         VideoMotionBorderlessProgressOverlay(
                             progress: motionAnalyzeProgress,
                             title: motionAnalyzeStatus,
-                            footnote: "Giữ màn hình mở để xử lý nhanh nhất",
+                            footnote: "Keep screen on for fastest processing",
                             onCancel: {
                                 cancelMotionAnalysis()
                             }
@@ -660,7 +660,7 @@ public struct VideoPreviewSheetView: View {
                         VideoMotionBorderlessProgressOverlay(
                             progress: exportProgress,
                             title: processingTitle,
-                            footnote: "Giữ nguyên độ phân giải & âm thanh gốc",
+                            footnote: "Preserves original resolution and audio",
                             onCancel: {
                                 cancelVideoExport()
                             }
@@ -919,7 +919,7 @@ public struct VideoPreviewSheetView: View {
                 }) {
                     monochromeToolTab(
                         icon: "viewfinder",
-                        label: "Theo dõi",
+                        label: "Track",
                         isActive: activeMotionTrackResult != nil
                     )
                 }
@@ -939,7 +939,7 @@ public struct VideoPreviewSheetView: View {
                 }) {
                     monochromeToolTab(
                         icon: hasAppliedColorGrade ? "camera.filters" : "wand.and.stars",
-                        label: "Áp màu",
+                        label: "Color",
                         isActive: hasAppliedColorGrade
                     )
                 }
@@ -976,7 +976,7 @@ public struct VideoPreviewSheetView: View {
                     }) {
                         monochromeToolTab(
                             icon: "square.and.arrow.up",
-                            label: "Chia sẻ",
+                            label: "Share",
                             isActive: false
                         )
                     }
@@ -986,7 +986,7 @@ public struct VideoPreviewSheetView: View {
                     ShareLink(item: activeDisplayURL) {
                         monochromeToolTab(
                             icon: "square.and.arrow.up",
-                            label: "Chia sẻ",
+                            label: "Share",
                             isActive: false
                         )
                     }
@@ -1055,54 +1055,54 @@ public struct VideoPreviewSheetView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("THÔNG SỐ VIDEO")
+                        Text("VIDEO SPECS")
                             .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkSecondary)
 
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                             infoStatCell(
-                                label: "Độ phân giải",
+                                label: "Resolution",
                                 value: "\(Int(round(activeMetadata.displaySize.width))) × \(Int(round(activeMetadata.displaySize.height))) (\(activeMetadata.resolutionTierLabel))"
                             )
                             infoStatCell(
-                                label: "Tốc độ khung hình",
+                                label: "Frame Rate",
                                 value: activeMetadata.nominalFPS >= 1 ? "\(Int(round(activeMetadata.nominalFPS))) fps" : "—"
                             )
                             infoStatCell(
-                                label: "Thời lượng",
+                                label: "Duration",
                                 value: VideoPreviewMetadata.formatDuration(max(activeMetadata.durationSeconds, playback.duration))
                             )
                             infoStatCell(
-                                label: "Định dạng & Dung lượng",
+                                label: "Format & Size",
                                 value: "\(activeMetadata.codecLabel) · \(VideoPreviewMetadata.formatFileSize(activeMetadata.fileSizeBytes))"
                             )
                             infoStatCell(
-                                label: "Tỉ lệ khung hình",
+                                label: "Aspect Ratio",
                                 value: activeMetadata.aspectRatioLabel
                             )
                             infoStatCell(
-                                label: "Khung trình chiếu",
+                                label: "Playback Frame",
                                 value: activeFrameStyle.rawValue
                             )
                         }
                     }
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("QUANG HỌC & PHƠI SÁNG")
+                        Text("OPTICS & EXPOSURE")
                             .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(AlignTheme.studioInkSecondary)
 
                         let specs = viewModel.lastRecordedVideoSpecs
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                            infoStatCell(label: "Tiêu cự & Khẩu độ", value: "\(specs.focalLength) · \(specs.aperture)")
-                            infoStatCell(label: "Phơi sáng", value: "\(specs.shutterSpeed) · \(specs.iso)")
+                            infoStatCell(label: "Lens & Aperture", value: "\(specs.focalLength) · \(specs.aperture)")
+                            infoStatCell(label: "Exposure", value: "\(specs.shutterSpeed) · \(specs.iso)")
                         }
                     }
                 }
                 .padding(18)
             }
             .background(AlignTheme.studioCanvas.ignoresSafeArea())
-            .navigationTitle("Thông số video")
+            .navigationTitle("Video Info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .compatibleTopBarTrailing) {
@@ -1187,7 +1187,7 @@ public struct VideoPreviewSheetView: View {
         case 3, 4:
             let remaining = 5 - stageTapTracker.tapCount
             UISelectionFeedbackGenerator().selectionChanged()
-            statusBannerText = "Chạm thêm \(remaining) lần để bật/tắt Khung Master"
+            statusBannerText = "Tap \(remaining) more times to toggle Master Frame"
         default:
             stageTapTracker.cancelAll()
             let impact = UIImpactFeedbackGenerator(style: .medium)
@@ -1209,7 +1209,7 @@ public struct VideoPreviewSheetView: View {
             hasSavedToPhotos = false
             if style == .off && !hasAppliedColorGrade {
                 processedVideoURL = nil
-                statusBannerText = "Đang xem trước theo dõi (\(tracked.config.aspectRatio.rawValue))"
+                statusBannerText = "Previewing tracking (\(tracked.config.aspectRatio.rawValue))"
                 Task { @MainActor in
                     await applyLiveTrackedPreview(result: tracked, seekTo: playback.currentTime, autoPlay: true)
                 }
@@ -1228,7 +1228,7 @@ public struct VideoPreviewSheetView: View {
         if style == .off && !hasWindowedParams && !hasAppliedColorGrade {
             processedVideoURL = nil
             hasSavedToPhotos = isAlreadySavedInPhotos
-            statusBannerText = "Đang xem video gốc nguyên bản"
+            statusBannerText = "Viewing original video"
             inspectVideoAsset(at: videoURL, isOriginalAsset: false)
             playback.load(url: videoURL, autoPlay: true)
         } else {
@@ -1362,19 +1362,19 @@ public struct VideoPreviewSheetView: View {
         let motionPlan = activeMotionTrackResult?.exportPlan
 
         if motionPlan != nil && frameStyle == .masterFrame {
-            processingTitle = "Đang xuất video theo dõi & ghép Khung Master..."
+            processingTitle = "Exporting tracked video with Master Frame..."
         } else if motionPlan != nil {
-            processingTitle = "Đang xuất video theo dõi chất lượng gốc..."
+            processingTitle = "Exporting full-quality tracked video..."
         } else if applyWindowCrop && frameStyle == .masterFrame {
-            processingTitle = "Đang cắt Windowed Zoom & ghép Khung Master..."
+            processingTitle = "Cropping Windowed Zoom with Master Frame..."
         } else if applyWindowCrop {
-            processingTitle = "Đang cắt Windowed Zoom chất lượng gốc..."
+            processingTitle = "Cropping full-quality Windowed Zoom..."
         } else if frameStyle == .masterFrame {
-            processingTitle = "Đang ghép Khung Master (giữ chất lượng gốc)..."
+            processingTitle = "Adding Master Frame (full quality)..."
         } else if applyColorGrading {
-            processingTitle = "Đang áp màu chất lượng gốc..."
+            processingTitle = "Applying color grade (full quality)..."
         } else {
-            processingTitle = "Đang xử lý khung video chất lượng gốc..."
+            processingTitle = "Processing full-quality video..."
         }
 
         // Luôn đọc từ video gốc full-res (videoURL) để tránh nén lại nhiều lần,
@@ -1455,12 +1455,12 @@ public struct VideoPreviewSheetView: View {
                     self.hasSavedToPhotos = false
 
                     var notes: [String] = []
-                    if let plan = motionPlan { notes.append("Theo dõi \(plan.aspectLabel)") }
+                    if let plan = motionPlan { notes.append("Track \(plan.aspectLabel)") }
                     else if applyWindowCrop { notes.append("Windowed \(windowAspect.rawValue)") }
                     if applyColorGrading && viewModel.selectedFilmPreset != .standard { notes.append(viewModel.selectedFilmPreset.displayName) }
                     if frameStyle != .off { notes.append(frameStyle.rawValue) }
-                    notes.append("Chất lượng gốc")
-                    self.statusBannerText = "Đã sẵn sàng: " + notes.joined(separator: " · ")
+                    notes.append("Original quality")
+                    self.statusBannerText = "Ready: " + notes.joined(separator: " · ")
 
                     self.inspectVideoAsset(at: finalURL, isOriginalAsset: false)
                     self.playback.load(url: finalURL, autoPlay: true)
@@ -1483,10 +1483,10 @@ public struct VideoPreviewSheetView: View {
                         return false
                     }()
                     if isUserCancel {
-                        self.statusBannerText = "Đã hủy xuất video"
+                        self.statusBannerText = "Video export cancelled"
                     } else {
                         CameraLogger.error("HighFidelityVideoExporter thất bại: \(error.localizedDescription)", category: .photoKit)
-                        self.exportErrorMessage = "Xuất video thất bại: \(error.localizedDescription)"
+                        self.exportErrorMessage = "Video export failed: \(error.localizedDescription)"
                     }
                     guard !self.playback.isInvalidated else { return }
                     if let comp = self.activeMotionComposition, let tok = self.activeMotionCompositionToken, self.activeMotionTrackResult != nil {
@@ -1513,13 +1513,13 @@ public struct VideoPreviewSheetView: View {
                 await MainActor.run {
                     self.isSavingToLibrary = false
                     self.hasSavedToPhotos = true
-                    self.statusBannerText = "Đã lưu video vào Apple Photos"
+                    self.statusBannerText = "Saved video to Apple Photos"
                     self.viewModel.haptics.triggerSuccess()
                 }
             } catch {
                 await MainActor.run {
                     self.isSavingToLibrary = false
-                    self.exportErrorMessage = "Không thể lưu video: \(error.localizedDescription)"
+                    self.exportErrorMessage = "Could not save video: \(error.localizedDescription)"
                 }
             }
         }
@@ -1650,7 +1650,7 @@ public struct VideoPreviewSheetView: View {
         exportErrorMessage = nil
         statusBannerText = nil
         motionAnalyzeProgress = 0.02
-        motionAnalyzeStatus = "Đang theo dõi chủ thể..."
+        motionAnalyzeStatus = "Tracking subject..."
         motionMode = .analyzing
 
         let url = videoURL
@@ -1749,7 +1749,7 @@ public struct VideoPreviewSheetView: View {
             } else {
                 await MainActor.run {
                     self.motionMode = .previewing
-                    self.exportErrorMessage = "Không cập nhật được mốc theo dõi"
+                    self.exportErrorMessage = "Could not update tracking anchor"
                 }
             }
         }
@@ -1811,7 +1811,7 @@ public struct VideoPreviewSheetView: View {
                 autoPlay: autoPlay
             )
         } catch {
-            self.exportErrorMessage = "Không tạo được xem trước trực tiếp: \(error.localizedDescription)"
+            self.exportErrorMessage = "Could not create live preview: \(error.localizedDescription)"
         }
     }
 
@@ -1861,7 +1861,7 @@ public struct VideoPreviewSheetView: View {
         playback.setTemporaryVideoComposition(activeMotionComposition)
         motionMode = .idle
         if let res = activeMotionTrackResult {
-            statusBannerText = "Đã áp theo dõi (\(res.config.aspectRatio.rawValue)) · Bấm Lưu video để xuất gốc"
+            statusBannerText = "Tracking applied (\(res.config.aspectRatio.rawValue)) · Tap Save to export"
         }
     }
 
@@ -1879,7 +1879,7 @@ public struct VideoPreviewSheetView: View {
         hasSavedToPhotos = isAlreadySavedInPhotos
         activeMetadata = originalVideoMetadata
         motionMode = .idle
-        statusBannerText = "Đã tắt theo dõi chủ thể"
+        statusBannerText = "Subject tracking off"
         playback.load(url: videoURL, videoComposition: nil, compositionToken: nil, autoPlay: true)
     }
 

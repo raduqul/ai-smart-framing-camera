@@ -180,15 +180,15 @@ public struct LiveColorHistogramHUDView: View {
 
     private func accessibilitySummary(for t: HistogramTelemetry) -> String {
         var parts = [
-            "Biểu đồ ánh sáng RGB, trung bình \(Int(round(t.averageLuminance * 100))) phần trăm"
+            "RGB histogram, average \(Int(round(t.averageLuminance * 100))) percent"
         ]
         if t.isHighlightClipping {
-            parts.append("cảnh báo cháy sáng \(Int(round(t.highlightClipRatio * 100))) phần trăm")
+            parts.append("highlight clipping warning \(Int(round(t.highlightClipRatio * 100))) percent")
         }
         if t.isHighNoise {
-            parts.append("cảnh báo nhiễu cao")
+            parts.append("high noise warning")
         }
-        parts.append("Chạm để mở rộng hoặc thu gọn")
+        parts.append("Tap to expand or collapse")
         return parts.joined(separator: ", ")
     }
 }
@@ -283,7 +283,7 @@ public struct ProHistogramExpandedHUDView: View {
                     if t.isHighlightClipping {
                         HStack(spacing: 2.5) {
                             Circle().fill(AlignTheme.studioRecordRed).frame(width: 4.5, height: 4.5)
-                            Text(t.isSevereHighlightClipping ? "Cháy sáng mạnh" : "Cháy sáng")
+                            Text(t.isSevereHighlightClipping ? "Severe Clip" : "Clipped")
                                 .font(.system(size: 8, weight: .semibold, design: .rounded))
                                 .foregroundColor(AlignTheme.studioRecordRed)
                         }
@@ -470,7 +470,7 @@ public struct HistogramAlertPillView: View {
 
     private static func label(for t: HistogramTelemetry) -> String {
         var parts: [String] = []
-        if t.isHighlightClipping { parts.append(t.isSevereHighlightClipping ? "Cháy sáng mạnh" : "Cháy sáng") }
+        if t.isHighlightClipping { parts.append(t.isSevereHighlightClipping ? "Severe Clip" : "Clipped") }
         if t.isShadowClipping { parts.append("Bết tối") }
         if t.isHighNoise { parts.append(t.sensorISO >= 1000 ? "Nhiễu · ISO \(Int(round(t.sensorISO)))" : "Nhiễu cao") }
         return parts.joined(separator: " · ")

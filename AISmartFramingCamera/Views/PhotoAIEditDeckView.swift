@@ -62,7 +62,7 @@ public struct PhotoAIEditDeckView: View {
     }
 
     private var primaryActionTitle: String {
-        trimmedPrompt.isEmpty ? "Xóa" : "Áp dụng"
+        trimmedPrompt.isEmpty ? "Delete" : "Apply"
     }
 
     private var canRunAI: Bool {
@@ -74,7 +74,7 @@ public struct PhotoAIEditDeckView: View {
             // Row 1: Brush / Eraser Toggle + Sleek Hairline Size Scrubber + Stroke Undo / Clear
             HStack(spacing: 10) {
                 HStack(spacing: 2) {
-                    toolSegment(symbol: "paintbrush.pointed", title: "Bút", isActive: !isEraser) {
+                    toolSegment(symbol: "paintbrush.pointed", title: "Brush", isActive: !isEraser) {
                         UISelectionFeedbackGenerator().selectionChanged()
                         isEraser = false
                     }
@@ -114,7 +114,7 @@ public struct PhotoAIEditDeckView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(strokes.isEmpty || isProcessing)
-                    .accessibilityLabel("Hoàn tác nét vẽ")
+                    .accessibilityLabel("Undo stroke")
 
                     Button(action: {
                         guard !strokes.isEmpty else { return }
@@ -133,7 +133,7 @@ public struct PhotoAIEditDeckView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(strokes.isEmpty || isProcessing)
-                    .accessibilityLabel("Xóa nét đã tô")
+                    .accessibilityLabel("Clear mask")
                 }
             }
             .padding(.horizontal, 16)
@@ -150,7 +150,7 @@ public struct PhotoAIEditDeckView: View {
                     TextField(
                         "",
                         text: $promptText,
-                        prompt: Text(isProcessing ? "Đang xử lý vùng đã tô..." : "Mô tả sửa (để trống để Xóa)")
+                        prompt: Text(isProcessing ? "Processing masked area..." : "Describe edit (leave blank to Erase)")
                             .foregroundColor(Color.white.opacity(0.38))
                     )
                     .font(.system(size: 13.5, weight: .regular))
@@ -172,7 +172,7 @@ public struct PhotoAIEditDeckView: View {
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Xóa mô tả")
+                        .accessibilityLabel("Clear prompt")
                     }
                 }
                 .padding(.horizontal, 12)
@@ -191,7 +191,7 @@ public struct PhotoAIEditDeckView: View {
                         isPromptFocused = false
                         onCancel()
                     }) {
-                        Text("Hủy")
+                        Text("Cancel")
                             .font(.system(size: 13.5, weight: .semibold))
                             .foregroundColor(.white)
                             .frame(minWidth: 66, minHeight: 42)
@@ -225,7 +225,7 @@ public struct PhotoAIEditDeckView: View {
             .padding(.horizontal, 16)
 
             if !hasConfiguredProviderKey {
-                Text("Cần thêm khóa Pollinations hoặc Gemini trong Cài đặt · Động cơ AI")
+                Text("Add a Pollinations or Gemini key in Settings · AI Engine")
                     .font(.system(size: 11.5, weight: .regular))
                     .foregroundColor(Color.white.opacity(0.46))
                     .lineLimit(1)

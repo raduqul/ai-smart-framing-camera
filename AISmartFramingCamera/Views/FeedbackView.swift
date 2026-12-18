@@ -48,7 +48,7 @@ public struct FeedbackView: View {
             VStack(spacing: 0) {
                 // Clean Header Bar matching Settings & About
                 ZStack {
-                    Text("Góp ý & Hỗ trợ")
+                    Text("Feedback & Support")
                         .font(.system(size: 16.5, weight: .semibold))
                         .foregroundColor(.white)
 
@@ -71,7 +71,7 @@ public struct FeedbackView: View {
                         // 1. Issue / Suggestion Text Editor
                         VStack(alignment: .leading, spacing: 10) {
                             HStack(spacing: 3) {
-                                Text("Mô tả vấn đề hoặc góp ý của bạn")
+                                Text("Describe your issue or feedback")
                                     .font(.system(size: 15, weight: .regular))
                                     .foregroundColor(.white.opacity(0.92))
                                 Text("*")
@@ -81,7 +81,7 @@ public struct FeedbackView: View {
 
                             ZStack(alignment: .topLeading) {
                                 if feedbackText.isEmpty {
-                                    Text("Mô tả chi tiết lỗi hoặc đề xuất của bạn (tối đa \(maxCharLimit) ký tự)")
+                                    Text("Describe the bug or suggestion in detail (max \(maxCharLimit) chars)")
                                         .font(.system(size: 14))
                                         .foregroundColor(Color.white.opacity(0.32))
                                         .padding(.horizontal, 14)
@@ -127,7 +127,7 @@ public struct FeedbackView: View {
                         // 2. Photo Upload Row (Zero empty ghost boxes — only real thumbnails + dashed '+' slot)
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(spacing: 6) {
-                                Text("Ảnh đính kèm")
+                                Text("Attachments")
                                     .font(.system(size: 15, weight: .regular))
                                     .foregroundColor(.white.opacity(0.92))
                                 Text("(\(selectedImagesData.count)/\(maxPhotoCount))")
@@ -148,14 +148,14 @@ public struct FeedbackView: View {
 
                         // 3. Optional Contact Email
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Thông tin liên hệ")
+                            Text("Contact Info")
                                 .font(.system(size: 15, weight: .regular))
                                 .foregroundColor(.white.opacity(0.92))
 
                             TextField(
                                 "",
                                 text: $contactEmail,
-                                prompt: Text("Email (không bắt buộc)").foregroundColor(Color.white.opacity(0.32))
+                                prompt: Text("Email (optional)").foregroundColor(Color.white.opacity(0.32))
                             )
                             .focused($focusedField, equals: .email)
                             .keyboardType(.emailAddress)
@@ -180,7 +180,7 @@ public struct FeedbackView: View {
                 // 4. Bottom Primary Submit Button
                 VStack(spacing: 0) {
                     Button(action: submitFeedback) {
-                        Text("Gửi phản hồi")
+                        Text("Send Feedback")
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundColor(isSubmitDisabled ? Color.white.opacity(0.34) : Color.black)
                             .frame(maxWidth: .infinity)
@@ -223,19 +223,19 @@ public struct FeedbackView: View {
         .sheet(isPresented: $showMailComposer) {
             MailComposerView(
                 recipient: recipientEmail,
-                subject: "Góp ý Align - \(timestampString) - v\(appVersionString)",
+                subject: "Align Feedback - \(timestampString) - v\(appVersionString)",
                 body: buildEmailBody(),
                 imagesData: selectedImagesData,
                 logFileURL: CameraLogger.exportLogFileURL(),
                 onFinish: { dismiss() }
             )
         }
-        .alert("Chưa cấu hình ứng dụng Mail", isPresented: $showNoMailAlert) {
-            Button("Mở ứng dụng thư mặc định") { openFallbackMailto() }
-            Button("Sao chép email hỗ trợ") { copySupportEmail() }
-            Button("Hủy", role: .cancel) {}
+        .alert("Mail App Not Configured", isPresented: $showNoMailAlert) {
+            Button("Open Default Mail App") { openFallbackMailto() }
+            Button("Copy Support Email") { copySupportEmail() }
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Thiết bị chưa đăng nhập Apple Mail. Bạn có thể mở ứng dụng thư mặc định hoặc sao chép email hỗ trợ \(recipientEmail).")
+            Text("Apple Mail is not signed in. Open your default mail app or copy \(recipientEmail).")
         }
     }
 
@@ -291,7 +291,7 @@ public struct FeedbackView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(5)
-                .accessibilityLabel("Xóa ảnh đính kèm")
+                .accessibilityLabel("Remove attachment")
             }
             .frame(width: 82, height: 82)
         }
@@ -332,7 +332,7 @@ public struct FeedbackView: View {
     private func copySupportEmail() {
         UIPasteboard.general.string = recipientEmail
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        showToast("Đã sao chép email: \(recipientEmail)")
+        showToast("Copied email: \(recipientEmail)")
     }
 
     private func showToast(_ msg: String) {
@@ -351,16 +351,16 @@ public struct FeedbackView: View {
 
     private func buildEmailBody() -> String {
         let trimmedEmail = contactEmail.trimmingCharacters(in: .whitespacesAndNewlines)
-        let contactLine = trimmedEmail.isEmpty ? "Không cung cấp" : trimmedEmail
+        let contactLine = trimmedEmail.isEmpty ? "Not provided" : trimmedEmail
         return """
-        --- GÓP Ý TỪ NGƯỜI DÙNG ---
+        --- USER FEEDBACK ---
         \(feedbackText)
 
-        Liên hệ phản hồi: \(contactLine)
-        Phiên bản app: v\(appVersionString)
-        Thiết bị: \(UIDevice.current.model), iOS \(UIDevice.current.systemVersion)
+        Reply contact: \(contactLine)
+        App version: v\(appVersionString)
+        Device: \(UIDevice.current.model), iOS \(UIDevice.current.systemVersion)
         Thời gian: \(timestampString)
-        Số ảnh đính kèm: \(selectedImagesData.count)
+        Attached images: \(selectedImagesData.count)
         """
     }
 
@@ -369,7 +369,7 @@ public struct FeedbackView: View {
         components.scheme = "mailto"
         components.path = recipientEmail
         components.queryItems = [
-            URLQueryItem(name: "subject", value: "Góp ý Align - \(timestampString)"),
+            URLQueryItem(name: "subject", value: "Align Feedback - \(timestampString)"),
             URLQueryItem(name: "body", value: String(buildEmailBody().prefix(1800)))
         ]
         if let url = components.url {

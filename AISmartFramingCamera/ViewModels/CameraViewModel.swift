@@ -930,7 +930,7 @@ public final class CameraViewModel: ObservableObject {
     }
     @Published public private(set) var localSuggestionRects: [CGRect] = []
     @Published public private(set) var localSelectionMessage: String? = nil
-    @Published public private(set) var localAnalysisProgress = "Đang đọc ảnh và nhận diện chủ thể…"
+    @Published public private(set) var localAnalysisProgress = "Reading frame and detecting subject…"
     private var allowsAutoCaptureForCurrentTarget = true
     // MARK: - Services
     public let cameraService = CameraService.shared
@@ -1421,7 +1421,7 @@ public final class CameraViewModel: ObservableObject {
             parts.append("\(s.textureMode.displayName) \(s.texturePercent)")
         }
         if s.grainEnabled {
-            parts.append("Hạt")
+            parts.append("Grain")
         }
         let recipe = PhotographicStyleCustomRecipe(
             name: trimmed,
@@ -1480,13 +1480,13 @@ public final class CameraViewModel: ObservableObject {
     // MARK: - Photobooth Studio Mode (Chụp 1–10 tấm · Chọn ảnh đẹp · Trang trí Sticker / AI Studio · Xuất 300 DPI)
     private static let photoboothPoseCueCatalog: [String] = [
         "Chữ V (Peace)",
-        "Thả tim",
-        "Nháy mắt",
-        "Nghiêng đầu nhẹ",
-        "Cười tự nhiên",
+        "Heart pose",
+        "Wink",
+        "Tilt head slightly",
+        "Natural smile",
         "Tựa cằm",
-        "Nhìn sang bên",
-        "Tạo dáng tự do"
+        "Look to the side",
+        "Free pose"
     ]
 
     @Published public var isPhotoboothModeActive: Bool = false {
@@ -2129,7 +2129,7 @@ public final class CameraViewModel: ObservableObject {
                 }
                 guard !Task.isCancelled else { return }
                 self.photoboothIsWaitingCameraResume = false
-                self.showHUDNotice("Camera đang khởi động lại, vui lòng bấm chụp lại.")
+                self.showHUDNotice("Camera restarting, please tap shutter again.")
             }
             return
         }
@@ -2211,7 +2211,7 @@ public final class CameraViewModel: ObservableObject {
                 guard fired else {
                     self.isPhotoboothSequenceRunning = false
                     self.photoboothCountdownRemaining = 0
-                    self.showHUDNotice("Camera đang bận, đã tạm dừng chuỗi chụp.")
+                    self.showHUDNotice("Camera busy, paused burst sequence.")
                     return
                 }
 
@@ -2575,7 +2575,7 @@ public final class CameraViewModel: ObservableObject {
                         }
                         if success {
                             self.haptics.triggerSuccess()
-                            self.showHUDNotice("Đã lưu Video Photobooth vào album Align Studio!")
+                            self.showHUDNotice("Saved Photobooth video to Align Studio album!")
                         } else {
                             self.haptics.triggerError()
                         }
@@ -2670,7 +2670,7 @@ public final class CameraViewModel: ObservableObject {
                                 if success {
                                     self.haptics.triggerSuccess()
                                     self.latestAlbumThumbnail = uiImg
-                                    self.showHUDNotice("Đã lưu dải ảnh Photobooth 300 DPI vào Align Studio!")
+                                    self.showHUDNotice("Saved 300 DPI Photobooth strip to Align Studio!")
                                 } else {
                                     self.haptics.triggerError()
                                 }
@@ -2788,7 +2788,7 @@ public final class CameraViewModel: ObservableObject {
                                 if success {
                                     self.haptics.triggerSuccess()
                                     self.latestAlbumThumbnail = uiImg
-                                    self.showHUDNotice("Đã lưu bản in màu \(paper.shortBadge) 300 DPI!")
+                                    self.showHUDNotice("Saved \(paper.shortBadge) 300 DPI print sheet!")
                                 } else {
                                     self.haptics.triggerError()
                                 }
@@ -3563,7 +3563,7 @@ public final class CameraViewModel: ObservableObject {
                 }
                 if !captureMode.isVideo && selectedPhotoFormat == .dng {
                     selectedPhotoFormat = .heif
-                    showHUDNotice("Đã chuyển sang HEIF để gắn Khung Master")
+                    showHUDNotice("Switched to HEIF for Master Frame")
                 }
             }
         }
@@ -3981,7 +3981,7 @@ public final class CameraViewModel: ObservableObject {
     public func toggleDualCamera() {
         guard isDualCameraSupported else {
             haptics.triggerError()
-            showHUDNotice("Không hỗ trợ MultiCam")
+            showHUDNotice("MultiCam not supported")
             return
         }
         guard !isDualCameraTransitionInFlight else { return }
@@ -4078,7 +4078,7 @@ public final class CameraViewModel: ObservableObject {
                             intensity: Float(self.filmSimulationIntensity)
                         )
                         self.scheduleModeTransitionVeilDismiss()
-                        self.showHUDNotice("Không thể mở Dual Cam")
+                        self.showHUDNotice("Could not open Dual Cam")
                     }
                 }
             }
@@ -4099,7 +4099,7 @@ public final class CameraViewModel: ObservableObject {
             isDualActive: true,
             singleSession: cameraService.captureSession
         )
-        showHUDNotice(isDualCameraSwapped ? "Camera chính: Trước · PIP: Sau" : "Camera chính: Sau · PIP: Trước")
+        showHUDNotice(isDualCameraSwapped ? "Main: Front · PIP: Rear" : "Main: Rear · PIP: Front")
     }
 
     private func scheduleModeTransitionVeilDismiss() {
@@ -4397,7 +4397,7 @@ public final class CameraViewModel: ObservableObject {
             viewfinderGridStyle = viewfinderGridStyle.next
         }
         syncActiveGuidelineFromLegacyGridStyle()
-        showHUDNotice(viewfinderGridStyle == .off ? "Lưới: Tắt" : "Lưới: \(viewfinderGridStyle.shortLabel)")
+        showHUDNotice(viewfinderGridStyle == .off ? "Grid: Off" : "Grid: \(viewfinderGridStyle.shortLabel)")
     }
 
     // MARK: - Expanded 31 Composition Guidelines, Double-Tap Main Subject & AI Compose 2 (Beta)
@@ -4988,7 +4988,7 @@ public final class CameraViewModel: ObservableObject {
         attemptFeature(.livePhoto) {
             if !self.isLivePhotoEnabled && self.selectedPhotoFormat == .dng {
                 self.selectedPhotoFormat = .heif
-                self.showHUDNotice("Đã chuyển sang HEIF cho Live Photo")
+                self.showHUDNotice("Switched to HEIF for Live Photo")
             }
             self.exitDualCameraIfNeeded { [weak self] in
                 guard let self else { return }
@@ -5003,7 +5003,7 @@ public final class CameraViewModel: ObservableObject {
     public func prepareForFilmOrStyles() {
         if !captureMode.isVideo && selectedPhotoFormat == .dng {
             selectedPhotoFormat = .heif
-            showHUDNotice("Đã chuyển sang HEIF để áp màu")
+            showHUDNotice("Switched to HEIF for film look")
         }
     }
     @Published public var captureTimerSeconds: Int = 0 // 0s, 3s, 10s
@@ -5059,7 +5059,7 @@ public final class CameraViewModel: ObservableObject {
                 ($0.id == hero.id || HeroSubjectPolicy.coherent(hero.rect, $0.rect)) }
             if members.count > 1 {
                 hero.rect = members.dropFirst().reduce(hero.rect) { $0.union($1.rect) }
-                hero.label = "Nhóm \(members.count) người"
+                hero.label = "Group of \(members.count)"
             }
         }
         heroDetectedEntities = [hero]
@@ -6491,7 +6491,7 @@ public final class CameraViewModel: ObservableObject {
         ultraSharpGeneration &+= 1
         let expectedGeneration = ultraSharpGeneration
         ultraSharpProgressPercentage = 0.05
-        ultraSharpProgressString = "Đang chụp Ultra Sharp..."
+        ultraSharpProgressString = "Capturing Ultra Sharp..."
 
         UltraSharpService.shared.processUltraSharpCapture(
             cameraService: cameraService,
@@ -6528,9 +6528,9 @@ public final class CameraViewModel: ObservableObject {
                             requestedHighResolution: true
                         )
                         if fusionResult.wasFallback {
-                            self.showHUDNotice("Đã lưu frame nét nhất (Fallback)")
+                            self.showHUDNotice("Saved sharpest frame (Fallback)")
                         } else {
-                            self.showHUDNotice("Đã gộp Ultra Sharp (\(fusionResult.usedFrameCount) frames)")
+                            self.showHUDNotice("Merged Ultra Sharp (\(fusionResult.usedFrameCount) frames)")
                         }
 
                     case .failure(let error):
@@ -6558,7 +6558,7 @@ public final class CameraViewModel: ObservableObject {
         isShutterPressing = false
         aiSessionState = .idle
         photoCapturePhase = .preparing
-        showHUDNotice("Đã hủy Ultra Sharp")
+        showHUDNotice("Ultra Sharp cancelled")
     }
 
     // MARK: - Direct RAW Multi-Frame Bayer Execution & Cancellation
@@ -6572,9 +6572,9 @@ public final class CameraViewModel: ObservableObject {
         // Honest graceful fallback for non-Bayer modes (Front TrueDepth, Dual Cam, Video, Photobooth)
         if isFrontCamera || isDualCameraActive || captureMode.isVideo || isPhotoboothModeActive {
             if isFrontCamera {
-                showHUDNotice("Camera trước dùng chụp chuẩn")
+                showHUDNotice("Front camera uses standard capture")
             } else if isDualCameraActive {
-                showHUDNotice("Dual Cam dùng chụp chuẩn")
+                showHUDNotice("Dual Cam uses standard capture")
             }
             performStandardDirectPhotoCapture()
             return
@@ -6670,7 +6670,7 @@ public final class CameraViewModel: ObservableObject {
                             return
                         }
                         if case DirectRAWBurstError.unsupportedOnActiveLens(let reason) = error {
-                            self.showHUDNotice("\(reason) — dùng chụp chuẩn")
+                            self.showHUDNotice("\(reason) — using standard capture")
                             self.performStandardDirectPhotoCapture()
                             return
                         }
@@ -6693,7 +6693,7 @@ public final class CameraViewModel: ObservableObject {
         isShutterPressing = false
         aiSessionState = .idle
         photoCapturePhase = .preparing
-        showHUDNotice("Đã hủy Direct RAW")
+        showHUDNotice("Direct RAW cancelled")
     }
 
     /// Chỉ dùng trong Simulator UI Snapshot CI (`-UI_SNAPSHOT_MODE`), tuyệt đối không chạy trên người dùng thật
@@ -7083,7 +7083,7 @@ public final class CameraViewModel: ObservableObject {
             guard let self = self else { return }
             guard success else {
                 self.isCameraReady = false
-                self.saveErrorMessage = "Không thể cấu hình camera. Hãy thử mở lại ứng dụng."
+                self.saveErrorMessage = "Could not configure camera. Try reopening the app."
                 return
             }
             self.cameraService.updateCaptureMode(self.captureMode)
@@ -7397,10 +7397,10 @@ public final class CameraViewModel: ObservableObject {
             case .heif, .heic, .jpeg:
                 if isFrontCamera {
                     selectedPhotoFormat = .heif
-                    showHUDNotice("Camera trước không hỗ trợ RAW DNG — giữ HEIF")
+                    showHUDNotice("Front camera does not support RAW DNG — keeping HEIF")
                 } else if isDualCameraActive {
                     selectedPhotoFormat = .heif
-                    showHUDNotice("Dual Cam không hỗ trợ RAW DNG — giữ HEIF")
+                    showHUDNotice("Dual Cam does not support RAW DNG — keeping HEIF")
                 } else {
                     selectedPhotoFormat = .dng
                 }
@@ -7512,7 +7512,7 @@ public final class CameraViewModel: ObservableObject {
                     }
                 } else {
                     self.pendingProPhotoAfterModeSwitch = false
-                    self.saveErrorMessage = "Không thể chuyển chế độ camera. Vui lòng thử lại."
+                    self.saveErrorMessage = "Could not switch camera mode. Please try again."
                 }
                 if crossesPhotoVideoBoundary {
                     self.modeTransitionVeilTask?.cancel()
@@ -7892,7 +7892,7 @@ public final class CameraViewModel: ObservableObject {
                 guard let self = self else { return }
                 if self.aiSessionGeneration == requestGeneration && self.aiSessionState == .analyzing && !self.isOneShotCaptured {
                     self.isOneShotCaptured = true
-                    self.localSelectionMessage = "Camera chưa gửi ảnh AI. Chạm vùng muốn chụp hoặc chụp tay."
+                    self.localSelectionMessage = "Camera frame not ready for AI. Tap subject or shoot manually."
                 }
             }
             // A captured frame can still be followed by a stalled cloud call.
@@ -7901,7 +7901,7 @@ public final class CameraViewModel: ObservableObject {
                 guard let self, self.aiSessionGeneration == requestGeneration,
                       self.aiSessionState == .analyzing, self.isGeminiAnalyzing else { return }
                 self.isGeminiAnalyzing = false
-                self.geminiError = "Cloud AI phản hồi chậm (quá \(Int(cloudDeadline))s), đã tự động chuyển sang AI trên máy"
+                self.geminiError = "Cloud AI timed out (over \(Int(cloudDeadline))s), switched to on-device AI"
                 self.analyzeCloudCaptureLocally()
             }
         } else {
@@ -7969,7 +7969,7 @@ public final class CameraViewModel: ObservableObject {
                 self.localTrackingSource = nil
                 self.localCompositionChoices = []
                 self.localSuggestionRects = []
-                self.localSelectionMessage = "AI quá thời gian. Chạm vùng muốn chụp hoặc chụp tay."
+                self.localSelectionMessage = "AI timed out. Tap subject or shoot manually."
             }
         }
         if shouldUseCloud {
@@ -8418,7 +8418,7 @@ public final class CameraViewModel: ObservableObject {
 
     private func analyzeCloudCaptureLocally() {
         guard let source = cloudTrackingSource else {
-            localSelectionMessage = "Không có ảnh nguồn để phân tích. Chạm vùng muốn chụp hoặc chụp tay."
+            localSelectionMessage = "No source frame to analyze. Tap subject or shoot manually."
             return
         }
         cloudTrackingSource = nil
@@ -8432,7 +8432,7 @@ public final class CameraViewModel: ObservableObject {
             self.localAnalysisCancellation?.cancel()
             self.localAnalysisTask?.cancel()
             self.localTrackingSource = nil
-            self.localSelectionMessage = "AI trên máy quá thời gian. Chạm vùng muốn chụp hoặc chụp tay."
+            self.localSelectionMessage = "On-device AI timed out. Tap subject or shoot manually."
         }
     }
 
@@ -8567,7 +8567,7 @@ public final class CameraViewModel: ObservableObject {
                         self.visionEngine.captureNextFrameForGemini = true
                     } else {
                         self.localAnalysisFinished = true
-                        self.localSelectionMessage = "Chưa lấy được ảnh mới. Bấm AI để thử lại."
+                        self.localSelectionMessage = "No new frame yet. Tap AI to retry."
                     }
                     return
                 }
@@ -8576,7 +8576,7 @@ public final class CameraViewModel: ObservableObject {
                     ?? simd_quatd(ix: 0, iy: 0, iz: 0, r: 1)
                 guard let finalBuffer = effectiveBuffer else {
                     self.localAnalysisFinished = true
-                    self.localSelectionMessage = "Không lấy được khung hình camera. Bấm AI để thử lại."
+                    self.localSelectionMessage = "Could not grab camera frame. Tap AI to retry."
                     return
                 }
                 self.isOneShotCaptured = true
@@ -8647,7 +8647,7 @@ public final class CameraViewModel: ObservableObject {
         localSelectionMessage = nil
         localAnalysisExpired = false
         localAnalysisFinished = false
-        localAnalysisProgress = "Đang đọc ảnh và nhận diện chủ thể…"
+        localAnalysisProgress = "Reading frame and detecting subject…"
         let generation = aiSessionGeneration
         let requestID = localAnalysisRequestID
         let maxComposeZoom = min(CGFloat(5.0), max(1.0, maxAvailableDisplayZoom))
@@ -8724,8 +8724,8 @@ public final class CameraViewModel: ObservableObject {
         guard let receipt = analysis.receipt,
               receipt.belongs(to: localAnalysisRequestID, timestamp: source.frame.timestamp) else { return }
         localAnalysisSummary = receipt.usedSpecialist ?
-            String(format: "%d khung · AI tối ưu · %.2f giây", receipt.assessedFrames, receipt.elapsed) :
-            "Chưa hoàn tất mô hình bố cục"
+            String(format: "%d frames · AI optimal · %.2fs", receipt.assessedFrames, receipt.elapsed) :
+            "Composition model incomplete"
         CameraLogger.info("Composition request \(receipt.requestID): frame=\(receipt.sourceTimestamp), assessments=\(receipt.assessedFrames), seconds=\(receipt.elapsed)", category: .ai)
         localAnalysisCompletedAt = CACurrentMediaTime()
         localAnalysisFinished = true
@@ -8750,7 +8750,7 @@ public final class CameraViewModel: ObservableObject {
         postZoomFaceCount = output.primaryFaceCount
         let localPreset = output.detectedScene.recommendedFilter
         aiRecommendedPreset = localPreset
-        aiPresetMatchReason = "\(localPreset.displayName) — Gợi ý theo bối cảnh \(output.detectedScene.localizedName)"
+        aiPresetMatchReason = "\(localPreset.displayName) — Suggested for \(output.detectedScene.localizedName)"
         if isAIFullColorEnabled {
             selectedFilmPreset = localPreset
             isFilmSimulationActive = (localPreset != .standard)
@@ -8773,7 +8773,7 @@ public final class CameraViewModel: ObservableObject {
                       let ranked else { return }
                 self.aiRecommendedPreset = ranked.preset
                 self.aiPresetMatchReason = String(
-                    format: "%@ — Apple Vision AI chọn (+%.2f thẩm mỹ)",
+                    format: "%@ — Apple Vision AI pick (+%.2f aesthetic)",
                     ranked.preset.displayName,
                     ranked.aestheticDelta
                 )
@@ -8819,8 +8819,8 @@ public final class CameraViewModel: ObservableObject {
             acceptLocalPlan(safeChoice.plan, source: source)
             allowsAutoCaptureForCurrentTarget = false
             localSelectionMessage = output.allCandidates.isEmpty
-                ? "Chưa thấy chủ thể rõ nét — giữ khung tự nhiên để chụp."
-                : "Độ tin cậy chưa cao — kiểm tra lại khung trước khi chụp."
+                ? "No clear subject — frame naturally to shoot."
+                : "Low confidence — check framing before shooting."
         } else if let first = localEvidenceCandidates.first {
             allowsAutoCaptureForCurrentTarget = true
             let anchor = first.eyePosition ?? (first.category == .human ? CGPoint(x: first.center.x, y: first.boundingBox.minY + first.boundingBox.height * 0.28) : first.center)
@@ -8932,7 +8932,7 @@ public final class CameraViewModel: ObservableObject {
             localEvidenceCandidates = []
             localSuggestionRects = []
             localTrackingSource = nil
-            localSelectionMessage = "Khung gợi ý đã cũ hoặc ống kính đã đổi. Bấm AI để phân tích lại."
+            localSelectionMessage = "Suggestion expired or lens changed. Tap AI to re-analyze."
             return
         }
         let keys = localCompositionChoices.map(\.plan.preferenceKey)
@@ -9154,7 +9154,7 @@ public final class CameraViewModel: ObservableObject {
 
         let filterModel = AiCameraFilterModel(
             filterName: self.aiRecommendedPreset?.displayName ?? "Auto",
-            reason: self.aiPresetMatchReason ?? "Tự động cân bằng bối cảnh"
+            reason: self.aiPresetMatchReason ?? "Auto scene balance"
         )
         let scanData = ScanRespData(
             subAreaRectNorm: subArea,
@@ -9248,25 +9248,25 @@ public final class CameraViewModel: ObservableObject {
     var alignmentStatusText: String {
         switch aiSessionState {
         case .analyzing:
-            return "Đang phân tích bố cục…"
+            return "Analyzing composition…"
         case .targetPlaced:
-            return "Lia máy vào khung"
+            return "Pan into frame"
         case .alignmentPerfect:
-            return "Khóa nét & Bố cục hoàn hảo"
+            return "Locked & Perfect Composition"
         case .capturing:
-            return "Đang chụp…"
+            return "Capturing…"
         case .done:
-            return "Đã chụp ảnh"
+            return "Captured"
         default:
-            return "Bố cục thông minh"
+            return "Smart Framing"
         }
     }
 
     var captureStatusText: String {
         switch photoCapturePhase {
-        case .preparing: return "Đang chuẩn bị camera…"
-        case .exposing: return "Đang chụp…"
-        case .processing: return "Đang xử lý ảnh…"
+        case .preparing: return "Preparing camera…"
+        case .exposing: return "Capturing…"
+        case .processing: return "Processing photo…"
         }
     }
 
@@ -10194,7 +10194,7 @@ public final class CameraViewModel: ObservableObject {
         )
         guard abs(safeEV) > 0.04 else { return }
         setExposure(safeEV)
-        showHUDNotice(String(format: "Đã tinh chỉnh ánh sáng %+.1f EV (%@)", safeEV, plannedLightingScene))
+        showHUDNotice(String(format: "Adjusted exposure %+.1f EV (%@)", safeEV, plannedLightingScene))
     }
 
     public func lockAEAF(at normalizedPoint: CGPoint, devicePoint: CGPoint) {
@@ -10444,7 +10444,7 @@ public final class CameraViewModel: ObservableObject {
             do { try await Task.sleep(nanoseconds: 4_000_000_000) } catch { return }
             guard let self, self.videoDirectorGeneration == generation,
                   self.isAIVideoDirectorActive, self.isAIVideoDirectorAnalyzing else { return }
-            self.videoDirectorError = "Phân tích video quá thời gian; dùng hướng dẫn trên máy."
+            self.videoDirectorError = "Video analysis timed out; using on-device guide."
             self.applyVideoGuidance(fallback)
         }
 
@@ -11191,7 +11191,7 @@ public final class CameraViewModel: ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 guard status == .authorized || status == .limited else {
-                    self.saveErrorMessage = "Chưa cấp quyền lưu ảnh vào Photos. Bạn có thể thử lưu lại trong Chi tiết ảnh."
+                    self.saveErrorMessage = "No Photos save permission. You can retry from Photo Info."
                     completion?(false)
                     return
                 }
@@ -11218,7 +11218,7 @@ public final class CameraViewModel: ObservableObject {
                 }.value
                 guard let (mainData, originalData) = resources else {
                     self.saveErrorMessage = item.saveFormat == .dng ?
-                        "Không có dữ liệu DNG hợp lệ. Ảnh RAW chưa được lưu." : "Không thể mã hóa ảnh để lưu."
+                        "Invalid DNG data. RAW photo was not saved." : "Could not encode photo to save."
                     completion?(false)
                     return
                 }
@@ -11288,7 +11288,7 @@ public final class CameraViewModel: ObservableObject {
                                 self.loadLatestPhotoFromAlbum()
                             }
                         } else {
-                            self.saveErrorMessage = "Lưu \(item.saveFormat.rawValue) thất bại: \(error?.localizedDescription ?? "không rõ lỗi"). Có thể thử lưu lại."
+                            self.saveErrorMessage = "Failed to save \(item.saveFormat.rawValue): \(error?.localizedDescription ?? "unknown error"). Try saving again."
                         }
                         completion?(success)
                     }
@@ -11374,7 +11374,7 @@ extension CameraViewModel: CameraServiceDelegate {
 
     public func cameraService(_ service: CameraService, didFailRecordingWithError error: Error) {
         wantsVideoRecording = false
-        saveErrorMessage = "Quay video thất bại: \(error.localizedDescription). Vui lòng thử lại."
+        saveErrorMessage = "Recording failed: \(error.localizedDescription). Please try again."
         applyPendingCaptureModeIfPossible()
     }
 
@@ -11743,7 +11743,7 @@ extension CameraViewModel: CameraServiceDelegate {
         // capture is now active), still pop this failed capture and show the
         // error without clobbering a newer capture's UI state.
         guard aiSessionState == .capturing && isLatestCapture else {
-            saveErrorMessage = "Chụp ảnh thất bại: \(error.localizedDescription). Vui lòng thử lại."
+            saveErrorMessage = "Capture failed: \(error.localizedDescription). Please try again."
             if isLatestCapture {
                 applyPendingCaptureModeIfPossible()
             }
@@ -11773,7 +11773,7 @@ extension CameraViewModel: CameraServiceDelegate {
         isPreparingPinZoom = false
         hasExecutedAutoZoomForSession = false
         pendingSuggestedZoom = displayZoom
-        saveErrorMessage = "Chụp ảnh thất bại: \(error.localizedDescription). Vui lòng thử lại."
+        saveErrorMessage = "Capture failed: \(error.localizedDescription). Please try again."
         applyPendingCaptureModeIfPossible()
     }
 
@@ -11791,7 +11791,7 @@ extension CameraViewModel: CameraServiceDelegate {
         stressTestTask?.cancel()
         stressTestTask = nil
         isRunningStressTest = false
-        stressTestStatusText = "Đã dừng Stress Test"
+        stressTestStatusText = "Stress Test Stopped"
         CameraLogger.lifecycle("STRESS_TEST_CANCELLED", detail: stressTestReportText, category: .general)
     }
 
@@ -11804,7 +11804,7 @@ extension CameraViewModel: CameraServiceDelegate {
 
         isRunningStressTest = true
         stressTestReportText = ""
-        stressTestStatusText = "Chuẩn bị chạy Stress Test \(totalCycles) vòng…"
+        stressTestStatusText = "Starting Stress Test (\(totalCycles) cycles)…"
         let startFootprintMB = CameraLogger.currentMemoryFootprintMB()
         let startAvailMB = CameraLogger.currentAvailableMemoryMB()
         CameraLogger.lifecycle(
@@ -11895,7 +11895,7 @@ extension CameraViewModel: CameraServiceDelegate {
             let warmupFootMB = cycleFootprints.dropFirst(2).first ?? startFootprintMB
             let postWarmupGrowthMB = endFootMB - warmupFootMB
             let summary = String(
-                format: "Hoàn tất %d vòng · Đầu %.1f MB → Sau khởi động %.1f MB → Cuối %.1f MB (đỉnh %.1f MB, chênh sau warmup %+.1f MB)",
+                format: "Done %d cycles · Start %.1f MB → Post-warmup %.1f MB → End %.1f MB (peak %.1f MB, delta %+.1f MB)",
                 cycleFootprints.count, startFootprintMB, warmupFootMB, endFootMB, peakFootMB, postWarmupGrowthMB
             )
             self.stressTestReportText = summary

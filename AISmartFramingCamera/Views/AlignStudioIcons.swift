@@ -36,7 +36,7 @@ public struct AlignCleanToggleStyle: ToggleStyle {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(.isButton)
-        .accessibilityValue(configuration.isOn ? "Đang bật" : "Đang tắt")
+        .accessibilityValue(configuration.isOn ? "On" : "Off")
     }
 }
 

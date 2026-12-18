@@ -184,7 +184,7 @@ public struct DualCameraPIPOverlayView: View {
                             .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Đổi vị trí camera trước và sau")
+                    .accessibilityLabel("Swap front and rear cameras")
 
                     Spacer()
 
@@ -200,7 +200,7 @@ public struct DualCameraPIPOverlayView: View {
                             .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Tắt Dual Cam")
+                    .accessibilityLabel("Disable Dual Cam")
                 }
                 .padding(6)
                 Spacer()

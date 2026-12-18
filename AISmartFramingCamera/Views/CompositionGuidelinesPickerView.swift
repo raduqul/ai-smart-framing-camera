@@ -75,7 +75,7 @@ public struct CompositionGuidelinesPickerView: View {
 
     private var headerBar: some View {
         ZStack {
-            Text("Bố cục & Khung ngắm")
+            Text("Composition & Guides")
                 .font(.system(size: 16.5, weight: .semibold))
                 .foregroundColor(.white)
 
@@ -84,7 +84,7 @@ public struct CompositionGuidelinesPickerView: View {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     dismiss()
                 }
-                .accessibilityLabel("Đóng")
+                .accessibilityLabel("Close")
 
                 Spacer()
 
@@ -93,7 +93,7 @@ public struct CompositionGuidelinesPickerView: View {
                         UISelectionFeedbackGenerator().selectionChanged()
                         viewModel.selectCompositionGuideline(.off)
                     } label: {
-                        Text("Tắt lưới")
+                        Text("Grid Off")
                             .font(.system(size: 13.5, weight: .medium))
                             .foregroundColor(.white.opacity(0.76))
                             .padding(.horizontal, 11)
@@ -200,7 +200,7 @@ public struct CompositionGuidelinesPickerView: View {
                             HStack(spacing: 5) {
                                 Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right")
                                     .font(.system(size: 11.5, weight: .medium))
-                                Text("Xoay hướng")
+                                Text("Flip")
                                     .font(.system(size: 12.5, weight: .medium))
                             }
                             .foregroundColor(.white.opacity(0.92))
@@ -312,7 +312,7 @@ public struct CompositionGuidelinesPickerView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 0) {
                 if viewModel.isAIComposeV2BetaEnabled {
-                    Text("AI Compose 2 Beta đang bật — AI sẽ tự chọn khung tối ưu trong toàn bộ 31 khung ngắm theo bối cảnh.")
+                    Text("AI Compose 2 Beta is on — AI selects the optimal guide from all 31 overlays for your scene.")
                         .font(.system(size: 12.5, weight: .regular))
                         .foregroundColor(.white.opacity(0.56))
                         .padding(.horizontal, 16)

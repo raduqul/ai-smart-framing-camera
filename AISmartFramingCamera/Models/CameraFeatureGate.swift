@@ -90,43 +90,43 @@ public enum CameraFeatureGate {
         switch feature {
         case .aiComposition:
             if ctx.isVideo {
-                return .disabled(shortHint: "Chỉ chế độ Ảnh", detailReason: "AI Bố cục chỉ hỗ trợ chế độ Ảnh")
+                return .disabled(shortHint: "Photo Mode Only", detailReason: "AI Compose is only available in Photo mode")
             }
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Dừng quay video để dùng AI Bố cục")
+                return .disabled(shortHint: "Recording", detailReason: "Stop recording to use AI Compose")
             }
             return .available
 
         case .livePhoto:
             if ctx.isVideo {
-                return .disabled(shortHint: "Chỉ chế độ Ảnh", detailReason: "Live Photo chỉ hỗ trợ chế độ Ảnh")
+                return .disabled(shortHint: "Photo Mode Only", detailReason: "Live Photo is only available in Photo mode")
             }
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Dừng quay video để đổi Live Photo")
+                return .disabled(shortHint: "Recording", detailReason: "Stop recording to toggle Live Photo")
             }
             return .available
 
         case .ultraSharp:
             if ctx.isVideo {
-                return .disabled(shortHint: "Chỉ chế độ Ảnh", detailReason: "Ultra Sharp chỉ hỗ trợ chế độ Ảnh")
+                return .disabled(shortHint: "Photo Mode Only", detailReason: "Ultra Sharp is only available in Photo mode")
             }
             if ctx.isFrontCamera {
-                return .disabled(shortHint: "Cần Cam sau", detailReason: "Chuyển sang Camera sau để bật Ultra Sharp")
+                return .disabled(shortHint: "Rear Cam Only", detailReason: "Switch to Rear Camera for Ultra Sharp")
             }
             return .available
 
         case .photoFormat:
             if ctx.isVideo {
-                return .disabled(shortHint: "Chỉ chế độ Ảnh", detailReason: "Định dạng ảnh chỉ áp dụng ở chế độ Ảnh")
+                return .disabled(shortHint: "Photo Mode Only", detailReason: "Photo format applies in Photo mode only")
             }
             return .available
 
         case .captureTimer:
             if ctx.isVideo {
-                return .disabled(shortHint: "Chỉ chế độ Ảnh", detailReason: "Hẹn giờ chụp chỉ hỗ trợ chế độ Ảnh")
+                return .disabled(shortHint: "Photo Mode Only", detailReason: "Timer is only available in Photo mode")
             }
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Không thể đổi hẹn giờ khi đang quay")
+                return .disabled(shortHint: "Recording", detailReason: "Cannot change timer while recording")
             }
             return .available
 
@@ -135,97 +135,97 @@ public enum CameraFeatureGate {
 
         case .horizonLock:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Dừng quay", detailReason: "Dừng quay video để bật/tắt Khóa chân trời")
+                return .disabled(shortHint: "Stop Recording", detailReason: "Stop recording to toggle Horizon Lock")
             }
             return .available
 
         case .dualCamera:
             if !ctx.isDualCameraSupported {
-                return .disabled(shortHint: "Không hỗ trợ", detailReason: "Thiết bị không hỗ trợ quay chụp MultiCam")
+                return .disabled(shortHint: "Unsupported", detailReason: "Device does not support MultiCam")
             }
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Dừng quay", detailReason: "Dừng quay video để bật/tắt Dual Cam")
+                return .disabled(shortHint: "Stop Recording", detailReason: "Stop recording to toggle Dual Cam")
             }
             return .available
 
         case .windowedZoom:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Dừng quay", detailReason: "Dừng quay để bật/tắt chế độ khung cửa sổ")
+                return .disabled(shortHint: "Stop Recording", detailReason: "Stop recording to toggle Windowed Zoom")
             }
             return .available
 
         case .aspectRatio:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Dừng quay", detailReason: "Dừng quay video để đổi tỷ lệ khung")
+                return .disabled(shortHint: "Stop Recording", detailReason: "Stop recording to change aspect ratio")
             }
             return .available
 
         case .flash:
             if ctx.isDualCameraActive {
-                return .disabled(shortHint: "Tắt Dual Cam", detailReason: "Đèn Flash không khả dụng khi bật Dual Cam")
+                return .disabled(shortHint: "Disable Dual Cam", detailReason: "Flash is unavailable while Dual Cam is active")
             }
             if ctx.isVideo && ctx.isFrontCamera {
-                return .disabled(shortHint: "Cần Cam sau", detailReason: "Camera trước không có đèn LED khi quay video")
+                return .disabled(shortHint: "Rear Cam Only", detailReason: "Front camera has no LED flash for video")
             }
             return .available
 
         case .cameraFlip:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Dừng quay video để đổi camera")
+                return .disabled(shortHint: "Recording", detailReason: "Stop recording to switch cameras")
             }
             if ctx.isDualCameraActive {
-                return .disabled(shortHint: "Tắt Dual Cam", detailReason: "Tắt Dual Cam để đổi camera")
+                return .disabled(shortHint: "Disable Dual Cam", detailReason: "Turn off Dual Cam to switch cameras")
             }
             if !ctx.canSwitchCamera {
-                return .disabled(shortHint: "Đang xử lý", detailReason: "Vui lòng đợi thao tác camera hoàn tất")
+                return .disabled(shortHint: "Busy", detailReason: "Please wait for camera operation to finish")
             }
             return .available
 
         case .masterWatermark:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Dừng quay", detailReason: "Dừng quay video để bật/tắt Khung Master")
+                return .disabled(shortHint: "Stop Recording", detailReason: "Stop recording to toggle Master Frame")
             }
             return .available
 
         case .videoQualityAndCodec:
             if !ctx.isVideo {
-                return .disabled(shortHint: "Chỉ chế độ Video", detailReason: "Tùy chọn này chỉ dùng ở chế độ Video")
+                return .disabled(shortHint: "Video Mode Only", detailReason: "Available in Video mode only")
             }
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Dừng quay để đổi độ phân giải / chuẩn nén")
+                return .disabled(shortHint: "Recording", detailReason: "Stop recording to change resolution or codec")
             }
             return .available
 
         case .filmColor:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Dừng quay", detailReason: "Dừng quay video để đổi bộ lọc màu")
+                return .disabled(shortHint: "Stop Recording", detailReason: "Stop recording to change film look")
             }
             return .available
 
         case .photographicStyles:
             if ctx.isVideo {
-                return .disabled(shortHint: "Chỉ chế độ Ảnh", detailReason: "Photographic Styles chỉ hỗ trợ chế độ Ảnh & Pro để khớp 100% màu ảnh xuất ra")
+                return .disabled(shortHint: "Photo Mode Only", detailReason: "Photographic Styles work in Photo & Pro modes for exact color match")
             }
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Dừng quay video để chỉnh Photographic Styles")
+                return .disabled(shortHint: "Recording", detailReason: "Stop recording to adjust Photographic Styles")
             }
             return .available
 
         case .proPhoto:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Dừng quay video để chuyển sang chế độ Chụp ảnh Pro")
+                return .disabled(shortHint: "Recording", detailReason: "Stop recording to enter Pro Photo mode")
             }
             if ctx.isDualCameraActive {
-                return .disabled(shortHint: "Tắt Dual Cam", detailReason: "Tắt Dual Cam để dùng chế độ Chụp ảnh Pro")
+                return .disabled(shortHint: "Disable Dual Cam", detailReason: "Turn off Dual Cam to use Pro Photo mode")
             }
             return .available
 
         case .photobooth:
             if ctx.isRecordingVideo {
-                return .disabled(shortHint: "Đang quay", detailReason: "Dừng quay video trước khi mở Photobooth")
+                return .disabled(shortHint: "Recording", detailReason: "Stop recording before opening Photobooth")
             }
             if ctx.isDualCameraActive {
-                return .disabled(shortHint: "Tắt Dual Cam", detailReason: "Tắt Dual Cam để dùng chế độ Photobooth")
+                return .disabled(shortHint: "Disable Dual Cam", detailReason: "Turn off Dual Cam to use Photobooth")
             }
             return .available
         }

@@ -214,15 +214,15 @@ public struct StillPhotoSmartTextEntity: Identifiable, Equatable, Sendable {
 
         public var badgeTitle: String {
             switch self {
-            case .phoneNumber: return "SĐT"
+            case .phoneNumber: return "Phone"
             case .email: return "Email"
             case .url: return "Link"
-            case .address: return "Địa chỉ"
-            case .coordinates: return "Tọa độ"
-            case .dateTime: return "Lịch hẹn"
+            case .address: return "Address"
+            case .coordinates: return "Coords"
+            case .dateTime: return "Event"
             case .wifiPassword: return "Wi-Fi"
             case .bankAccount: return "STK"
-            case .trackingCode: return "Vận đơn"
+            case .trackingCode: return "Tracking"
             case .citizenID: return "CCCD"
             case .taxID: return "MST"
             case .currencyVND: return "Số tiền"
@@ -252,13 +252,13 @@ public struct StillPhotoSmartTextEntity: Identifiable, Equatable, Sendable {
         /// Concise Vietnamese verb label shown in the Inspector card action badge.
         public var primaryActionShortTitle: String {
             switch self {
-            case .phoneNumber: return "Gọi"
+            case .phoneNumber: return "Call"
             case .email: return "Mail"
             case .url: return "Mở"
-            case .address, .coordinates: return "Bản đồ"
-            case .dateTime: return "Lịch"
+            case .address, .coordinates: return "Maps"
+            case .dateTime: return "Calendar"
             case .trackingCode: return "Tra cứu"
-            case .wifiPassword, .bankAccount, .citizenID, .taxID, .currencyVND: return "Chép"
+            case .wifiPassword, .bankAccount, .citizenID, .taxID, .currencyVND: return "Copy"
             }
         }
     }
@@ -1680,7 +1680,7 @@ public enum StillPhotoSmartEntityRouter {
         in document: StillPhotoTextDocument? = nil
     ) -> StillPhotoCalendarEventDraft? {
         guard entity.kind == .dateTime, let ts = entity.eventTimestamp else { return nil }
-        let title = (entity.secondaryValue?.isEmpty == false) ? entity.secondaryValue! : "Sự kiện từ ảnh"
+        let title = (entity.secondaryValue?.isEmpty == false) ? entity.secondaryValue! : "Event from Photo"
         let location = document?.smartEntities.first(where: { $0.kind == .address })?.copyValue
         let notesExcerpt: String?
         if let full = document?.fullText, !full.isEmpty {
@@ -1705,12 +1705,12 @@ public enum StillPhotoSmartEntityRouter {
         let actions = allActions(for: entity, in: document)
         return actions.first ?? StillPhotoSmartEntityAction(
             id: "copy-\(entity.kind.rawValue)",
-            title: "Sao chép",
+            title: "Copy",
             systemImage: "doc.on.doc",
             isPrimary: true,
             execution: .copy(
                 value: entity.copyValue,
-                toastMessage: "Đã sao chép \(entity.subtitle ?? entity.kind.badgeTitle): \(entity.copyValue)"
+                toastMessage: "Copied \(entity.subtitle ?? entity.kind.badgeTitle): \(entity.copyValue)"
             )
         )
     }
@@ -1728,14 +1728,14 @@ public enum StillPhotoSmartEntityRouter {
             if let telURL = phoneDialURL(for: entity.copyValue) {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "phone-call",
-                    title: "Gọi điện",
+                    title: "Call",
                     systemImage: "phone.fill",
                     isPrimary: true,
                     execution: .openURL(
                         primary: telURL,
                         fallbacks: [],
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Thiết bị không hỗ trợ gọi — đã sao chép \(entity.copyValue)"
+                        unavailableNotice: "Calling unavailable — copied \(entity.copyValue)"
                     )
                 ))
             }
@@ -1749,7 +1749,7 @@ public enum StillPhotoSmartEntityRouter {
                             primary: sms,
                             fallbacks: [],
                             copyFallbackValue: entity.copyValue,
-                            unavailableNotice: "Không thể mở Tin nhắn — đã sao chép \(entity.copyValue)"
+                            unavailableNotice: "Could not open Messages — copied \(entity.copyValue)"
                         )
                     ))
                 }
@@ -1762,21 +1762,21 @@ public enum StillPhotoSmartEntityRouter {
                             primary: zalo,
                             fallbacks: [],
                             copyFallbackValue: entity.copyValue,
-                            unavailableNotice: "Không thể mở Zalo — đã sao chép \(entity.copyValue)"
+                            unavailableNotice: "Could not open Zalo — copied \(entity.copyValue)"
                         )
                     ))
                 }
                 if let ft = faceTimeAudioURL(for: entity.copyValue) {
                     actions.append(StillPhotoSmartEntityAction(
                         id: "phone-facetime",
-                        title: "Gọi FaceTime",
+                        title: "FaceTime",
                         systemImage: "phone.badge.waveform.fill",
                         requiresAppAvailabilityCheck: true,
                         execution: .openURL(
                             primary: ft,
                             fallbacks: [],
                             copyFallbackValue: entity.copyValue,
-                            unavailableNotice: "FaceTime không khả dụng — đã sao chép \(entity.copyValue)"
+                            unavailableNotice: "FaceTime unavailable — copied \(entity.copyValue)"
                         )
                     ))
                 }
@@ -1785,18 +1785,18 @@ public enum StillPhotoSmartEntityRouter {
             if !draft.isEmpty {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "phone-save-contact",
-                    title: "Lưu vào Danh bạ",
+                    title: "Save to Contacts",
                     systemImage: "person.crop.circle.badge.plus",
                     execution: .saveContact(draft)
                 ))
             }
             actions.append(StillPhotoSmartEntityAction(
                 id: "phone-copy",
-                title: "Sao chép SĐT",
+                title: "Copy Phone",
                 systemImage: "doc.on.doc",
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép \(label): \(entity.copyValue)"
+                    toastMessage: "Copied \(label): \(entity.copyValue)"
                 )
             ))
 
@@ -1816,35 +1816,35 @@ public enum StillPhotoSmartEntityRouter {
                         primary: mailto,
                         fallbacks: mailFallbacks,
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Chưa có ứng dụng Mail — đã sao chép \(entity.copyValue)"
+                        unavailableNotice: "Mail app unavailable — copied \(entity.copyValue)"
                     )
                 ))
             }
             if let gmail {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "email-gmail",
-                    title: "Soạn bằng Gmail",
+                    title: "Compose in Gmail",
                     systemImage: "paperplane.fill",
                     requiresAppAvailabilityCheck: true,
                     execution: .openURL(
                         primary: gmail,
                         fallbacks: [],
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Chưa cài Gmail — đã sao chép \(entity.copyValue)"
+                        unavailableNotice: "Gmail not installed — copied \(entity.copyValue)"
                     )
                 ))
             }
             if let outlook {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "email-outlook",
-                    title: "Soạn bằng Outlook",
+                    title: "Compose in Outlook",
                     systemImage: "tray.full.fill",
                     requiresAppAvailabilityCheck: true,
                     execution: .openURL(
                         primary: outlook,
                         fallbacks: [],
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Chưa cài Outlook — đã sao chép \(entity.copyValue)"
+                        unavailableNotice: "Outlook not installed — copied \(entity.copyValue)"
                     )
                 ))
             }
@@ -1852,24 +1852,24 @@ public enum StillPhotoSmartEntityRouter {
             if !draft.isEmpty {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "email-save-contact",
-                    title: "Lưu vào Danh bạ",
+                    title: "Save to Contacts",
                     systemImage: "person.crop.circle.badge.plus",
                     execution: .saveContact(draft)
                 ))
             }
             actions.append(StillPhotoSmartEntityAction(
                 id: "email-copy",
-                title: "Sao chép Email",
+                title: "Copy Email",
                 systemImage: "doc.on.doc",
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép Email: \(entity.copyValue)"
+                    toastMessage: "Copied Email: \(entity.copyValue)"
                 )
             ))
 
         case .url:
             if let url = normalizedWebURL(for: entity.copyValue) {
-                let openTitle = entity.subtitle != nil ? "Mở \(entity.subtitle!)" : "Mở liên kết"
+                let openTitle = entity.subtitle != nil ? "Open \(entity.subtitle!)" : "Open Link"
                 actions.append(StillPhotoSmartEntityAction(
                     id: "url-open",
                     title: openTitle,
@@ -1879,17 +1879,17 @@ public enum StillPhotoSmartEntityRouter {
                         primary: url,
                         fallbacks: [],
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Không thể mở liên kết — đã sao chép URL"
+                        unavailableNotice: "Could not open link — copied URL"
                     )
                 ))
             }
             actions.append(StillPhotoSmartEntityAction(
                 id: "url-copy",
-                title: "Sao chép liên kết",
+                title: "Copy Link",
                 systemImage: "doc.on.doc",
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép liên kết: \(entity.displayLabel)"
+                    toastMessage: "Copied link: \(entity.displayLabel)"
                 )
             ))
 
@@ -1904,20 +1904,20 @@ public enum StillPhotoSmartEntityRouter {
                         primary: appleMaps,
                         fallbacks: [googleMapsWebSearchURL(for: entity.copyValue)].compactMap { $0 },
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Không thể mở Bản đồ — đã sao chép địa chỉ"
+                        unavailableNotice: "Could not open Maps — copied address"
                     )
                 ))
             }
             if let directions = appleMapsDirectionsURL(for: entity.copyValue) {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "address-directions",
-                    title: "Chỉ đường",
+                    title: "Directions",
                     systemImage: "arrow.triangle.turn.up.right.diamond.fill",
                     execution: .openURL(
                         primary: directions,
                         fallbacks: [],
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Không thể mở chỉ đường — đã sao chép địa chỉ"
+                        unavailableNotice: "Could not open directions — copied address"
                     )
                 ))
             }
@@ -1931,7 +1931,7 @@ public enum StillPhotoSmartEntityRouter {
                         primary: gmapsApp,
                         fallbacks: [gmapsWeb].compactMap { $0 },
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Không thể mở Google Maps — đã sao chép địa chỉ"
+                        unavailableNotice: "Could not open Google Maps — copied address"
                     )
                 ))
             }
@@ -1939,18 +1939,18 @@ public enum StillPhotoSmartEntityRouter {
             if !draft.isEmpty {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "address-save-contact",
-                    title: "Lưu vào Danh bạ",
+                    title: "Save to Contacts",
                     systemImage: "person.crop.circle.badge.plus",
                     execution: .saveContact(draft)
                 ))
             }
             actions.append(StillPhotoSmartEntityAction(
                 id: "address-copy",
-                title: "Sao chép địa chỉ",
+                title: "Copy Address",
                 systemImage: "doc.on.doc",
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép địa chỉ"
+                    toastMessage: "Address copied"
                 )
             ))
 
@@ -1966,20 +1966,20 @@ public enum StillPhotoSmartEntityRouter {
                             primary: applePin,
                             fallbacks: [googleMapsCoordinatesWebURL(latitude: lat, longitude: lon)].compactMap { $0 },
                             copyFallbackValue: entity.copyValue,
-                            unavailableNotice: "Không thể mở Bản đồ — đã sao chép tọa độ"
+                            unavailableNotice: "Could not open Maps — copied coordinates"
                         )
                     ))
                 }
                 if let dir = appleMapsCoordinatesDirectionsURL(latitude: lat, longitude: lon) {
                     actions.append(StillPhotoSmartEntityAction(
                         id: "coord-directions",
-                        title: "Chỉ đường tới đây",
+                        title: "Directions Here",
                         systemImage: "arrow.triangle.turn.up.right.diamond.fill",
                         execution: .openURL(
                             primary: dir,
                             fallbacks: [],
                             copyFallbackValue: entity.copyValue,
-                            unavailableNotice: "Không thể mở chỉ đường — đã sao chép tọa độ"
+                            unavailableNotice: "Could not open directions — copied coordinates"
                         )
                     ))
                 }
@@ -1992,19 +1992,19 @@ public enum StillPhotoSmartEntityRouter {
                             primary: gmapsApp,
                             fallbacks: [googleMapsCoordinatesWebURL(latitude: lat, longitude: lon)].compactMap { $0 },
                             copyFallbackValue: entity.copyValue,
-                            unavailableNotice: "Không thể mở Google Maps — đã sao chép tọa độ"
+                            unavailableNotice: "Could not open Google Maps — copied coordinates"
                         )
                     ))
                 }
             }
             actions.append(StillPhotoSmartEntityAction(
                 id: "coord-copy",
-                title: "Sao chép tọa độ",
+                title: "Copy Coordinates",
                 systemImage: "doc.on.doc",
                 isPrimary: actions.isEmpty,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép tọa độ: \(entity.copyValue)"
+                    toastMessage: "Copied coordinates: \(entity.copyValue)"
                 )
             ))
 
@@ -2012,7 +2012,7 @@ public enum StillPhotoSmartEntityRouter {
             if let eventDraft = calendarEventDraft(for: entity, in: document) {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "date-add-calendar",
-                    title: "Thêm vào Lịch",
+                    title: "Add to Calendar",
                     systemImage: "calendar.badge.plus",
                     isPrimary: true,
                     execution: .addCalendarEvent(eventDraft)
@@ -2020,34 +2020,34 @@ public enum StillPhotoSmartEntityRouter {
             }
             actions.append(StillPhotoSmartEntityAction(
                 id: "date-copy",
-                title: "Sao chép ngày giờ",
+                title: "Copy Date & Time",
                 systemImage: "doc.on.doc",
                 isPrimary: actions.isEmpty,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép lịch hẹn: \(entity.copyValue)"
+                    toastMessage: "Copied event: \(entity.copyValue)"
                 )
             ))
 
         case .wifiPassword:
             actions.append(StillPhotoSmartEntityAction(
                 id: "wifi-copy-pass",
-                title: "Sao chép mật khẩu Wi-Fi",
+                title: "Copy Wi-Fi Password",
                 systemImage: "key.fill",
                 isPrimary: true,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép mật khẩu Wi-Fi: \(entity.copyValue)"
+                    toastMessage: "Copied Wi-Fi password: \(entity.copyValue)"
                 )
             ))
             if let ssid = entity.secondaryValue, !ssid.isEmpty {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "wifi-copy-ssid",
-                    title: "Sao chép tên Wi-Fi (\(ssid))",
+                    title: "Copy Wi-Fi Name (\(ssid))",
                     systemImage: "wifi",
                     execution: .copy(
                         value: ssid,
-                        toastMessage: "Đã sao chép tên Wi-Fi: \(ssid)"
+                        toastMessage: "Copied Wi-Fi name: \(ssid)"
                     )
                 ))
             }
@@ -2055,23 +2055,23 @@ public enum StillPhotoSmartEntityRouter {
         case .bankAccount:
             actions.append(StillPhotoSmartEntityAction(
                 id: "bank-copy-stk",
-                title: "Sao chép STK",
+                title: "Copy Account No.",
                 systemImage: "doc.on.doc",
                 isPrimary: true,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép STK \(label): \(entity.copyValue)"
+                    toastMessage: "Copied account \(label): \(entity.copyValue)"
                 )
             ))
             if let bank = entity.subtitle, !bank.isEmpty {
                 let combined = "\(bank) - \(entity.copyValue)"
                 actions.append(StillPhotoSmartEntityAction(
                     id: "bank-copy-full",
-                    title: "Sao chép STK & Ngân hàng",
+                    title: "Copy Account & Bank",
                     systemImage: "building.columns.fill",
                     execution: .copy(
                         value: combined,
-                        toastMessage: "Đã sao chép: \(combined)"
+                        toastMessage: "Copied: \(combined)"
                     )
                 ))
             }
@@ -2079,11 +2079,11 @@ public enum StillPhotoSmartEntityRouter {
                 let transferText = "\(label) · STK: \(entity.copyValue) · Số tiền: \(amount.displayLabel)"
                 actions.append(StillPhotoSmartEntityAction(
                     id: "bank-copy-transfer",
-                    title: "Sao chép STK + Số tiền",
+                    title: "Copy Account + Amount",
                     systemImage: "arrow.left.arrow.right",
                     execution: .copy(
                         value: transferText,
-                        toastMessage: "Đã sao chép thông tin chuyển khoản"
+                        toastMessage: "Copied transfer info"
                     )
                 ))
             }
@@ -2093,49 +2093,49 @@ public enum StillPhotoSmartEntityRouter {
             if let trackURL = webSearchURL(for: "tra cuu van don \(carrierPrefix)\(entity.copyValue)") {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "tracking-lookup",
-                    title: "Tra cứu vận đơn",
+                    title: "Track Package",
                     systemImage: "magnifyingglass",
                     isPrimary: true,
                     execution: .openURL(
                         primary: trackURL,
                         fallbacks: [],
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Không thể mở Safari — đã sao chép mã vận đơn"
+                        unavailableNotice: "Could not open Safari — copied tracking code"
                     )
                 ))
             }
             actions.append(StillPhotoSmartEntityAction(
                 id: "tracking-copy",
-                title: "Sao chép mã vận đơn",
+                title: "Copy Tracking Code",
                 systemImage: "doc.on.doc",
                 isPrimary: actions.isEmpty,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép mã vận đơn: \(entity.copyValue)"
+                    toastMessage: "Copied tracking code: \(entity.copyValue)"
                 )
             ))
 
         case .citizenID:
             actions.append(StillPhotoSmartEntityAction(
                 id: "cccd-copy",
-                title: "Sao chép số CCCD",
+                title: "Copy ID Number",
                 systemImage: "doc.on.doc",
                 isPrimary: true,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép CCCD: \(entity.copyValue)"
+                    toastMessage: "Copied ID: \(entity.copyValue)"
                 )
             ))
 
         case .taxID:
             actions.append(StillPhotoSmartEntityAction(
                 id: "mst-copy",
-                title: "Sao chép MST",
+                title: "Copy Tax ID",
                 systemImage: "doc.on.doc",
                 isPrimary: true,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép MST: \(entity.copyValue)"
+                    toastMessage: "Copied Tax ID: \(entity.copyValue)"
                 )
             ))
             if let lookupURL = webSearchURL(for: "ma so thue \(entity.copyValue)") {
@@ -2147,7 +2147,7 @@ public enum StillPhotoSmartEntityRouter {
                         primary: lookupURL,
                         fallbacks: [],
                         copyFallbackValue: entity.copyValue,
-                        unavailableNotice: "Không thể mở Safari — đã sao chép MST"
+                        unavailableNotice: "Could not open Safari — copied Tax ID"
                     )
                 ))
             }
@@ -2155,22 +2155,22 @@ public enum StillPhotoSmartEntityRouter {
         case .currencyVND:
             actions.append(StillPhotoSmartEntityAction(
                 id: "vnd-copy-formatted",
-                title: "Sao chép số tiền",
+                title: "Copy Amount",
                 systemImage: "doc.on.doc",
                 isPrimary: true,
                 execution: .copy(
                     value: entity.copyValue,
-                    toastMessage: "Đã sao chép số tiền: \(entity.copyValue)"
+                    toastMessage: "Copied amount: \(entity.copyValue)"
                 )
             ))
             if let rawDigits = entity.rawNumericValue, !rawDigits.isEmpty, rawDigits != entity.copyValue {
                 actions.append(StillPhotoSmartEntityAction(
                     id: "vnd-copy-digits",
-                    title: "Sao chép chỉ số nguyên (\(rawDigits))",
+                    title: "Copy Digits Only (\(rawDigits))",
                     systemImage: "number",
                     execution: .copy(
                         value: rawDigits,
-                        toastMessage: "Đã sao chép số: \(rawDigits)"
+                        toastMessage: "Copied number: \(rawDigits)"
                     )
                 ))
             }
@@ -2395,7 +2395,7 @@ public enum VietnameseSmartEntityExtractor {
                 kind: .phoneNumber,
                 displayLabel: formatted,
                 copyValue: digits,
-                subtitle: "Máy bàn",
+                subtitle: "Landline",
                 secondaryValue: StillPhotoSmartTextEntity.PhoneCategory.vietnamLandline.rawValue
             ))
         }
@@ -2410,7 +2410,7 @@ public enum VietnameseSmartEntityExtractor {
                 kind: .phoneNumber,
                 displayLabel: item.text.trimmingCharacters(in: .whitespaces),
                 copyValue: digits,
-                subtitle: "Tổng đài",
+                subtitle: "Hotline",
                 secondaryValue: StillPhotoSmartTextEntity.PhoneCategory.vietnamHotline.rawValue
             ))
         }
@@ -2556,7 +2556,7 @@ public enum VietnameseSmartEntityExtractor {
                     kind: .bankAccount,
                     displayLabel: digits,
                     copyValue: digits,
-                    subtitle: lineBank ?? detectedDocumentBank ?? "Ngân hàng",
+                    subtitle: lineBank ?? detectedDocumentBank ?? "Bank",
                     rawNumericValue: digits
                 ))
             }
@@ -2998,7 +2998,7 @@ public enum VietnameseSmartEntityExtractor {
                     kind: .trackingCode,
                     displayLabel: code,
                     copyValue: code,
-                    subtitle: carrier ?? "Vận đơn",
+                    subtitle: carrier ?? "Tracking",
                     secondaryValue: carrier
                 ))
             }
@@ -3042,7 +3042,7 @@ public enum VietnameseSmartEntityExtractor {
         else if host.contains("shopee.vn") || host == "shp.ee" { service = "Shopee" }
         else if host.contains("lazada.vn") { service = "Lazada" }
         else if host.contains("maps.apple.com") || host.contains("maps.google.") || host.contains("maps.app.goo.gl") || lowerPath.contains("goo.gl/maps") {
-            service = "Bản đồ"
+            service = "Maps"
         } else {
             service = nil
         }

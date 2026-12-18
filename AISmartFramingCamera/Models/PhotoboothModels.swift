@@ -21,17 +21,17 @@ public enum PhotoboothLayout: String, CaseIterable, Identifiable, Codable, Senda
 
     public var displayName: String {
         switch self {
-        case .strip4x1: return "Dải 4 ảnh (4×1)"
+        case .strip4x1: return "4-Shot Strip (4×1)"
         case .photoTime6Cut: return "6 Cut Studio (2×3)"
-        case .grid2x4: return "Lưới 8 ảnh (2×4)"
-        case .twin2x4: return "Đôi 2 dải (2×4 Cắt đôi)"
-        case .grid2x2: return "Lưới 4 ảnh (2×2)"
-        case .strip3x1: return "Dải 3 ảnh (3×1)"
-        case .couple2x1: return "Đôi 2 ảnh (2×1)"
-        case .mini6Cut: return "Lưới 6 ảnh (3×2)"
-        case .polaroidSingle: return "Đơn 1 ảnh (1×1)"
+        case .grid2x4: return "8-Shot Grid (2×4)"
+        case .twin2x4: return "Twin Strips (2×4 Split)"
+        case .grid2x2: return "4-Shot Grid (2×2)"
+        case .strip3x1: return "3-Shot Strip (3×1)"
+        case .couple2x1: return "2-Shot Pair (2×1)"
+        case .mini6Cut: return "6-Shot Grid (3×2)"
+        case .polaroidSingle: return "Single Shot (1×1)"
         case .polaroidClassic: return "Polaroid 1 khung"
-        case .editorial3: return "Tạp chí 3 khung"
+        case .editorial3: return "3-Frame Editorial"
         }
     }
 
@@ -40,14 +40,14 @@ public enum PhotoboothLayout: String, CaseIterable, Identifiable, Codable, Senda
         case .strip4x1: return "4×1"
         case .photoTime6Cut: return "6 Cut"
         case .grid2x4: return "2×4"
-        case .twin2x4: return "2×4 Đôi"
+        case .twin2x4: return "2×4 Twin"
         case .grid2x2: return "2×2"
         case .strip3x1: return "3×1"
         case .couple2x1: return "2×1"
         case .mini6Cut: return "3×2"
         case .polaroidSingle: return "1×1"
         case .polaroidClassic: return "Polaroid"
-        case .editorial3: return "Tạp chí"
+        case .editorial3: return "Editorial"
         }
     }
 
@@ -289,12 +289,12 @@ public enum PhotoboothLayout: String, CaseIterable, Identifiable, Codable, Senda
 
 // MARK: - Photobooth Frame Categories & 72 Authentic Editorial / Studio Frames
 public enum PhotoboothFrameCategory: String, CaseIterable, Identifiable, Codable, Sendable {
-    case all = "Tất cả"
-    case koreanStudio = "Hàn & Studio"
-    case coquetteCute = "Dễ thương"
-    case y2kCyber = "Y2K & Nhạc"
-    case retroFilm = "Phim & Cổ điển"
-    case editorialTicket = "Vé & Tạp chí"
+    case all = "All"
+    case koreanStudio = "Korean & Studio"
+    case coquetteCute = "Coquette & Cute"
+    case y2kCyber = "Y2K & Music"
+    case retroFilm = "Film & Retro"
+    case editorialTicket = "Tickets & Editorial"
 
     public var id: String { rawValue }
 }
@@ -394,86 +394,86 @@ public enum PhotoboothFrameStyle: String, CaseIterable, Identifiable, Codable, S
     public var displayName: String {
         switch self {
         case .oldmoonWhite: return "Trắng Oldmoon"
-        case .photoismObsidian: return "Đen Life4Cuts"
-        case .christmasCrimsonDoodle: return "Giáng Sinh Đỏ"
+        case .photoismObsidian: return "Life4Cuts Obsidian"
+        case .christmasCrimsonDoodle: return "Christmas Crimson"
         case .vietnamSeptember2: return "Việt Nam 2/9"
-        case .boardingPass: return "Vé Máy Bay"
+        case .boardingPass: return "Boarding Pass"
         case .denimScrapbook: return "Denim Story"
-        case .starryVelvet: return "Đêm Sao Velvet"
-        case .coquettePinstripe: return "Sọc Ren Xanh"
-        case .pinkPlushRibbon: return "Hồng Trái Tim"
+        case .starryVelvet: return "Starry Velvet"
+        case .coquettePinstripe: return "Blue Lace Stripe"
+        case .pinkPlushRibbon: return "Pink Heart Plush"
         case .kodak35mmSprocket: return "Phim 35mm"
         case .matchaGarden: return "Lanh Matcha"
-        case .y2kBrushedChrome: return "Bạc Foil Y2K"
-        case .lavenderWatercolor: return "Mây Lavender"
+        case .y2kBrushedChrome: return "Y2K Brushed Chrome"
+        case .lavenderWatercolor: return "Lavender Cloud"
         case .vintageKraftPaper: return "Giấy Kraft"
-        case .dailyNewspaper: return "Báo Giấy"
-        case .vintageCinemaTicket: return "Vé Rạp Phim"
-        case .thermalReceipt: return "Hóa Đơn Nhiệt"
-        case .cafeGingham: return "Caro Bánh"
+        case .dailyNewspaper: return "Daily Newspaper"
+        case .vintageCinemaTicket: return "Cinema Ticket"
+        case .thermalReceipt: return "Thermal Receipt"
+        case .cafeGingham: return "Cafe Gingham"
         case .life4CutsCream: return "Kem Studio"
         case .haruSkyBlue: return "Xanh Haru"
-        case .butterCream: return "Vàng Bơ"
-        case .coquetteSilkRibbon: return "Hồng Lụa"
-        case .berryNightFlash: return "Đỏ Rượu Đêm"
-        case .cocoaVintage: return "Nâu Cacao"
-        case .sunsetSilk: return "Hoàng Hôn"
-        case .softPearl: return "Trắng Ngọc"
-        case .seoulSubwaySign: return "Ga Tàu Seoul"
-        case .y2kFlipPhone: return "Máy Gập Y2K"
-        case .musicPlayerCard: return "Nhạc Vinyl"
-        case .strawberryMilkCarton: return "Hộp Sữa Dâu"
-        case .checkerboardRetro: return "Caro Đen Trắng"
-        case .polaroidGalleryNote: return "Triển Lãm"
+        case .butterCream: return "Butter Cream"
+        case .coquetteSilkRibbon: return "Silk Pink Ribbon"
+        case .berryNightFlash: return "Berry Night Flash"
+        case .cocoaVintage: return "Vintage Cocoa"
+        case .sunsetSilk: return "Sunset Silk"
+        case .softPearl: return "Soft Pearl"
+        case .seoulSubwaySign: return "Seoul Subway"
+        case .y2kFlipPhone: return "Y2K Flip Phone"
+        case .musicPlayerCard: return "Vinyl Player"
+        case .strawberryMilkCarton: return "Strawberry Milk"
+        case .checkerboardRetro: return "Retro Checkerboard"
+        case .polaroidGalleryNote: return "Gallery Note"
         case .passportStamp: return "Hộ Chiếu"
-        case .cherryBlossomSpring: return "Hoa Anh Đào"
+        case .cherryBlossomSpring: return "Cherry Blossom"
         case .cyberMatrixNeon: return "Cyber Neon"
-        case .frenchPatisserie: return "Tiệm Bánh Paris"
+        case .frenchPatisserie: return "Paris Patisserie"
         case .matchaLatteMenu: return "Menu Matcha"
-        case .vintagePostcard: return "Bưu Thiếp Cổ"
-        case .cassetteMixtape: return "Băng Cassette"
-        case .magazineCoverEditorial: return "Bìa Tạp Chí"
-        case .heartLaceRed: return "Ren Đỏ"
-        case .cloudsDaydream: return "Trời Mây Trắng"
-        case .monochromeGallery: return "Xám Kiến Trúc"
-        case .honeyButterBear: return "Bơ Mật Ong"
-        case .midnightDisco: return "Đêm Disco"
+        case .vintagePostcard: return "Vintage Postcard"
+        case .cassetteMixtape: return "Cassette Mixtape"
+        case .magazineCoverEditorial: return "Magazine Cover"
+        case .heartLaceRed: return "Red Heart Lace"
+        case .cloudsDaydream: return "Daydream Clouds"
+        case .monochromeGallery: return "Monochrome Gallery"
+        case .honeyButterBear: return "Honey Butter Bear"
+        case .midnightDisco: return "Midnight Disco"
         case .pistachioGelato: return "Kem Pistachio"
-        case .oldBookPage: return "Trang Sách Cổ"
-        case .filmContactSheet: return "Bản In Phim"
-        case .peachSodaPop: return "Soda Đào"
-        case .royalVelvetGold: return "Nhung Hoàng Gia"
-        case .minimalGridNotebook: return "Sổ Ô Ly Muji"
+        case .oldBookPage: return "Old Book Page"
+        case .filmContactSheet: return "Film Contact Sheet"
+        case .peachSodaPop: return "Peach Soda"
+        case .royalVelvetGold: return "Royal Velvet Gold"
+        case .minimalGridNotebook: return "Muji Grid Notebook"
         case .seoulMilk: return "Sữa Seoul"
-        case .seoulCloudBlue: return "Mây Xanh Seoul"
-        case .seoulButterCream: return "Kem Bơ Seoul"
-        case .seoulSageMatte: return "Xô Thơm Lì"
-        case .seoulCocoaMatte: return "Cacao Lì"
-        case .seoulGraphite: return "Than Chì Seoul"
-        case .studioMarbleWhite: return "Đá Cẩm Thạch"
+        case .seoulCloudBlue: return "Seoul Cloud Blue"
+        case .seoulButterCream: return "Seoul Butter Cream"
+        case .seoulSageMatte: return "Sage Matte"
+        case .seoulCocoaMatte: return "Cocoa Matte"
+        case .seoulGraphite: return "Seoul Graphite"
+        case .studioMarbleWhite: return "White Marble"
         case .studioWashiCream: return "Giấy Washi"
         case .studioThermalReceipt: return "Giấy In Nhiệt"
-        case .studioNewsprint: return "Giấy Báo In"
-        case .studioBrushedChrome: return "Nhôm Xước"
-        case .studioHologramPearl: return "Ngọc Trai Holo"
-        case .studioVelvetNoir: return "Nhung Đen"
-        case .studioGridBlueprint: return "Giấy Kiến Trúc"
-        case .studioTerracottaPaper: return "Giấy Đất Nung"
-        case .studioSilkRose: return "Lụa Hồng Phấn"
-        case .studioFilmNegative: return "Phim Âm Bản"
-        case .studioLinenSand: return "Vải Lanh Cát"
+        case .studioNewsprint: return "Newsprint"
+        case .studioBrushedChrome: return "Brushed Chrome"
+        case .studioHologramPearl: return "Holo Pearl"
+        case .studioVelvetNoir: return "Velvet Noir"
+        case .studioGridBlueprint: return "Blueprint Grid"
+        case .studioTerracottaPaper: return "Terracotta Paper"
+        case .studioSilkRose: return "Silk Rose"
+        case .studioFilmNegative: return "Film Negative"
+        case .studioLinenSand: return "Sand Linen"
         case .editorialMonograph: return "Tập Ảnh Studio"
-        case .cinemaAnamorphic: return "Điện Ảnh 35mm"
-        case .postcardAirMail: return "Thư Hàng Không"
-        case .galleryExhibition: return "Phòng Tranh"
+        case .cinemaAnamorphic: return "35mm Anamorphic"
+        case .postcardAirMail: return "Air Mail Postcard"
+        case .galleryExhibition: return "Art Gallery"
         case .craftCocoaStars: return "Sao Cacao"
         case .craftGinghamBlue: return "Caro Xanh Haru"
-        case .craftGinghamPink: return "Caro Hồng Dâu"
-        case .craftGinghamButter: return "Caro Kem Bơ"
-        case .craftBlushSatin: return "Rèm Hồng Nhũ"
-        case .craftElevatorSteel: return "Thang Máy Inox"
-        case .craftMidnightStars: return "Đêm Sao Studio"
-        case .craftCrimsonVelvet: return "Nhung Đỏ Rạp"
+        case .craftGinghamPink: return "Pink Gingham"
+        case .craftGinghamButter: return "Butter Gingham"
+        case .craftBlushSatin: return "Blush Satin"
+        case .craftElevatorSteel: return "Steel Elevator"
+        case .craftMidnightStars: return "Midnight Stars"
+        case .craftCrimsonVelvet: return "Crimson Velvet"
         case .customAITexture: return "AI Thiết Kế"
         }
     }
@@ -685,9 +685,9 @@ public enum PhotoboothPaperFinish: String, CaseIterable, Identifiable, Codable, 
 
     public var displayName: String {
         switch self {
-        case .mattePaper: return "Giấy lì"
-        case .glossyBooth: return "Bóng kính"
-        case .filmGrain: return "Hạt phim"
+        case .mattePaper: return "Matte Paper"
+        case .glossyBooth: return "Glossy"
+        case .filmGrain: return "Grain"
         }
     }
 }
@@ -731,16 +731,16 @@ public enum PhotoboothAIStickerPreset: String, CaseIterable, Identifiable, Codab
 
     public var displayTitle: String {
         switch self {
-        case .catRibbon: return "Mèo trắng nơ hồng"
-        case .cyberGlasses: return "Kính râm bạc Y2K"
-        case .teddyHeart: return "Gấu bông ôm tim"
-        case .princessCrown: return "Vương miện pha lê"
-        case .matchaBoba: return "Trà sữa Matcha"
-        case .bunnyPlushEars: return "Tai thỏ bông"
-        case .vintageCamera: return "Máy ảnh phim cổ"
-        case .pinkTulips: return "Bó hoa Tulip hồng"
-        case .retroHeadphones: return "Tai nghe bạc Y2K"
-        case .chromeStarbow: return "Nơ bạc ánh kim"
+        case .catRibbon: return "White Cat Pink Bow"
+        case .cyberGlasses: return "Y2K Silver Shades"
+        case .teddyHeart: return "Teddy Bear Heart"
+        case .princessCrown: return "Crystal Crown"
+        case .matchaBoba: return "Matcha Boba"
+        case .bunnyPlushEars: return "Plush Bunny Ears"
+        case .vintageCamera: return "Vintage Film Cam"
+        case .pinkTulips: return "Pink Tulips"
+        case .retroHeadphones: return "Y2K Headphones"
+        case .chromeStarbow: return "Chrome Star Bow"
         }
     }
 
@@ -797,16 +797,16 @@ public enum PhotoboothAIFramePreset: String, CaseIterable, Identifiable, Codable
 
     public var displayTitle: String {
         switch self {
-        case .coquetteSilkLace: return "Lụa hồng viền ren"
-        case .seoulMinimalLinen: return "Vải lanh kem Hàn"
-        case .y2kDenimPatch: return "Denim bạc Y2K"
-        case .midnightStarVelvet: return "Nhung đêm sao bạc"
-        case .matchaBotanical: return "Giấy trà xanh hoa nhí"
-        case .pastelGinghamNote: return "Caro pastel bơ"
-        case .vintageNewsprint: return "Giấy cổ điển ấm"
-        case .holoSilverFoil: return "Bạc ánh kim Holo"
-        case .cherryBlossomWash: return "Màu nước anh đào"
-        case .burgundyStudioVelvet: return "Nhung đỏ Studio"
+        case .coquetteSilkLace: return "Pink Silk Lace"
+        case .seoulMinimalLinen: return "Seoul Cream Linen"
+        case .y2kDenimPatch: return "Y2K Silver Denim"
+        case .midnightStarVelvet: return "Starry Velvet"
+        case .matchaBotanical: return "Matcha Botanical"
+        case .pastelGinghamNote: return "Pastel Gingham"
+        case .vintageNewsprint: return "Warm Newsprint"
+        case .holoSilverFoil: return "Holo Silver Foil"
+        case .cherryBlossomWash: return "Sakura Watercolor"
+        case .burgundyStudioVelvet: return "Burgundy Velvet"
         }
     }
 
@@ -850,13 +850,13 @@ public enum PhotoboothAIStylePreset: String, CaseIterable, Identifiable, Codable
 
     public var displayName: String {
         switch self {
-        case .koreanStudio: return "Studio Hàn (Life4Cuts)"
+        case .koreanStudio: return "Korean Studio (Life4Cuts)"
         case .fujifilmJapanese: return "Phim Nhật (Fujifilm)"
-        case .y2kDirectFlash: return "Flash Y2K Cổ Điển"
-        case .anime90s: return "Anime Thập Niên 90"
-        case .pastelPorcelain: return "Sứ Pastel Trong Trẻo"
-        case .watercolorEditorial: return "Màu Nước Nghệ Thuật"
-        case .magazineVogue: return "Tạp Chí Đen Trắng"
+        case .y2kDirectFlash: return "Y2K Direct Flash"
+        case .anime90s: return "90s Anime"
+        case .pastelPorcelain: return "Pastel Porcelain"
+        case .watercolorEditorial: return "Editorial Watercolor"
+        case .magazineVogue: return "B&W Magazine"
         case .cyberNeonBooth: return "Cyber Neon Seoul"
         }
     }
@@ -1008,21 +1008,21 @@ public enum PhotoboothAISystemPromptEngine {
 // MARK: - Photobooth Sticker & Slot Data Models
 
 public enum PhotoboothAssetCategory: String, CaseIterable, Identifiable, Codable, Sendable {
-    case coquette = "Dễ thương"
+    case coquette = "Coquette & Cute"
     case y2k = "Y2K & Phim"
     case onlinePacks = "Online"
-    case myStickers = "Tự tách & AI"
+    case myStickers = "Cutouts & AI"
 
     public var id: String { rawValue }
 }
 
 public enum PhotoboothOnlinePackCategory: String, CaseIterable, Identifiable, Codable, Sendable {
     case y2kCyber = "Y2K & Cyber"
-    case bowsPastel = "Nơ & Pastel"
-    case filmCinema = "Phim & Rạp"
-    case cafeSweet = "Cà phê & Bánh"
-    case sparkleMagic = "Lấp lánh"
-    case petsTravel = "Mèo & Du lịch"
+    case bowsPastel = "Bows & Pastel"
+    case filmCinema = "Film & Cinema"
+    case cafeSweet = "Cafe & Sweets"
+    case sparkleMagic = "Sparkle"
+    case petsTravel = "Pets & Travel"
 
     public var id: String { rawValue }
 }
@@ -1066,9 +1066,9 @@ public enum PhotoboothCapturePoolMode: String, CaseIterable, Identifiable, Codab
 
     public var displayName: String {
         switch self {
-        case .exact: return "Đúng khung"
-        case .plusTwo: return "+2 ảnh chọn"
-        case .doublePool: return "Gấp đôi"
+        case .exact: return "Exact Count"
+        case .plusTwo: return "+2 Extra Takes"
+        case .doublePool: return "Double Takes"
         }
     }
 
@@ -1121,9 +1121,9 @@ public struct PhotoboothTakeQualityScore: Sendable, Equatable, Codable {
 
 /// Phân nhóm phông nền Studio (Buồng chụp có chất liệu thật vs Phông trơn studio).
 public enum PhotoboothBackdropCategory: String, CaseIterable, Identifiable, Sendable {
-    case all = "Tất cả"
-    case studioScene = "Buồng chụp"
-    case seamlessTone = "Phông trơn"
+    case all = "All"
+    case studioScene = "Booth Scenes"
+    case seamlessTone = "Seamless Tones"
 
     public var id: String { rawValue }
 }
@@ -1156,21 +1156,21 @@ public enum PhotoboothStudioBackdrop: String, CaseIterable, Identifiable, Codabl
         switch self {
         case .original: return "Nền gốc"
         case .boothCocoaStars: return "Sao Cacao"
-        case .boothMidnightStars: return "Đêm Sao"
-        case .boothBlushShimmer: return "Rèm Hồng Nhũ"
-        case .boothElevatorSteel: return "Thang Máy Inox"
-        case .boothCrimsonVelvet: return "Nhung Đỏ"
+        case .boothMidnightStars: return "Midnight Stars"
+        case .boothBlushShimmer: return "Blush Satin"
+        case .boothElevatorSteel: return "Steel Elevator"
+        case .boothCrimsonVelvet: return "Crimson Velvet"
         case .boothHaruSky: return "Xanh Haru"
         case .boothNavyVelvet: return "Nhung Xanh"
-        case .boothCreamLinen: return "Rèm Linen"
+        case .boothCreamLinen: return "Cream Linen"
         case .boothCobaltStudio: return "Xanh Cobalt"
         case .studioPorcelain: return "Trắng sứ"
         case .studioCream: return "Kem ấm"
         case .studioBlush: return "Hồng phấn"
         case .studioSky: return "Xanh pastel"
-        case .studioCoolGray: return "Xám studio"
-        case .studioMocha: return "Nâu mocha"
-        case .studioCharcoal: return "Than chì"
+        case .studioCoolGray: return "Studio Gray"
+        case .studioMocha: return "Mocha Brown"
+        case .studioCharcoal: return "Charcoal"
         }
     }
 
@@ -1305,13 +1305,13 @@ public enum PhotoboothColorLook: String, CaseIterable, Identifiable, Codable, Se
     public var displayName: String {
         switch self {
         case .original: return "Gốc"
-        case .seoulClear: return "Sáng trong"
+        case .seoulClear: return "Seoul Clear"
         case .filmCream: return "Phim kem"
-        case .classicChrome: return "Cổ điển"
-        case .coolTokyo: return "Xanh lạnh"
+        case .classicChrome: return "Classic"
+        case .coolTokyo: return "Cool Tokyo"
         case .warmSunset: return "Ấm chiều"
-        case .softPeach: return "Hồng đào"
-        case .bwEditorial: return "Đen trắng"
+        case .softPeach: return "Soft Peach"
+        case .bwEditorial: return "B&W Editorial"
         }
     }
 
@@ -1419,19 +1419,19 @@ public struct PhotoboothCaptureTake: Identifiable, Sendable {
 
 /// Chủ đề tự động dán sticker thông minh 1 chạm theo nhận diện khuôn mặt & không gian trống.
 public enum PhotoboothAutoDecorateStyle: String, CaseIterable, Identifiable, Sendable {
-    case smartAdaptive = "Tự động theo mặt"
+    case smartAdaptive = "Face Adaptive"
     case coquette = "Coquette"
     case y2kRetro = "Y2K Retro"
-    case minimalCafe = "Tối giản Cafe"
+    case minimalCafe = "Minimal Cafe"
 
     public var id: String { rawValue }
 }
 
 /// Phong cách xuất video tua nhanh hậu trường Photobooth (chuẩn đăng TikTok / IG Reels 9:16).
 public enum PhotoboothTimelapseStyle: String, CaseIterable, Identifiable, Sendable {
-    case movingStrip = "Khung động (Life4Cuts)"
-    case btsReelsReveal = "Hậu trường + Lật ảnh"
-    case boomerang = "Boomerang (Lặp mượt)"
+    case movingStrip = "Animated Strip (Life4Cuts)"
+    case btsReelsReveal = "BTS + Flip Reveal"
+    case boomerang = "Boomerang Loop"
 
     public var id: String { rawValue }
 }
@@ -1690,11 +1690,11 @@ public enum PhotoboothQRStyle: String, CaseIterable, Identifiable, Codable, Send
 
     public var displayName: String {
         switch self {
-        case .studioRounded: return "Chấm tròn"
-        case .liquidPill: return "Mạch mượt"
-        case .softDots: return "Hạt mịn"
+        case .studioRounded: return "Rounded Dots"
+        case .liquidPill: return "Liquid Pill"
+        case .softDots: return "Soft Dots"
         case .framedCard: return "Tem Studio"
-        case .classicSharp: return "Cổ điển"
+        case .classicSharp: return "Classic"
         }
     }
 }
@@ -1708,9 +1708,9 @@ public enum PhotoboothQRPosition: String, CaseIterable, Identifiable, Codable, S
 
     public var displayName: String {
         switch self {
-        case .footerRight: return "Chân phải"
-        case .footerLeft: return "Chân trái"
-        case .topCorner: return "Góc trên"
+        case .footerRight: return "Bottom Right"
+        case .footerLeft: return "Bottom Left"
+        case .topCorner: return "Top Corner"
         }
     }
 }
