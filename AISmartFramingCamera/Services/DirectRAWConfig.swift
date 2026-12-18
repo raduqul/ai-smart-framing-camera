@@ -271,8 +271,8 @@ public struct DirectRAWConfig: Codable, Equatable, Identifiable, Sendable {
 
     public init(
         id: String = UUID().uuidString,
-        name: String = "Tùy chỉnh",
-        author: String = "Người dùng",
+        name: String = "Custom",
+        author: String = "User",
         notes: String = "",
         schemaVersion: Int = DirectRAWConfig.currentSchemaVersion,
         isBuiltIn: Bool = false,
@@ -302,7 +302,7 @@ public struct DirectRAWConfig: Codable, Equatable, Identifiable, Sendable {
         let trimmedID = id.trimmingCharacters(in: .whitespacesAndNewlines)
         id = trimmedID.isEmpty ? UUID().uuidString : trimmedID
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        name = trimmedName.isEmpty ? "Cấu hình RAW" : String(trimmedName.prefix(64))
+        name = trimmedName.isEmpty ? "RAW Config" : String(trimmedName.prefix(64))
         author = String(author.trimmingCharacters(in: .whitespacesAndNewlines).prefix(48))
         notes = String(notes.trimmingCharacters(in: .whitespacesAndNewlines).prefix(240))
         schemaVersion = max(1, schemaVersion)
@@ -318,9 +318,9 @@ public struct DirectRAWConfig: Codable, Equatable, Identifiable, Sendable {
 
     public static let daylightCrisp = DirectRAWConfig(
         id: "builtin.daylight_crisp",
-        name: "Ban ngày sắc nét",
+        name: "Crisp Daylight",
         author: "Align Studio",
-        notes: "Giữ vùng sáng trời mây, khử sạch nhiễu màu, giữ nguyên hạt mịn và chi tiết sâu không viền halo.",
+        notes: "Protects sky highlights, removes chroma noise, preserves fine grain and detail without halos.",
         isBuiltIn: true,
         capture: DirectRAWCaptureConfig(
             frameCount: 8,
@@ -376,9 +376,9 @@ public struct DirectRAWConfig: Codable, Equatable, Identifiable, Sendable {
 
     public static let naturalCamera = DirectRAWConfig(
         id: "builtin.natural_camera",
-        name: "Tự nhiên máy ảnh",
+        name: "Natural Camera",
         author: "Align Studio",
-        notes: "Chất ảnh giàu chiều sâu như máy ảnh ống kính rời, đen sâu tự nhiên, màu trung thực không nhợt nhạt.",
+        notes: "Dedicated-camera depth with natural blacks and true-to-life color.",
         isBuiltIn: true,
         capture: DirectRAWCaptureConfig(
             frameCount: 8,
@@ -434,9 +434,9 @@ public struct DirectRAWConfig: Codable, Equatable, Identifiable, Sendable {
 
     public static let nightClean = DirectRAWConfig(
         id: "builtin.night_clean",
-        name: "Chụp đêm sạch nhiễu",
+        name: "Clean Night",
         author: "Align Studio",
-        notes: "Gộp 12 khung hình ở vùng sáng yếu, triệt nhiễu màu mạnh, nền đêm đen sâu sạch và chống cháy bảng đèn.",
+        notes: "Merges 12 low-light frames for clean darks, strong chroma denoise, and controlled bright signs.",
         isBuiltIn: true,
         capture: DirectRAWCaptureConfig(
             frameCount: 12,
@@ -492,9 +492,9 @@ public struct DirectRAWConfig: Codable, Equatable, Identifiable, Sendable {
 
     public static let portraitGentle = DirectRAWConfig(
         id: "builtin.portrait_gentle",
-        name: "Chân dung dịu da",
+        name: "Soft Portrait",
         author: "Align Studio",
-        notes: "Giữ nét mắt & sợi tóc tự nhiên, làm dịu vi hạt vùng da, tông màu ấm sâu hài hòa.",
+        notes: "Keeps eyes and hair crisp, softens skin grain, with balanced warm tones.",
         isBuiltIn: true,
         capture: DirectRAWCaptureConfig(
             frameCount: 8,
@@ -566,11 +566,11 @@ public enum DirectRAWConfigXMLError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .invalidUTF8:
-            return "File XML không phải định dạng UTF-8 hợp lệ."
+            return "XML file is not valid UTF-8."
         case .malformedXML(let detail):
-            return "Lỗi cú pháp XML: \(detail)"
+            return "XML syntax error: \(detail)"
         case .missingRootElement:
-            return "File XML thiếu thẻ gốc <direct_raw_config>."
+            return "XML missing root <direct_raw_config> tag."
         }
     }
 }

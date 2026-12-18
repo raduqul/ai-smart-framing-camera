@@ -629,7 +629,7 @@ public enum PhotoboothSmartPlacementEngine {
                 faceCount: 0,
                 isBlinkSuspected: false,
                 isBlurrySuspected: true,
-                hintLabel: "Hơi mờ"
+                hintLabel: "Slightly blurry"
             )
         }
 
@@ -660,9 +660,9 @@ public enum PhotoboothSmartPlacementEngine {
             let overall = clampFloat(sharpnessScore * 0.85, min: 0.0, max: 1.0)
             let hint: String?
             if isBlurrySuspected {
-                hint = "Hơi mờ"
+                hint = "Slightly blurry"
             } else if overall >= 0.72 {
-                hint = "Rõ nét"
+                hint = "Sharp"
             } else {
                 hint = nil
             }
@@ -753,9 +753,9 @@ public enum PhotoboothSmartPlacementEngine {
         if anyBlinkSuspected {
             hintLabel = "Nhắm mắt"
         } else if isBlurrySuspected {
-            hintLabel = "Hơi mờ"
+            hintLabel = "Slightly blurry"
         } else if overall >= 0.72 {
-            hintLabel = "Rõ nét"
+            hintLabel = "Sharp"
         } else {
             hintLabel = nil
         }

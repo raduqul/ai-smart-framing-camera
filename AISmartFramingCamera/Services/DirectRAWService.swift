@@ -45,12 +45,12 @@ public struct DirectRAWLastShotDiagnostics: Sendable, Equatable {
         let timeStr = df.string(from: timestamp)
         return """
         Direct RAW · \(timeStr) · \(configName)
-        Ống kính: \(lensName) · \(pixelFormatFourCC) (\(bayerPhase)) · \(outputWidth)×\(outputHeight)
-        Phơi sáng: ISO \(Int(iso.rounded())) · \(formattedShutter) · \(mergedFrames)/\(totalFrames) khung · \(Int(solvedCCT.rounded()))K · \(Int(elapsedMs.rounded()))ms
+        Lens: \(lensName) · \(pixelFormatFourCC) (\(bayerPhase)) · \(outputWidth)×\(outputHeight)
+        Exposure: ISO \(Int(iso.rounded())) · \(formattedShutter) · \(mergedFrames)/\(totalFrames) frames · \(Int(solvedCCT.rounded()))K · \(Int(elapsedMs.rounded()))ms
         Raw ADU: min=\(engine.rawMin) p50=\(engine.rawP50) p98=\(engine.rawP98) max=\(engine.rawMax)
         Hiệu chuẩn: shift=>>\(engine.appliedRightShift) · BL=\(String(format: "%.0f", engine.dngBlackLevelMean)) · WL=\(String(format: "%.0f", engine.dngWhiteLevel))→\(String(format: "%.0f", engine.effectiveWhiteLevel)) · BaseEV=\(String(format: "%+.2f", engine.dngBaselineExposureEV))
         Linear/Gain: p50=\(String(format: "%.3f", engine.linearP50)) p98=\(String(format: "%.3f", engine.linearP98)) · gain=\(String(format: "%.2f", engine.rawColorScienceGain))→\(String(format: "%.2f", engine.governedExposureGain))
-        Đầu ra BGRA: min=\(String(format: "%.2f", engine.outputLumaMin)) mean=\(String(format: "%.2f", engine.outputLumaMean)) max=\(String(format: "%.2f", engine.outputLumaMax)) · whiteClip=\(String(format: "%.1f%%", engine.outputWhiteClipRatio * 100)) · EXIF=\(hasExifCameraInfo ? "OK" : "fallback")
+        BGRA Output: min=\(String(format: "%.2f", engine.outputLumaMin)) mean=\(String(format: "%.2f", engine.outputLumaMean)) max=\(String(format: "%.2f", engine.outputLumaMax)) · whiteClip=\(String(format: "%.1f%%", engine.outputWhiteClipRatio * 100)) · EXIF=\(hasExifCameraInfo ? "OK" : "fallback")
         """
     }
 }
@@ -212,7 +212,7 @@ public final class DirectRAWService: @unchecked Sendable {
                                 )
                                 CameraLogger.success(
                                     String(
-                                        format: "Direct RAW hoàn tất: %dx%d · %d/%d khung · %@ (>>%d) · %.0fK · meanY=%.2f · %.0fms · config=%@",
+                                        format: "Direct RAW hoàn tất: %dx%d · %d/%d frames · %@ (>>%d) · %.0fK · meanY=%.2f · %.0fms · config=%@",
                                         outcome.image.width, outcome.image.height,
                                         outcome.mergedFrameCount, outcome.totalCapturedFrames,
                                         outcome.bayerPhase.label, gpuResult.diagnostics.appliedRightShift,

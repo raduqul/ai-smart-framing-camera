@@ -328,13 +328,13 @@ public enum PhotoboothTimelapseExporter {
         public var errorDescription: String? {
             switch self {
             case .noPhotosAvailable:
-                return "Cần ít nhất 1 khung ảnh để tạo video."
+                return "At least 1 frame is required to create video."
             case .writerInitializationFailed(let detail):
-                return "Không khởi tạo được bộ xuất video MP4: \(detail)"
+                return "Could not initialize MP4 exporter: \(detail)"
             case .pixelBufferPoolUnavailable:
-                return "Không cấp phát được bộ đệm khung hình video."
+                return "Could not allocate video frame buffer."
             case .writerFinalizationFailed(let detail):
-                return "Hoàn tất video thất bại: \(detail)"
+                return "Failed to finish video: \(detail)"
             }
         }
     }
@@ -400,7 +400,7 @@ public enum PhotoboothTimelapseExporter {
             assetManager: assetManager,
             canvasSize: stripRenderSize
         ) else {
-            throw ExportError.writerInitializationFailed("Không vẽ được khung nền Photobooth.")
+            throw ExportError.writerInitializationFailed("Could not render Photobooth background.")
         }
 
         let frameOverDetailsCG = PhotoboothStripRenderer.renderFrameOverDetailsOverlay(
@@ -546,7 +546,7 @@ public enum PhotoboothTimelapseExporter {
         let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: pixelAttrs)
 
         guard writer.canAdd(input) else {
-            throw ExportError.writerInitializationFailed("Không gắn được track video vào AVAssetWriter.")
+            throw ExportError.writerInitializationFailed("Could not attach video track to AVAssetWriter.")
         }
         writer.add(input)
         guard writer.startWriting() else {

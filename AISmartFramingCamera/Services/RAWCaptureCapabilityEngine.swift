@@ -240,7 +240,7 @@ public enum RAWCaptureCapabilityEngine {
                 shouldDisableLivePhoto: false,
                 targetLens: .keepCurrent,
                 requiresLensSwitch: false,
-                statusNotice: "Chế độ Video không chụp RAW DNG."
+                statusNotice: "Video mode does not capture RAW DNG."
             )
         }
         if snapshot.isDualCameraActive {
@@ -250,7 +250,7 @@ public enum RAWCaptureCapabilityEngine {
                 shouldDisableLivePhoto: false,
                 targetLens: .keepCurrent,
                 requiresLensSwitch: false,
-                statusNotice: "Dual Cam không hỗ trợ RAW DNG — ảnh sẽ lưu ở định dạng HEIF."
+                statusNotice: "Dual Cam does not support RAW DNG — saving as HEIF."
             )
         }
         if snapshot.isFrontCamera {
@@ -260,7 +260,7 @@ public enum RAWCaptureCapabilityEngine {
                 shouldDisableLivePhoto: false,
                 targetLens: .keepCurrent,
                 requiresLensSwitch: false,
-                statusNotice: "Camera trước không hỗ trợ RAW DNG — ảnh sẽ tự động lưu HEIF chất lượng cao."
+                statusNotice: "Front camera does not support RAW DNG — saving high-quality HEIF."
             )
         }
 
@@ -283,7 +283,7 @@ public enum RAWCaptureCapabilityEngine {
         let preferredPhysical = selectPhysicalBayerLens(snapshot: snapshot)
         var notice: String? = nil
         if snapshot.requestedDisplayZoom < 0.85 && snapshot.hasPhysicalUltraWide && !snapshot.physicalUltraWideSupportsBayerRAW {
-            notice = "Ống kính 0.5x trên máy này không hỗ trợ Bayer RAW — đã chuyển sang ống kính chính 1x để chụp DNG."
+            notice = "0.5x lens does not support Bayer RAW — switched to 1x Main lens for DNG."
         }
 
         if snapshot.isActiveCameraVirtualMultiCam {
@@ -304,7 +304,7 @@ public enum RAWCaptureCapabilityEngine {
                 shouldDisableLivePhoto: false,
                 targetLens: .keepCurrent,
                 requiresLensSwitch: false,
-                statusNotice: "Camera hiện tại không hỗ trợ RAW DNG — sẽ tự động lưu HEIF."
+                statusNotice: "Current camera does not support RAW DNG — saving as HEIF."
             )
         }
 
@@ -328,7 +328,7 @@ public enum RAWCaptureCapabilityEngine {
                 shouldDisableLivePhoto: true,
                 targetLens: .physicalWide,
                 requiresLensSwitch: true,
-                statusNotice: notice ?? "Ống kính này không hỗ trợ RAW — đã chuyển sang ống kính chính 1x."
+                statusNotice: notice ?? "This lens does not support RAW — switched to 1x Main lens."
             )
         }
 
@@ -338,7 +338,7 @@ public enum RAWCaptureCapabilityEngine {
             shouldDisableLivePhoto: false,
             targetLens: .keepCurrent,
             requiresLensSwitch: false,
-            statusNotice: "Thiết bị này không hỗ trợ RAW DNG — ảnh sẽ lưu ở định dạng HEIF."
+            statusNotice: "This device does not support RAW DNG — saving as HEIF."
         )
     }
 
@@ -401,11 +401,11 @@ public enum RAWCaptureCapabilityEngine {
         if snapshot.isFrontCamera || snapshot.isDualCameraActive || snapshot.isVideoMode {
             let reason: String
             if snapshot.isFrontCamera {
-                reason = "Camera trước không hỗ trợ RAW DNG — đã chụp HEIF chất lượng cao"
+                reason = "Front camera does not support RAW DNG — captured high-quality HEIF"
             } else if snapshot.isDualCameraActive {
-                reason = "Dual Cam không hỗ trợ RAW DNG — đã chụp HEIF chất lượng cao"
+                reason = "Dual Cam does not support RAW DNG — captured high-quality HEIF"
             } else {
-                reason = "Chế độ hiện tại không hỗ trợ RAW DNG — đã chụp HEIF"
+                reason = "Current mode does not support RAW DNG — captured HEIF"
             }
             let dims = selectMaxDimensions(
                 supported: snapshot.supportedMaxDimensions,
@@ -510,7 +510,7 @@ public enum RAWCaptureCapabilityEngine {
             resolvedPhotoDimensions: dims,
             usesHEVCCodec: usesHEVC,
             companionUsesHEIF: companionHEIF,
-            fallbackNotice: "Ống kính hiện tại không hỗ trợ RAW DNG — đã tự động chụp HEIF chất lượng cao"
+            fallbackNotice: "Current lens does not support RAW DNG — captured high-quality HEIF"
         )
     }
 

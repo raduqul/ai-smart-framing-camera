@@ -17,19 +17,19 @@ public enum MechanicalShutterProfile: String, CaseIterable, Identifiable, Codabl
 
     public var displayName: String {
         switch self {
-        case .autoMatch: return "Tự khớp máy"
+        case .autoMatch: return "Auto Match"
         case .leicaM: return "Leica M Rangefinder"
         case .nikonFM2: return "Nikon FM2 SLR"
         case .contaxT2: return "Contax T2 35mm"
         case .hasselblad500: return "Hasselblad 500C"
         case .polaroidSX70: return "Polaroid SX-70"
-        case .silentHaptic: return "Chỉ rung im lặng"
+        case .silentHaptic: return "Silent Haptic"
         }
     }
 
     public var shortLabel: String {
         switch self {
-        case .autoMatch: return "Tự động"
+        case .autoMatch: return "Auto"
         case .leicaM: return "Leica M"
         case .nikonFM2: return "Nikon FM2"
         case .contaxT2: return "Contax T2"
@@ -41,13 +41,13 @@ public enum MechanicalShutterProfile: String, CaseIterable, Identifiable, Codabl
 
     public var hardwareSubtitle: String {
         switch self {
-        case .autoMatch: return "Tự chọn màn trập khớp đúng dòng máy phim đang bật"
-        case .leicaM: return "Màn trập vải êm gọn 2 nhịp (~75ms) · không lật gương"
-        case .nikonFM2: return "Gương lật cơ khí đầm chắc (~130ms) · hồi gương rõ"
-        case .contaxT2: return "Tiếng bấm giòn + mô-tơ cuộn phim 35mm (~320ms)"
-        case .hasselblad500: return "Màn trập lá Trung khổ trầm sâu đầy uy lực (~150ms)"
-        case .polaroidSX70: return "Tiếng bấm + rò rỉ trục lăn đẩy ảnh tức thì (~430ms)"
-        case .silentHaptic: return "Không phát tiếng loa · giữ phản hồi rung cơ Taptic"
+        case .autoMatch: return "Automatically matches shutter sound to active film camera"
+        case .leicaM: return "Quiet 2-stage cloth focal-plane shutter (~75ms) · mirrorless"
+        case .nikonFM2: return "Solid mechanical SLR mirror slap (~130ms)"
+        case .contaxT2: return "Crisp click + 35mm film advance motor (~320ms)"
+        case .hasselblad500: return "Deep medium-format leaf shutter (~150ms)"
+        case .polaroidSX70: return "Shutter click + instant film ejection motor (~430ms)"
+        case .silentHaptic: return "No speaker sound · Taptic haptic feedback only"
         }
     }
 

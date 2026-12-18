@@ -82,7 +82,7 @@ public enum CameraLogger {
 
     public static func currentZoomAuditSummary() -> String {
         let provider = fileLock.withLock { zoomAuditSummaryProvider }
-        return provider?() ?? "(Chưa có dữ liệu ghi zoom)"
+        return provider?() ?? "(No zoom audit data yet)"
     }
 
     private static var watchdogTimer: DispatchSourceTimer?
@@ -483,9 +483,9 @@ public enum CameraLogger {
                 let tailData = data.count > 524_288 ? data.suffix(524_288) : data
                 let statusBanner: String
                 if !hadCleanMarker {
-                    statusBanner = "=== [PHÁT HIỆN PHIÊN TRƯỚC BỊ VĂNG / JETSAM KILL (KHÔNG CÓ CLEAN-EXIT MARKER)] ===\n"
+                    statusBanner = "=== [PREVIOUS SESSION CRASHED / JETSAM KILL (NO CLEAN EXIT)] ===\n"
                 } else {
-                    statusBanner = "=== [PHIÊN TRƯỚC KẾT THÚC BÌNH THƯỜNG] ===\n"
+                    statusBanner = "=== [PREVIOUS SESSION EXITED NORMALLY] ===\n"
                 }
                 var combined = Data(statusBanner.utf8)
                 combined.append(tailData)
@@ -562,7 +562,7 @@ public enum CameraLogger {
         guard let prevURL = previousSessionLogURL,
               let text = try? String(contentsOf: prevURL, encoding: .utf8),
               !text.isEmpty else {
-            return "Phiên trước bị văng (chưa có dữ liệu chi tiết). Bấm để xem log."
+            return "Previous session crashed (no details). Tap to view log."
         }
         let lines = text.components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
         let tail = Array(lines.suffix(120))
@@ -581,26 +581,26 @@ public enum CameraLogger {
         let lastMemTag = tail.reversed().compactMap(extractBracketMem).first ?? ""
 
         let shortStep: String = {
-            guard let s = lastStepLine ?? (lastAnyLine.isEmpty ? nil : lastAnyLine) else { return "không rõ" }
+            guard let s = lastStepLine ?? (lastAnyLine.isEmpty ? nil : lastAnyLine) else { return "unknown" }
             if let r = s.range(of: "TRACE: ") { return String(s[r.upperBound...]).prefix(72).description }
             if let r = s.range(of: "LIFECYCLE: ") { return String(s[r.upperBound...]).prefix(72).description }
             return String(s.suffix(72))
         }()
 
         if let sig = signalLine {
-            return "Dấu vết: \(sig.prefix(58)) · Bước cuối: \(shortStep) \(lastMemTag)"
+            return "Trace: \(sig.prefix(58)) · Last step: \(shortStep) \(lastMemTag)"
         }
         if memWarnLine != nil {
-            return "Cảnh báo RAM + nghi Jetsam kill · Bước cuối: \(shortStep) \(lastMemTag)"
+            return "Memory warning / likely Jetsam kill · Last step: \(shortStep) \(lastMemTag)"
         }
-        return "Nghi Jetsam SIGKILL / đột tử · Bước cuối: \(shortStep) \(lastMemTag)"
+        return "Suspected Jetsam SIGKILL · Last step: \(shortStep) \(lastMemTag)"
     }
 
     public static func lastCrashHeadlineSummary() -> String {
         fileLock.lock()
         let summary = previousSessionAbnormalSummary
         fileLock.unlock()
-        return summary ?? "Phiên trước kết thúc bình thường"
+        return summary ?? "Previous session exited normally"
     }
 
     private static func markCleanExitOnDisk() {
@@ -902,7 +902,7 @@ public enum CameraLogger {
     // MARK: - Crash & Exception Handlers
 
     public static func handleUncaughtException(_ exception: NSException) {
-        let reason = exception.reason ?? "Không có lý do chi tiết"
+        let reason = exception.reason ?? "No detailed reason"
         let name = exception.name.rawValue
         let backtrace = exception.callStackSymbols.joined(separator: "\n")
         let snap = currentMemorySnapshot()
@@ -1014,7 +1014,7 @@ public enum CameraLogger {
         fileLock.lock()
         didPreviousSessionExitUncleanly = true
         if previousSessionAbnormalSummary == nil {
-            previousSessionAbnormalSummary = "MetricKit ghi nhận báo cáo Crash / Jetsam / CPU từ iOS cho phiên trước."
+            previousSessionAbnormalSummary = "MetricKit recorded a Crash / Jetsam / CPU report for the previous session."
         }
         if let mkURL = metricKitLogFileURL, let data = report.data(using: .utf8) {
             if FileManager.default.fileExists(atPath: mkURL.path),
@@ -1085,14 +1085,14 @@ public enum CameraLogger {
            !text.isEmpty {
             let lines = text.components(separatedBy: .newlines)
             let tail = lines.suffix(max(20, maxLines)).joined(separator: "\n")
-            output.append("=== DÒNG CUỐI LOG PHIÊN TRƯỚC (\(min(lines.count, maxLines))/\(lines.count) dòng) ===\n" + tail)
+            output.append("=== PREVIOUS SESSION TAIL (\(min(lines.count, maxLines))/\(lines.count) lines) ===\n" + tail)
         } else {
-            output.append("(Chưa có log phiên trước — đây là lần mở đầu tiên hoặc log đã được xóa)")
+            output.append("(No previous session log — first launch or logs were cleared)")
         }
         let archives = archivedCrashLogURLs()
         if !archives.isEmpty {
             let names = archives.prefix(5).map(\.lastPathComponent).joined(separator: ", ")
-            output.append("=== BẢN LƯU CRASH TRONG TỆP (Files/AlignAI Studio/CrashLogs) ===\n\(names)")
+            output.append("=== SAVED CRASH LOGS (Files/AlignAI Studio/CrashLogs) ===\n\(names)")
         }
         return output.joined(separator: "\n\n")
     }
@@ -1108,7 +1108,7 @@ public enum CameraLogger {
 
     public static func readRecentLogText(maxChars: Int = 12_000) -> String {
         guard let url = currentSessionLogURL, let content = try? String(contentsOf: url, encoding: .utf8), !content.isEmpty else {
-            return "(Chưa có log nào được ghi trong phiên hiện tại)"
+            return "(No logs recorded in current session yet)"
         }
         return content.count > maxChars ? String(content.suffix(maxChars)) : content
     }
@@ -1134,7 +1134,7 @@ public enum CameraLogger {
         """
         let prevSection = readPreviousSessionLogTail(maxLines: 800)
         let zoomAuditSection = "\n\n=== NHẬT KÝ GHI ZOOM (SINGLE ZOOM OWNER AUDIT) ===\n" + currentZoomAuditSummary()
-        let currSection = "\n\n=== LOG PHIÊN HIỆN TẠI (CUỐI) ===\n" + readRecentLogText(maxChars: 96_000)
+        let currSection = "\n\n=== CURRENT SESSION LOG (TAIL) ===\n" + readRecentLogText(maxChars: 96_000)
         let fullText = header + prevSection + zoomAuditSection + currSection
         try? fullText.data(using: .utf8)?.write(to: outURL, options: .atomic)
         return outURL
@@ -1155,11 +1155,11 @@ public enum CameraLogger {
         guard let url = currentSessionLogURL,
               let text = try? String(contentsOf: url, encoding: .utf8),
               !text.isEmpty else {
-            return zoomSection + "\n\n(Chưa có log nào được ghi trong phiên hiện tại)"
+            return zoomSection + "\n\n(No logs recorded in current session yet)"
         }
         let lines = text.components(separatedBy: .newlines)
         let tail = lines.suffix(max(20, maxLines)).joined(separator: "\n")
-        return zoomSection + "\n\n=== DÒNG CUỐI LOG PHIÊN HIỆN TẠI (\(min(lines.count, maxLines))/\(lines.count) dòng) ===\n" + tail
+        return zoomSection + "\n\n=== CURRENT SESSION TAIL (\(min(lines.count, maxLines))/\(lines.count) lines) ===\n" + tail
     }
 
     public static func clearLogs() {

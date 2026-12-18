@@ -651,7 +651,7 @@ final class OpenWorldSubjectDetector: @unchecked Sendable {
                 let conf = min(0.84, 0.56 + 0.35 * sqrt(maskFraction))
                 results.append(DirectorDetection(
                     label: "foreground_instance",
-                    localizedLabel: "Chủ thể tiền cảnh",
+                    localizedLabel: "Foreground Subject",
                     boundingBox: CGRect(x: x0, y: y0, width: rw, height: rh),
                     anchor: CGPoint(x: cx, y: cy),
                     confidence: conf,

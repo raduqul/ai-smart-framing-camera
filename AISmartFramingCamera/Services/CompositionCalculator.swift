@@ -621,22 +621,22 @@ public final class CompositionCalculator: @unchecked Sendable {
         // 1. Tập hợp các điểm mạnh bố cục (P_grid Candidates)
         // (a) Quy tắc 1/3 (Rule of Thirds)
         let thirdsPoints: [(CGPoint, String)] = [
-            (CGPoint(x: 1.0 / 3.0, y: 1.0 / 3.0), "Quy tắc 1/3 · Góc trên-trái"),
-            (CGPoint(x: 2.0 / 3.0, y: 1.0 / 3.0), "Quy tắc 1/3 · Góc trên-phải"),
-            (CGPoint(x: 1.0 / 3.0, y: 2.0 / 3.0), "Quy tắc 1/3 · Góc dưới-trái"),
-            (CGPoint(x: 2.0 / 3.0, y: 2.0 / 3.0), "Quy tắc 1/3 · Góc dưới-phải")
+            (CGPoint(x: 1.0 / 3.0, y: 1.0 / 3.0), "Rule of Thirds · Top-Left"),
+            (CGPoint(x: 2.0 / 3.0, y: 1.0 / 3.0), "Rule of Thirds · Top-Right"),
+            (CGPoint(x: 1.0 / 3.0, y: 2.0 / 3.0), "Rule of Thirds · Bottom-Left"),
+            (CGPoint(x: 2.0 / 3.0, y: 2.0 / 3.0), "Rule of Thirds · Bottom-Right")
         ]
 
         // (b) Tỷ lệ vàng (Golden Ratio Phi = 0.618 / 0.382)
         let goldenPoints: [(CGPoint, String)] = [
-            (CGPoint(x: 0.382, y: 0.382), "Tỷ lệ vàng · Tiêu điểm trên-trái"),
-            (CGPoint(x: 0.618, y: 0.382), "Tỷ lệ vàng · Tiêu điểm trên-phải"),
-            (CGPoint(x: 0.382, y: 0.618), "Tỷ lệ vàng · Tiêu điểm dưới-trái"),
-            (CGPoint(x: 0.618, y: 0.618), "Tỷ lệ vàng · Tiêu điểm dưới-phải")
+            (CGPoint(x: 0.382, y: 0.382), "Golden Ratio · Top-Left"),
+            (CGPoint(x: 0.618, y: 0.382), "Golden Ratio · Top-Right"),
+            (CGPoint(x: 0.382, y: 0.618), "Golden Ratio · Bottom-Left"),
+            (CGPoint(x: 0.618, y: 0.618), "Golden Ratio · Bottom-Right")
         ]
 
         // (c) Tâm đối xứng (Center Symmetry)
-        let centerPoint = (CGPoint(x: 0.5, y: 0.5), "Tâm đối xứng · Cân bằng thị giác")
+        let centerPoint = (CGPoint(x: 0.5, y: 0.5), "Center Symmetry · Visual Balance")
 
         // (d) Đường chân trời (Horizon / Landscape) - Lỗ hổng 4: Horizon X/Y Decoupling
         var horizonPoints: [(CGPoint, String)] = []
@@ -648,16 +648,16 @@ public final class CompositionCalculator: @unchecked Sendable {
 
             if hasHorizontalAnchor {
                 for yT in yTargets {
-                    let descY = yT < 0.5 ? "Đường chân trời 1/3 trên" : "Đường chân trời 1/3 dưới"
-                    horizonPoints.append((CGPoint(x: 0.382, y: yT), "Toàn cảnh · \(descY) · Tiêu điểm trái"))
-                    horizonPoints.append((CGPoint(x: 0.618, y: yT), "Toàn cảnh · \(descY) · Tiêu điểm phải"))
-                    horizonPoints.append((CGPoint(x: 0.500, y: yT), "Toàn cảnh · \(descY) · Tiêu điểm trung tâm"))
+                    let descY = yT < 0.5 ? "Upper Third Horizon" : "Lower Third Horizon"
+                    horizonPoints.append((CGPoint(x: 0.382, y: yT), "Wide · \(descY) · Left Focus"))
+                    horizonPoints.append((CGPoint(x: 0.618, y: yT), "Wide · \(descY) · Right Focus"))
+                    horizonPoints.append((CGPoint(x: 0.500, y: yT), "Wide · \(descY) · Center Focus"))
                 }
             } else {
                 // Cảnh biển / trời phẳng không có điểm tụ ngang: KHÔNG ép lia ngang (đặt P_grid.x = anchor.x => deltaX = 0)
                 for yT in yTargets {
-                    let descY = yT < 0.5 ? "Cân bằng chân trời 1/3 trên" : "Cân bằng chân trời 1/3 dưới"
-                    horizonPoints.append((CGPoint(x: anchor.x, y: yT), "Toàn cảnh phẳng · \(descY)"))
+                    let descY = yT < 0.5 ? "Upper Third Horizon" : "Lower Third Horizon"
+                    horizonPoints.append((CGPoint(x: anchor.x, y: yT), "Wide Level · \(descY)"))
                 }
             }
         }
@@ -669,16 +669,16 @@ public final class CompositionCalculator: @unchecked Sendable {
             [(.centerSymmetry, centerPoint.0, centerPoint.1)] +
             horizonPoints.map { (.ruleOfThirds, $0.0, $0.1) } +
             [
-                (.goldenSpiral, CGPoint(x: 0.618, y: 0.382), "Xoắn ốc Fibonacci · Mắt xoắn trên-phải"),
-                (.goldenSpiral, CGPoint(x: 0.382, y: 0.382), "Xoắn ốc Fibonacci · Mắt xoắn trên-trái"),
-                (.diagonal, CGPoint(x: 0.382, y: 0.382), "Đường chéo năng động · Trên-trái"),
-                (.diagonal, CGPoint(x: 0.618, y: 0.618), "Đường chéo năng động · Dưới-phải"),
-                (.frameInFrame, CGPoint(x: 0.500, y: 0.480), "Khung trong khung · Tâm mở"),
-                (.leadingLines, CGPoint(x: 0.500, y: 0.420), "Đường dẫn thị giác · Điểm tụ"),
-                (.negativeSpace, CGPoint(x: 0.333, y: 0.460), "Không gian âm · Lệch trái thoáng nền"),
-                (.negativeSpace, CGPoint(x: 0.667, y: 0.460), "Không gian âm · Lệch phải thoáng nền"),
-                (.lookingRoom, CGPoint(x: 0.382, y: 0.382), "Khoảng thở hướng nhìn · Mở phải"),
-                (.lookingRoom, CGPoint(x: 0.618, y: 0.382), "Khoảng thở hướng nhìn · Mở trái")
+                (.goldenSpiral, CGPoint(x: 0.618, y: 0.382), "Fibonacci Spiral · Top-Right"),
+                (.goldenSpiral, CGPoint(x: 0.382, y: 0.382), "Fibonacci Spiral · Top-Left"),
+                (.diagonal, CGPoint(x: 0.382, y: 0.382), "Dynamic Diagonal · Top-Left"),
+                (.diagonal, CGPoint(x: 0.618, y: 0.618), "Dynamic Diagonal · Bottom-Right"),
+                (.frameInFrame, CGPoint(x: 0.500, y: 0.480), "Frame in Frame · Open Center"),
+                (.leadingLines, CGPoint(x: 0.500, y: 0.420), "Leading Lines · Vanishing Point"),
+                (.negativeSpace, CGPoint(x: 0.333, y: 0.460), "Negative Space · Subject Left"),
+                (.negativeSpace, CGPoint(x: 0.667, y: 0.460), "Negative Space · Subject Right"),
+                (.lookingRoom, CGPoint(x: 0.382, y: 0.382), "Looking Room · Open Right"),
+                (.lookingRoom, CGPoint(x: 0.618, y: 0.382), "Looking Room · Open Left")
             ]
         if let explicit = activeRule, explicit != .dynamicAI {
             allCandidates = allCandidates.filter { $0.rule == explicit }
@@ -972,7 +972,7 @@ public final class CompositionCalculator: @unchecked Sendable {
             let momentumBonus = ((abs(z - currentDisplayZoom) < 0.12) ? 0.035 : 0.0) + opticalQualityBonus
 
             let totalScore = max(-10.0, focalDensityScore + clutterRemovalGain + integrityPenalty + underfillPenalty + momentumBonus)
-            let rationale = String(format: "Zoom %.1fx · Mật độ: %.2f · Khử rác: %.2f · Phạt cắt: %.2f", z, focalDensityScore, clutterRemovalGain, integrityPenalty)
+            let rationale = String(format: "Zoom %.1fx · Density: %.2f · Clutter: %.2f · Crop Pen: %.2f", z, focalDensityScore, clutterRemovalGain, integrityPenalty)
 
             let cropW = 1.0 / z
             let cropH = 1.0 / z
@@ -995,7 +995,7 @@ public final class CompositionCalculator: @unchecked Sendable {
         let sorted = scoredList.sorted { $0.totalScore > $1.totalScore }
         let winning = sorted.first ?? scoredList[0]
 
-        let decisionRationale = String(format: "AI chọn Zoom %.1fx (Điểm: %.2f) — %@", winning.zoom, winning.totalScore, winning.rationale)
+        let decisionRationale = String(format: "AI picked Zoom %.1fx (Score: %.2f) — %@", winning.zoom, winning.totalScore, winning.rationale)
 
         return VirtualCropZoomDecision(
             optimalZoom: winning.zoom,

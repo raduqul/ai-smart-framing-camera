@@ -17,13 +17,13 @@ public enum ProPhotoParameterTab: String, CaseIterable, Identifiable, Sendable {
 
     public var vietnameseTitle: String {
         switch self {
-        case .ev: return "Bù sáng EV"
-        case .shutter: return "Tốc độ màn trập"
-        case .iso: return "Độ nhạy ISO"
-        case .wb: return "Cân bằng trắng"
-        case .focus: return "Lấy nét"
-        case .film: return "Giả lập phim"
-        case .hardware: return "Tùy chọn Pro"
+        case .ev: return "Exposure EV"
+        case .shutter: return "Shutter Speed"
+        case .iso: return "ISO"
+        case .wb: return "White Balance"
+        case .focus: return "Focus"
+        case .film: return "Film Sim"
+        case .hardware: return "Pro Options"
         }
     }
 
@@ -50,11 +50,11 @@ public enum ProPhotoExposureProgram: String, Sendable {
 
     public var descriptionVietnamese: String {
         switch self {
-        case .auto: return "Phơi sáng tự động"
-        case .shutterPriority: return "Ưu tiên tốc độ (ISO tự động)"
-        case .isoPriority: return "Ưu tiên ISO (Tốc độ tự động)"
-        case .manual: return "Thủ công hoàn toàn"
-        case .locked: return "Đã khóa phơi sáng AE-L"
+        case .auto: return "Auto Exposure"
+        case .shutterPriority: return "Shutter Priority (Auto ISO)"
+        case .isoPriority: return "ISO Priority (Auto Shutter)"
+        case .manual: return "Full Manual"
+        case .locked: return "AE Locked (AE-L)"
         }
     }
 }
@@ -69,7 +69,7 @@ public enum ProPhotoAFRangeMode: Int, CaseIterable, Identifiable, Sendable {
 
     public var shortLabel: String {
         switch self {
-        case .full: return "Toàn dải"
+        case .full: return "Full Range"
         case .near: return "Gần"
         case .far: return "Xa"
         }
@@ -191,7 +191,7 @@ public final class ProPhotoManualControlsService: ObservableObject {
     @Published public private(set) var measuredExposureTargetOffset: Float = 0.0
     @Published public private(set) var hardwareLensAperture: Float = 1.8
     @Published public private(set) var equivalentFocalLengthMM: Int = 24
-    @Published public private(set) var activeLensDisplayName: String = "Chính"
+    @Published public private(set) var activeLensDisplayName: String = "Main"
     @Published public private(set) var maxPhotoMegapixels: Int = 12
     @Published public private(set) var isAdjustingExposure: Bool = false
     @Published public private(set) var isAdjustingFocus: Bool = false
@@ -368,7 +368,7 @@ public final class ProPhotoManualControlsService: ObservableObject {
         measuredLiveLensPosition = 0.62
         hardwareLensAperture = 1.78
         equivalentFocalLengthMM = 24
-        activeLensDisplayName = "Chính"
+        activeLensDisplayName = "Main"
         maxPhotoMegapixels = 48
         isCustomExposureSupported = true
         isManualWBSupported = true
@@ -1421,15 +1421,15 @@ public final class ProPhotoManualControlsService: ObservableObject {
     }
 
     private static func lensDisplayName(for camera: AVCaptureDevice, displayZoom: CGFloat) -> String {
-        if camera.position == .front { return "Trước" }
+        if camera.position == .front { return "Front" }
         switch camera.deviceType {
-        case .builtInUltraWideCamera: return "Siêu rộng"
+        case .builtInUltraWideCamera: return "Ultra Wide"
         case .builtInTelephotoCamera: return "Tele"
-        case .builtInWideAngleCamera: return "Chính"
+        case .builtInWideAngleCamera: return "Main"
         default:
-            if displayZoom < 0.85 { return "Siêu rộng" }
+            if displayZoom < 0.85 { return "Ultra Wide" }
             if displayZoom >= 2.6 { return "Tele" }
-            return "Chính"
+            return "Main"
         }
     }
 

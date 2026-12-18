@@ -322,7 +322,7 @@ public final class NeuralAdaptiveColorEngine: @unchecked Sendable {
             usedNeuralCoreML: false,
             basisWeights: [],
             telemetry: telemetry,
-            engineSummary: "Cân màu Quang học AI"
+            engineSummary: "AI Optical Color Balance"
         )
     }
 

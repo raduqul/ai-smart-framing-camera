@@ -91,19 +91,19 @@ public enum AISharpenPhotoError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .noGeminiAPIKey:
-            return "Chưa có khóa Pollinations hoặc Gemini trong Động cơ AI."
+            return "No Pollinations or Gemini key configured in AI Engine."
         case .offline:
-            return "Không có kết nối mạng để chạy Làm nét ảnh."
+            return "No internet connection for AI Sharpen."
         case .invalidImage:
-            return "Không thể chuẩn bị dữ liệu ảnh."
+            return "Could not prepare image data."
         case .apiError(let code, let msg):
             return "Gemini API lỗi (\(code)): \(msg)"
         case .emptyModelResponse:
-            return "Gemini không trả về kết quả hợp lệ."
+            return "Gemini did not return a valid result."
         case .nativeProcessingFailed:
-            return "Lỗi xử lý quang học C++20."
+            return "C++20 optical processing error."
         case .cancelled:
-            return "Đã hủy làm nét ảnh."
+            return "AI Sharpen cancelled."
         }
     }
 }

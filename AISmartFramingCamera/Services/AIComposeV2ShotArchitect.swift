@@ -50,10 +50,10 @@ public enum AIComposeV2ShotArchitect {
     }
 
     private static let portraitTemplates: [PortraitFramingTemplate] = [
-        PortraitFramingTemplate(nameVietnamese: "Toàn thân", targetZoomRange: 1.0...1.5, verticalBodyCoverage: 1.00, idealEyeLineY: 0.28, roleHint: .editorialPrimary),
-        PortraitFramingTemplate(nameVietnamese: "Trung cảnh", targetZoomRange: 1.5...2.2, verticalBodyCoverage: 0.72, idealEyeLineY: 0.30, roleHint: .focalCounterpart),
-        PortraitFramingTemplate(nameVietnamese: "Bán thân", targetZoomRange: 2.0...3.0, verticalBodyCoverage: 0.56, idealEyeLineY: 0.32, roleHint: .focalCounterpart),
-        PortraitFramingTemplate(nameVietnamese: "Cận chân dung", targetZoomRange: 2.5...3.8, verticalBodyCoverage: 0.42, idealEyeLineY: 0.34, roleHint: .focalCounterpart)
+        PortraitFramingTemplate(nameVietnamese: "Full Body", targetZoomRange: 1.0...1.5, verticalBodyCoverage: 1.00, idealEyeLineY: 0.28, roleHint: .editorialPrimary),
+        PortraitFramingTemplate(nameVietnamese: "Medium Shot", targetZoomRange: 1.5...2.2, verticalBodyCoverage: 0.72, idealEyeLineY: 0.30, roleHint: .focalCounterpart),
+        PortraitFramingTemplate(nameVietnamese: "Waist-Up", targetZoomRange: 2.0...3.0, verticalBodyCoverage: 0.56, idealEyeLineY: 0.32, roleHint: .focalCounterpart),
+        PortraitFramingTemplate(nameVietnamese: "Close Portrait", targetZoomRange: 2.5...3.8, verticalBodyCoverage: 0.42, idealEyeLineY: 0.34, roleHint: .focalCounterpart)
     ]
 
     // MARK: - Candidate Synthesis + O(1) C++20 SAT Optical Refinement
@@ -705,7 +705,7 @@ public enum AIComposeV2ShotArchitect {
                 // Pull slightly down to keep feet intact instead of amputating ankles
                 cropY = max(0.0, min(1.0 - cropH, subject.rect.maxY + 0.02 - cropH))
             }
-            let finalCutName = bottomFraction < 0.48 ? "Cận mặt" : (bottomFraction < 0.66 ? "Bán thân" : (bottomFraction < 0.88 ? "Trung cảnh" : "Toàn thân"))
+            let finalCutName = bottomFraction < 0.48 ? "Close-Up" : (bottomFraction < 0.66 ? "Waist-Up" : (bottomFraction < 0.88 ? "Medium Shot" : "Full Body"))
             return (CGRect(x: cropX, y: cropY, width: cropW, height: cropH), finalCutName)
         }
 

@@ -10,11 +10,11 @@ import simd
 
 /// Phân loại danh mục chủ thể đời thực
 public enum NeuralSubjectCategory: String, Sendable {
-    case human = "Người (Human Body)"
-    case face = "Khuôn mặt (Human Face)"
-    case animal = "Thú cưng / Động vật"
-    case foregroundObject = "Vật thể tiền cảnh (Object)"
-    case general = "Cảnh quan chung"
+    case human = "Person"
+    case face = "Face"
+    case animal = "Pet / Animal"
+    case foregroundObject = "Foreground Object"
+    case general = "General Scene"
     
     /// Trọng số ưu tiên (Hệ số trí tuệ nhân tạo)
     public var priorityWeight: Double {
@@ -730,7 +730,7 @@ public struct NeuralSubjectCandidate: Identifiable, Sendable {
     // fixed internal label. YOLO class labels never use it. A region is a field
     // of attention, not a physical object whose complete outline must be kept.
     var isAttentionRegion: Bool {
-        category == .foregroundObject && (label == "Vùng nổi bật" || label == "Chủ thể tiền cảnh" || label == "Vùng trọng tâm" || label == "Vùng chi tiết")
+        category == .foregroundObject && (label == "Prominent Region" || label == "Foreground Subject" || label == "Focal Region" || label == "Detail Region")
     }
     
     public var center: CGPoint {
@@ -780,7 +780,7 @@ struct LocalCompositionChoice: Identifiable, @unchecked Sendable {
     let plan: LocalFramingPlan
     let preview: CGImage
     var preservesOriginalFrame = false
-    var title: String { preservesOriginalFrame ? "Giữ khung hiện tại" : plan.intent.title }
+    var title: String { preservesOriginalFrame ? "Keep Current Frame" : plan.intent.title }
 }
 
 struct LocalCompositionAnalysis: Sendable {
@@ -1017,14 +1017,14 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
         guard let raster = output.compositionRaster else {
             let basicHero = output.allCandidates.first ?? NeuralSubjectCandidate(
                 boundingBox: CGRect(x: 0.20, y: 0.20, width: 0.60, height: 0.55),
-                category: .general, confidence: 0.70, label: "Khung cảnh", prominenceScore: 0.20
+                category: .general, confidence: 0.70, label: "Scene", prominenceScore: 0.20
             )
             return LocalCompositionAnalysis(detection: output, choices: [], fallbackCandidates: [basicHero], receipt: receipt())
         }
 
         // MEMORY-SAFE STAGE ORDER:
         // 1) SigLIP is ALREADY loaded in RAM by `analyzeCapturedFrame`. Extract spatial semantic profile NOW...
-        progress("Đang phân tích ngữ nghĩa & chiều sâu bố cục…")
+        progress("Analyzing scene semantics & depth…")
         let s1Span = CameraLogger.beginTrace("S1.SigLIP_Spatial#\(runNo)", category: .ai)
         let spatialProfile: SemanticCropRanker.SpatialSemanticProfile = autoreleasepool {
             SemanticCropRanker.shared.spatialProfile(
@@ -1049,7 +1049,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
         guard !cancellation.isCancelled else { return nil }
 
         // 3) Run Open-World Photographic YOLOE-26m (curated classes) + iOS 17+ Foreground Instance Mask (512px)
-        progress("Đang nhận diện vật thể mở rộng & tách nền tiền cảnh…")
+        progress("Detecting subjects & foreground…")
         let s2Span = CameraLogger.beginTrace("S2.OpenWorld#\(runNo)", category: .ai)
         let openWorldDetections: [DirectorDetection] = autoreleasepool {
             OpenWorldSubjectDetector.shared.detect(
@@ -1087,7 +1087,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             for faceRect in output.allFaceRects {
                 list.append(DirectorDetection(
                     label: "human face",
-                    localizedLabel: "Khuôn mặt",
+                    localizedLabel: "Face",
                     boundingBox: faceRect,
                     anchor: CGPoint(x: faceRect.midX, y: faceRect.minY + 0.42 * faceRect.height),
                     confidence: 0.90,
@@ -1335,7 +1335,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             renderer.clearCaches()
             _ = CompositionMemoryBudget.trimForReserve(minimumBytes: lowMemoryBudget ? 380_000_000 : 300_000_000)
         }
-        progress("Đang đánh giá bố cục bằng mô hình trên máy…")
+        progress("Scoring composition on-device…")
         let orientedCI = CIImage(cvPixelBuffer: pixelBuffer).oriented(frame.orientation)
         let tBeforeSearch = ProcessInfo.processInfo.systemUptime
         let s5Span = CameraLogger.beginTrace("S5.AestheticSearch#\(runNo)", detail: "proposals=\(initialProposals.count)", category: .ai)
@@ -1480,7 +1480,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             let activeAllowsAtt = (proposal.subjectIndex == 1 ? (secondarySubject?.allowsAttentionCrop ?? false) : subject.allowsAttentionCrop)
             let explanationText = sceneHints.hasRichGuidance
                 ? proposal.explanation
-                : (proposal.explanation + (result.usedSpecialist ? " Đã tối ưu bố cục bằng AI thẩm mỹ." : " Bố cục tự nhiên."))
+                : (proposal.explanation + (result.usedSpecialist ? " Optimized with aesthetic AI." : " Natural composition."))
             let plan = LocalFramingPlan(subjectPoint: hero.trackingPoint ?? proposal.subjectPoint, subjectRect: hero.boundingBox,
                 cropProtectionRect: CompositionCropProtection.bounds(body: hero.boundingBox,
                     portrait: activePortraitBounds, intent: proposal.intent, anchor: activeAnchor,
@@ -1905,8 +1905,8 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             }
             let anchor = CGPoint(x: cxSum / max(1e-6, wSum), y: cySum / max(1e-6, wSum))
             let names = Array(Set(chosenDeskItems.map(\.label))).sorted()
-            let baseLbl = role == .deskWorkspace ? "Góc bàn học" : "Cụm đồ vật"
-            let desc = names.isEmpty ? "đồ vật trên bàn" : names.prefix(3).joined(separator: " + ")
+            let baseLbl = role == .deskWorkspace ? "Desk Setup" : "Object Group"
+            let desc = names.isEmpty ? "desk objects" : names.prefix(3).joined(separator: " + ")
             let synthHero = NeuralSubjectCandidate(
                 boundingBox: groupBox, category: .foregroundObject, confidence: 0.85,
                 label: baseLbl, prominenceScore: 0.85, trackingPoint: anchor
@@ -1952,7 +1952,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                     }
                     return rankedObjects.dropFirst().first(where: { !isPeripheralClippedEquipment($0) })
                 }()
-                sceneHints.reasonSubject = "Chủ thể \(topObj.label)"
+                sceneHints.reasonSubject = "\(topObj.label)"
                 return IntelligentSubjectPlan(
                     hero: topObj, subjectKind: kind(topObj.category), protectedBounds: [],
                     incidentalBounds: incidentalSlivers, sceneHints: sceneHints,
@@ -1991,10 +1991,10 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             if !furnBoxes.isEmpty {
                 let gb = sceneHints.trimBoxAwayFromClutter(unionRects(furnBoxes))
                 let anchor = CGPoint(x: gb.midX, y: gb.minY + 0.48 * gb.height)
-                sceneHints.reasonSubject = "Không gian góc phòng & nội thất"
+                sceneHints.reasonSubject = "Interior & Room Space"
                 let synthHero = NeuralSubjectCandidate(
                     boundingBox: gb, category: .foregroundObject, confidence: 0.80,
-                    label: "Góc nội thất", prominenceScore: 0.78, trackingPoint: anchor
+                    label: "Interior Corner", prominenceScore: 0.78, trackingPoint: anchor
                 )
                 return IntelligentSubjectPlan(
                     hero: synthHero, subjectKind: .object, protectedBounds: [gb],
@@ -2030,10 +2030,10 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                 gb = CGRect(x: 0.20, y: 0.20, width: 0.60, height: 0.60)
                 anchor = CGPoint(x: 0.50, y: 0.48)
             }
-            sceneHints.reasonSubject = "Ngõ phố có đường dẫn" + (sceneHints.focalAccent != nil ? " & điểm nhấn màu" : "")
+            sceneHints.reasonSubject = "Street with Leading Lines" + (sceneHints.focalAccent != nil ? " & Color Accent" : "")
             let synthHero = NeuralSubjectCandidate(
                 boundingBox: gb, category: .foregroundObject, confidence: 0.80,
-                label: "Đường dẫn & tiêu điểm", prominenceScore: 0.78, trackingPoint: anchor
+                label: "Leading Lines & Focus", prominenceScore: 0.78, trackingPoint: anchor
             )
             return IntelligentSubjectPlan(
                 hero: synthHero, subjectKind: .object, protectedBounds: [gb],
@@ -2066,10 +2066,10 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                 gb = CGRect(x: 0.16, y: 0.25, width: 0.68, height: 0.55)
                 anchor = CGPoint(x: 0.50, y: 0.50)
             }
-            sceneHints.reasonSubject = "Kiến trúc công trình & mái nhà"
+            sceneHints.reasonSubject = "Architecture & Roofline"
             let synthHero = NeuralSubjectCandidate(
                 boundingBox: gb, category: .foregroundObject, confidence: 0.80,
-                label: "Kiến trúc ngôi nhà", prominenceScore: 0.78, trackingPoint: anchor
+                label: "Architecture", prominenceScore: 0.78, trackingPoint: anchor
             )
             return IntelligentSubjectPlan(
                 hero: synthHero, subjectKind: .object, protectedBounds: [gb],
@@ -2085,10 +2085,10 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             let hy = sceneHints.estimatedHorizonY ?? 0.52
             let gb = CGRect(x: 0.12, y: max(0.10, hy - 0.18), width: 0.76, height: min(0.85, 0.42))
             let prot = CGRect(x: 0.25, y: max(0.12, hy - 0.14), width: 0.50, height: 0.28)
-            sceneHints.reasonSubject = "Cảnh rộng bầu trời & đường chân trời"
+            sceneHints.reasonSubject = "Wide Sky & Horizon"
             let synthHero = NeuralSubjectCandidate(
                 boundingBox: gb, category: .general, confidence: 0.78,
-                label: "Bầu trời & đường chân trời", prominenceScore: 0.72,
+                label: "Sky & Horizon", prominenceScore: 0.72,
                 trackingPoint: CGPoint(x: 0.50, y: hy)
             )
             return IntelligentSubjectPlan(
@@ -2119,10 +2119,10 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                 gb = CGRect(x: 0.28, y: 0.08, width: 0.68, height: 0.62)
                 anchor = CGPoint(x: 0.58, y: 0.38)
             }
-            sceneHints.reasonSubject = "Khung cảnh nhìn qua cửa/ban công"
+            sceneHints.reasonSubject = "Window / Balcony View"
             let synthHero = NeuralSubjectCandidate(
                 boundingBox: gb, category: .foregroundObject, confidence: 0.78,
-                label: "Khung nhìn qua cửa", prominenceScore: 0.75, trackingPoint: anchor
+                label: "Window View", prominenceScore: 0.75, trackingPoint: anchor
             )
             return IntelligentSubjectPlan(
                 hero: synthHero, subjectKind: .object, protectedBounds: [gb],
@@ -2136,7 +2136,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
         // Case H: Single clear YOLO object (food, vehicle, vase, etc.)
         if let topObj = validYolo.max(by: { heroSelectionScore($0) < heroSelectionScore($1) }) {
             let runnerUp = rankedObjects.dropFirst().first(where: { !isPeripheralClippedEquipment($0) })
-            sceneHints.reasonSubject = "Chủ thể \(topObj.label)"
+            sceneHints.reasonSubject = "\(topObj.label)"
             return IntelligentSubjectPlan(
                 hero: topObj, subjectKind: kind(topObj.category), protectedBounds: [],
                 incidentalBounds: incidentalSlivers, sceneHints: sceneHints,
@@ -2150,7 +2150,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
         if let topCluster = cleanClusters.first {
             let gb = sceneHints.trimBoxAwayFromClutter(topCluster.bounds)
             let isFoliage = (role == .foliageGarden)
-            let lbl = isFoliage ? "Tán cây & thiên nhiên" : "Chủ thể nổi bật"
+            let lbl = isFoliage ? "Foliage & Nature" : "Main Subject"
             sceneHints.reasonSubject = lbl
             let synthHero = NeuralSubjectCandidate(
                 boundingBox: gb, category: isFoliage ? .general : .foregroundObject, confidence: 0.74,
@@ -2166,9 +2166,9 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
         // Fallback Scenery
         let fallbackHero = NeuralSubjectCandidate(
             boundingBox: CGRect(x: 0.20, y: 0.20, width: 0.60, height: 0.60),
-            category: .general, confidence: 0.70, label: "Khung cảnh", prominenceScore: 0.20
+            category: .general, confidence: 0.70, label: "Scene", prominenceScore: 0.20
         )
-        sceneHints.reasonSubject = "Toàn cảnh"
+        sceneHints.reasonSubject = "Landscape"
         return IntelligentSubjectPlan(
             hero: fallbackHero, subjectKind: .scenery, protectedBounds: [],
             incidentalBounds: incidentalSlivers, sceneHints: sceneHints,
@@ -2313,7 +2313,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             let faceMinConf: Float = isLowLight ? 0.20 : 0.30
             for face in faces.results ?? [] where face.confidence >= faceMinConf {
                 guard var c = candidate(visionRect: face.boundingBox, category: .face,
-                                        confidence: face.confidence, label: "Khuôn mặt") else { continue }
+                                        confidence: face.confidence, label: "Face") else { continue }
                 c.faceBounds = [c.boundingBox]
                 let eyes = [face.landmarks?.leftEye, face.landmarks?.rightEye].compactMap { $0 }
                     .flatMap { $0.normalizedPoints }
@@ -2358,7 +2358,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                     $0.category == .human && $0.boundingBox.intersects(upright)
                 }
                 guard hasMatchingFace || hasYoloPerson || body.confidence >= bodyFallbackConf else { continue }
-                if let c = candidate(visionRect: body.boundingBox, category: .human, confidence: body.confidence, label: "Người") {
+                if let c = candidate(visionRect: body.boundingBox, category: .human, confidence: body.confidence, label: "Person") {
                     candidates.append(c)
                 }
             }
@@ -2368,7 +2368,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             for animal in animals.results ?? [] where animal.confidence >= animalMinConf {
                 let label = animal.labels.first?.identifier.lowercased() ?? ""
                 if let c = candidate(visionRect: animal.boundingBox, category: .animal, confidence: animal.confidence,
-                                     label: label.contains("cat") ? "Mèo" : (label.contains("dog") ? "Chó" : "Động vật")) {
+                                     label: label.contains("cat") ? "Cat" : (label.contains("dog") ? "Dog" : "Animal")) {
                     candidates.append(c)
                 }
             }
@@ -2395,7 +2395,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                     let isBottomOccluder = b.minY <= 0.04 && b.height <= 0.35 && b.width >= 0.50
                     guard !isSideOccluder && !isBottomOccluder else { continue }
                     let isObjectness = (index == 0)
-                    let label = (isObjectness && area <= 0.42) ? "Chủ thể tiền cảnh" : "Vùng nổi bật"
+                    let label = (isObjectness && area <= 0.42) ? "Foreground Subject" : "Prominent Region"
                     let baseAdjusted = (isObjectness && area <= 0.42) ? min(0.92, region.confidence * 1.05) : region.confidence * 0.82
                     let adjustedConfidence = hasExplicitDetectorCandidate ? min(0.68, baseAdjusted * 0.85) : baseAdjusted
                     if let c = candidate(visionRect: region.boundingBox, category: .foregroundObject,
@@ -2426,7 +2426,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                             interArea / max(0.0001, unionArea) > 0.48
                     }
                     guard !alreadyCovered else { continue }
-                    let label = cluster.area <= 0.42 ? "Chủ thể tiền cảnh" : "Vùng trọng tâm"
+                    let label = cluster.area <= 0.42 ? "Foreground Subject" : "Focal Region"
                     let rawConf = 0.30 * cluster.peakValue + 0.44 * cluster.dominance + 0.26 * cluster.meanDepth
                     let b = cluster.bounds
                     let touchesBorder = b.minX <= 0.025 || b.maxX >= 0.975 || b.minY <= 0.025 || b.maxY >= 0.975
@@ -2460,7 +2460,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
             let clusters = r.extractSynchronizedClusters(minPeak: 0.20, maxClusters: 4)
             if !clusters.isEmpty {
                 for (idx, cluster) in clusters.enumerated() {
-                    let label = cluster.area <= 0.42 ? "Chủ thể tiền cảnh" : (idx == 0 ? "Vùng trọng tâm" : "Vùng chi tiết")
+                    let label = cluster.area <= 0.42 ? "Foreground Subject" : (idx == 0 ? "Focal Region" : "Detail Region")
                     let conf = Float(min(0.92, max(0.38, 0.42 * cluster.peakValue + 0.35 * cluster.dominance + 0.23 * cluster.meanDepth)))
                     var c = NeuralSubjectCandidate(
                         boundingBox: cluster.bounds,
@@ -2485,7 +2485,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
                         boundingBox: box,
                         category: .foregroundObject,
                         confidence: Float(max(0.40, comVal)),
-                        label: "Vùng trọng tâm",
+                        label: "Focal Region",
                         prominenceScore: 0.22
                     )
                     c.trackingPoint = com
@@ -2608,7 +2608,7 @@ public final class NeuralSubjectIntelligenceEngine: @unchecked Sendable {
         guard union.width * union.height <= 0.95 else { return nil }
         let eyes = members.compactMap(\.eyePosition)
         var group = NeuralSubjectCandidate(boundingBox: union, category: .human,
-            confidence: members.map(\.confidence).min() ?? hero.confidence, label: "Nhóm \(members.count) người",
+            confidence: members.map(\.confidence).min() ?? hero.confidence, label: "Group of \(members.count)",
             prominenceScore: HeroSubjectPolicy.score(bounds: union, kind: .group,
                 confidence: Double(members.map(\.confidence).min() ?? hero.confidence),
                 evidence: raster?.evidence(in: union), hasFace: !eyes.isEmpty))

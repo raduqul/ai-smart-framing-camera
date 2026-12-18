@@ -23,19 +23,19 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>AlignAI Studio cần quyền truy cập Camera để phân tích bố cục thị giác Neural Engine và quay video chất lượng cao.</string>
+	<string>Align Studio needs Camera access for Neural Engine AI framing and high-quality video recording.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>AlignAI Studio cần quyền truy cập Micro để ghi âm thanh khi quay video.</string>
+	<string>Align Studio needs Microphone access to record audio with video.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>AlignAI Studio cần quyền truy cập Thư viện ảnh để hiển thị ảnh gần nhất trong album và quản lý ảnh/video đã chụp.</string>
+	<string>Align Studio needs Photo Library access to show recent shots and manage captured photos and videos.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>AlignAI Studio cần quyền lưu ảnh và video màu sắc AI vào Thư viện của bạn.</string>
+	<string>Align Studio needs permission to save photos and videos to your Photo Library.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>AlignAI Studio cần quyền truy cập Danh bạ để lưu số điện thoại, email và địa chỉ nhận diện từ ảnh vào danh bạ của bạn.</string>
+	<string>Align Studio needs Contacts access to save phone numbers, emails, and addresses detected in photos.</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>AlignAI Studio cần quyền thêm sự kiện vào Lịch để lưu lịch hẹn nhận diện từ ảnh (tương thích iOS 16).</string>
+	<string>Align Studio needs Calendar access to save events detected in photos.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
-	<string>AlignAI Studio cần quyền thêm sự kiện vào Lịch để lưu lịch hẹn nhận diện từ ảnh.</string>
+	<string>Align Studio needs Calendar access to save events detected in photos.</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tel</string>

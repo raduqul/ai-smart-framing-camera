@@ -68,9 +68,9 @@ public enum AIComposeV2CloudPrompts {
            - Shot 1 (`editorialPrimary`): Single strongest magazine-grade shot (boldly crop to 1.5x–4.0x whenever distant subject or cluttered borders improve cleanly!).
            - Shot 2 (`focalCounterpart`): Contrasting focal length (if Shot 1 is wide <=1.4x and subject is unclipped, design a tight telephoto 1.8x–3.5x isolation; if Shot 1 is tight >=1.7x, design a clean wide 1.0x–1.3x environmental storytelling frame).
            - Shot 3 (`creativeGeometry`): Distinct geometric composition family (e.g., Golden Spiral, Converging Lines, Frame-in-Frame, Symmetry, Circle, or Diagonal).
-        4. `style_tag_vi`: ultra-short 2–3 word Vietnamese chip label (e.g. "Bán thân 50mm", "Toàn cảnh 24mm", "Tele 77mm", "Xoắn ốc 35mm", "Đối xứng 24mm").
-        5. `note_vi`: calm, authentic Vietnamese photography insight (4–8 words MAX). STRICTLY FORBIDDEN: robotic directional text like "dịch máy sang trái/phải", "nâng máy lên", "hạ máy xuống" (our 3D optical aim reticle handles 2D aiming smoothly!). Explain WHY the shot works, e.g.:
-           "Khung 50mm gọn nền, nổi rõ chủ thể" | "Chừa khoảng thở theo hướng nhìn" | "Tận dụng đường dẫn chiều sâu" | "Ánh sáng xiên đẹp, tách gọn chủ thể" | "Mở rộng trái lấy trọn chủ thể".
+        4. `style_tag_vi`: ultra-short 2–3 word English chip label (e.g. "Waist-Up 50mm", "Wide 24mm", "Tele 77mm", "Spiral 35mm", "Symmetry 24mm").
+        5. `note_vi`: calm, authentic English photography insight (4–8 words MAX). STRICTLY FORBIDDEN: robotic directional text like "pan left/right", "tilt up/down" (our 3D optical aim reticle handles 2D aiming smoothly!). Explain WHY the shot works, e.g.:
+           "Clean 50mm framing isolates the subject" | "Leaves breathing room for gaze" | "Uses leading lines for depth" | "Nice side light separates subject" | "Widen left to include full subject".
 
         Return STRICT JSON ONLY (zero markdown fences, zero prose outside JSON):
         {

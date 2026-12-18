@@ -276,13 +276,13 @@ public enum LiquidGlassFallbackReason: String, Sendable, Equatable {
 
     public var displayTextVN: String {
         switch self {
-        case .none: return "Đang chạy quang học thật"
-        case .userDisabled: return "Người dùng tắt trong Cài đặt"
-        case .reduceTransparency: return "Trợ năng: Giảm trong suốt"
-        case .lowPowerMode: return "Chế độ Nguồn điện thấp"
-        case .thermalSerious: return "Nhiệt độ máy cao (Serious)"
-        case .thermalCritical: return "Nhiệt độ máy quá cao (Critical)"
-        case .metalUnavailable: return "Metal pipeline không sẵn sàng"
+        case .none: return "Running native optics"
+        case .userDisabled: return "Disabled in Settings"
+        case .reduceTransparency: return "Accessibility: Reduce Transparency"
+        case .lowPowerMode: return "Low Power Mode"
+        case .thermalSerious: return "Thermal State: Serious"
+        case .thermalCritical: return "Thermal State: Critical"
+        case .metalUnavailable: return "Metal pipeline unavailable"
         }
     }
 }
@@ -404,9 +404,9 @@ public enum LiquidGlassRuntime {
         switch proc.thermalState {
         case .nominal: parts.append("Nhiệt: Nominal")
         case .fair: parts.append("Nhiệt: Fair")
-        case .serious: parts.append("Nhiệt: Serious (chế độ nhẹ)")
-        case .critical: parts.append("Nhiệt: Critical (tạm nghỉ)")
-        @unknown default: parts.append("Nhiệt: Khác")
+        case .serious: parts.append("Thermal: Serious (light mode)")
+        case .critical: parts.append("Thermal: Critical (paused)")
+        @unknown default: parts.append("Thermal: Other")
         }
         if proc.isLowPowerModeEnabled {
             parts.append("Nguồn thấp")
@@ -734,14 +734,14 @@ public final class LiquidGlassDiagnostics: @unchecked Sendable {
         if let url = currentLogURL, let txt = try? String(contentsOf: url, encoding: .utf8), !txt.isEmpty {
             return txt
         }
-        return "(Chưa có log phiên hiện tại — bật công tắc Ghi nhật ký chẩn đoán để bắt đầu ghi.)"
+        return "(No current session log — enable Lifecycle Logging to start recording.)"
     }
 
     public func loadPreviousSessionLog() -> String {
         if let url = previousLogURL, let txt = try? String(contentsOf: url, encoding: .utf8), !txt.isEmpty {
             return txt
         }
-        return "(Không có log từ phiên trước.)"
+        return "(No log from previous session.)"
     }
 
     public func exportCombinedReportText() -> String {

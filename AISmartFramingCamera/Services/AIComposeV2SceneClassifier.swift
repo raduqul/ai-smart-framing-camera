@@ -333,7 +333,7 @@ public enum AIComposeV2SceneClassifier {
             rect: rect,
             visualAnchor: focal,
             rawLabel: "scene",
-            displayNameVietnamese: "Khung cảnh",
+            displayNameVietnamese: "Scene",
             confidence: 0.58
         )
     }
@@ -425,19 +425,19 @@ public enum AIComposeV2SceneClassifier {
         let tokens = ["food", "dish", "cake", "pizza", "bowl", "plate", "cup", "mug", "coffee",
                       "glass", "drink", "meal", "burger", "noodle", "sushi", "dessert", "fruit", "bread"]
         return tokens.contains(where: { rawLabel.contains($0) }) ||
-               vnLabel == "món ăn" || vnLabel == "ly nước"
+               vnLabel == "food" || vnLabel == "drink"
     }
 
     private static func isArchitectureLabel(rawLabel: String, vnLabel: String) -> Bool {
         let tokens = ["building", "tower", "house", "bridge", "arch", "temple", "church", "facade", "stair", "corridor"]
-        return tokens.contains(where: { rawLabel.contains($0) }) || vnLabel == "kiến trúc"
+        return tokens.contains(where: { rawLabel.contains($0) }) || vnLabel == "architecture"
     }
 
     private static func isProductOrStillLife(rawLabel: String, vnLabel: String) -> Bool {
         let tokens = ["bottle", "phone", "laptop", "camera", "watch", "bag", "handbag", "shoe", "sneaker",
                       "book", "flower", "vase", "lamp", "chair", "clock", "hat", "perfume", "toy", "car", "motorcycle"]
         return tokens.contains(where: { rawLabel.contains($0) }) ||
-               vnLabel == "chai" || vnLabel == "túi" || vnLabel == "thiết bị" ||
-               vnLabel == "hoa lá" || vnLabel == "sách" || vnLabel == "phụ kiện" || vnLabel == "đồ vật"
+               vnLabel == "bottle" || vnLabel == "bag" || vnLabel == "device" ||
+               vnLabel == "plants" || vnLabel == "book" || vnLabel == "accessory" || vnLabel == "object"
     }
 }

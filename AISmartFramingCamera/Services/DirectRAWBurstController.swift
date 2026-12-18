@@ -37,15 +37,15 @@ public enum DirectRAWBurstError: LocalizedError {
         case .unsupportedOnActiveLens(let reason):
             return reason
         case .sessionNotReady:
-            return "Camera chưa sẵn sàng để thu Bayer RAW."
+            return "Camera is not ready for Bayer RAW capture."
         case .captureAlreadyInProgress:
-            return "Đang trong lượt chụp khác."
+            return "Another capture is already in progress."
         case .insufficientRawFrames(let count):
-            return "Không thu đủ khung hình Bayer RAW (\(count))."
+            return "Not enough Bayer RAW frames captured (\(count))."
         case .cancelled:
-            return "Đã hủy lượt chụp Direct RAW."
+            return "Direct RAW capture cancelled."
         case .timedOut:
-            return "Quá thời gian thu chuỗi Bayer RAW."
+            return "Bayer RAW burst timed out."
         case .captureFailed(let msg):
             return "Lỗi thu Bayer RAW: \(msg)"
         }
@@ -191,7 +191,7 @@ public final class DirectRAWBurstController: NSObject, @unchecked Sendable {
         do {
             try FileManager.default.createDirectory(at: burstDirectoryURL, withIntermediateDirectories: true)
         } catch {
-            finish(with: .failure(DirectRAWBurstError.captureFailed("Không thể tạo thư mục đệm tạm RAW")), cleanupTempDir: true)
+            finish(with: .failure(DirectRAWBurstError.captureFailed("Could not create temporary RAW buffer folder")), cleanupTempDir: true)
             return
         }
 
@@ -334,7 +334,7 @@ public final class DirectRAWBurstController: NSObject, @unchecked Sendable {
         timer.resume()
         self.watchdogTimer = timer
 
-        progressHandler?(0.04, "Đang thu \(shots.count) khung Bayer RAW...")
+        progressHandler?(0.04, "Capturing \(shots.count) Bayer RAW frames...")
         fireNextChunkOnSessionQueue()
     }
 
@@ -587,7 +587,7 @@ extension DirectRAWBurstController: AVCapturePhotoCaptureDelegate {
 
                 let totalPlanned = max(1, self.plannedShots.count)
                 let frac = 0.04 + 0.14 * Float(self.collectedFrames.count) / Float(totalPlanned)
-                self.progressHandler?(min(0.18, frac), "Đã thu RAW \(self.collectedFrames.count)/\(totalPlanned)...")
+                self.progressHandler?(min(0.18, frac), "Captured RAW \(self.collectedFrames.count)/\(totalPlanned)...")
             }
         }
     }

@@ -98,10 +98,10 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
 
         public var errorDescription: String? {
             switch self {
-            case .missingVideoTrack: return "Không tìm thấy track hình ảnh trong video gốc"
-            case .cannotCreateReaderWriter(let detail): return "Không khởi tạo được bộ ghi chất lượng cao: \(detail)"
-            case .writerFailed(let detail): return "Xuất video thất bại: \(detail)"
-            case .cancelled: return "Đã hủy xuất video"
+            case .missingVideoTrack: return "No video track found in source video"
+            case .cannotCreateReaderWriter(let detail): return "Could not initialize exporter: \(detail)"
+            case .writerFailed(let detail): return "Video export failed: \(detail)"
+            case .cancelled: return "Video export cancelled"
             }
         }
     }
@@ -385,7 +385,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
         let videoOutput = AVAssetReaderTrackOutput(track: videoTrack, outputSettings: readerVideoSettings)
         videoOutput.alwaysCopiesSampleData = false
         guard reader.canAdd(videoOutput) else {
-            throw ExportError.cannotCreateReaderWriter("Không thể thêm AVAssetReaderTrackOutput video")
+            throw ExportError.cannotCreateReaderWriter("Could not add video reader output")
         }
         reader.add(videoOutput)
 
@@ -427,7 +427,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: videoSettings)
         videoInput.expectsMediaDataInRealTime = false
         guard writer.canAdd(videoInput) else {
-            throw ExportError.cannotCreateReaderWriter("Thiết bị từ chối cấu hình AVAssetWriterInput")
+            throw ExportError.cannotCreateReaderWriter("Device rejected video writer configuration")
         }
         writer.add(videoInput)
         writer.shouldOptimizeForNetworkUse = true
@@ -444,11 +444,11 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
         )
 
         guard reader.startReading() else {
-            throw ExportError.writerFailed(reader.error?.localizedDescription ?? "Không đọc được file video")
+            throw ExportError.writerFailed(reader.error?.localizedDescription ?? "Could not read video file")
         }
         guard writer.startWriting() else {
             reader.cancelReading()
-            throw ExportError.writerFailed(writer.error?.localizedDescription ?? "Không khởi tạo được tiến trình ghi")
+            throw ExportError.writerFailed(writer.error?.localizedDescription ?? "Could not start video writer")
         }
         writer.startSession(atSourceTime: .zero)
 
@@ -517,7 +517,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
                                 }
                                 guard let pool = box.adaptor.pixelBufferPool else {
                                     box.recordErrorIfNeeded(
-                                        box.writer.error ?? ExportError.writerFailed("Không khởi tạo được pixelBufferPool xuất video")
+                                        box.writer.error ?? ExportError.writerFailed("Could not allocate export pixel buffer pool")
                                     )
                                     box.videoFinished = true
                                     box.videoInput.markAsFinished()
@@ -530,7 +530,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
                                 let status = CVPixelBufferPoolCreatePixelBuffer(nil, pool, &dstPixelBuffer)
                                 guard status == kCVReturnSuccess, let outBuffer = dstPixelBuffer else {
                                     box.recordErrorIfNeeded(
-                                        box.writer.error ?? ExportError.writerFailed("Không cấp phát được pixel buffer (status=\(status))")
+                                        box.writer.error ?? ExportError.writerFailed("Could not allocate pixel buffer (status=\(status))")
                                     )
                                     box.videoFinished = true
                                     box.videoInput.markAsFinished()
@@ -561,7 +561,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
 
                                 if !box.adaptor.append(outBuffer, withPresentationTime: pts) {
                                     box.recordErrorIfNeeded(
-                                        box.writer.error ?? ExportError.writerFailed("Không ghi được frame video")
+                                        box.writer.error ?? ExportError.writerFailed("Failed to write video frame")
                                     )
                                     box.videoFinished = true
                                     box.videoInput.markAsFinished()
@@ -606,7 +606,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
                                 }
                                 if !aIn.append(audioSample) {
                                     box.recordErrorIfNeeded(
-                                        box.writer.error ?? ExportError.writerFailed("Không ghi được mẫu âm thanh")
+                                        box.writer.error ?? ExportError.writerFailed("Failed to write audio sample")
                                     )
                                     box.audioFinished = true
                                     aIn.markAsFinished()
@@ -638,7 +638,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
                     if box.reader.status == .failed {
                         box.writer.cancelWriting()
                         try? FileManager.default.removeItem(at: outputURL)
-                        continuation.resume(throwing: ExportError.writerFailed(box.reader.error?.localizedDescription ?? "Lỗi đọc video"))
+                        continuation.resume(throwing: ExportError.writerFailed(box.reader.error?.localizedDescription ?? "Video read error"))
                         return
                     }
 
@@ -648,7 +648,7 @@ public final class HighFidelityVideoExporter: @unchecked Sendable {
                             continuation.resume()
                         } else {
                             try? FileManager.default.removeItem(at: outputURL)
-                            continuation.resume(throwing: ExportError.writerFailed(box.writer.error?.localizedDescription ?? "Lỗi hoàn tất file video"))
+                            continuation.resume(throwing: ExportError.writerFailed(box.writer.error?.localizedDescription ?? "Failed to finalize video file"))
                         }
                     }
                 }

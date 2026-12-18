@@ -87,16 +87,16 @@ enum LocalCompositionIntent: String, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .portrait: return "Chân dung"
-        case .environmentalPortrait: return "Người trong cảnh"
-        case .group: return "Giữ cả nhóm"
-        case .landscape: return "Toàn cảnh"
-        case .architecture: return "Kiến trúc"
-        case .closeUp: return "Hoa lá · Chi tiết"
-        case .food: return "Món ăn"
-        case .animal: return "Thú cưng"
-        case .object: return "Chủ thể nổi bật"
-        case .street: return "Câu chuyện đường phố"
+        case .portrait: return "Portrait"
+        case .environmentalPortrait: return "Environmental Portrait"
+        case .group: return "Keep Full Group"
+        case .landscape: return "Landscape"
+        case .architecture: return "Architecture"
+        case .closeUp: return "Close-Up & Details"
+        case .food: return "Food"
+        case .animal: return "Pet"
+        case .object: return "Main Subject"
+        case .street: return "Street Story"
         }
     }
 
@@ -2155,29 +2155,29 @@ enum CompositionPlanner {
         let dy = Double(aimPoint.y) - 0.5
         if abs(dx) >= 0.04 || abs(dy) >= 0.04 {
             var dirs: [String] = []
-            if dx <= -0.04 { dirs.append("trái") } else if dx >= 0.04 { dirs.append("phải") }
-            if dy <= -0.04 { dirs.append("lên") } else if dy >= 0.04 { dirs.append("xuống") }
+            if dx <= -0.04 { dirs.append("left") } else if dx >= 0.04 { dirs.append("right") }
+            if dy <= -0.04 { dirs.append("up") } else if dy >= 0.04 { dirs.append("down") }
             if !dirs.isEmpty { parts.append("Lia khung \(dirs.joined(separator: "-"))") }
         }
         var avoids: [String] = []
-        if sceneHints.avoid.left > 0.25 && vx0 > 0.04 { avoids.append("vật cản rìa trái") }
-        if sceneHints.avoid.right > 0.25 && vx1 < 0.96 { avoids.append("tường/cột rìa phải") }
-        if sceneHints.avoid.top > 0.25 && vy0 > 0.04 { avoids.append("dây/tường trống trên") }
-        if sceneHints.avoid.bottom > 0.25 && vy1 < 0.96 { avoids.append("sàn/mái dưới") }
-        if !avoids.isEmpty { parts.append("bỏ " + avoids.joined(separator: ", ")) }
+        if sceneHints.avoid.left > 0.25 && vx0 > 0.04 { avoids.append("left edge clutter") }
+        if sceneHints.avoid.right > 0.25 && vx1 < 0.96 { avoids.append("right edge clutter") }
+        if sceneHints.avoid.top > 0.25 && vy0 > 0.04 { avoids.append("top clutter") }
+        if sceneHints.avoid.bottom > 0.25 && vy1 < 0.96 { avoids.append("bottom clutter") }
+        if !avoids.isEmpty { parts.append("trim " + avoids.joined(separator: ", ")) }
         if sceneHints.role == .architecture && sceneHints.archRoofTopY != nil {
-            parts.append("giữ trọn mái & khoảng trời")
+            parts.append("keep roof & sky")
         } else if sceneHints.role == .streetLeading && sceneHints.refinedVanishingPoint != nil {
-            parts.append("căn đường tụ 1/3")
+            parts.append("align vanishing point 1/3")
         } else if sceneHints.role == .landscapeSky {
-            parts.append("cân đường chân trời 1/3")
+            parts.append("align horizon 1/3")
         }
         if zoomRatio > 1.05 {
             parts.append(String(format: "zoom %.2fx", zoomRatio))
         } else {
-            parts.append("giữ góc 1.0x")
+            parts.append("keep 1.0x wide")
         }
-        return parts.isEmpty ? "Tối ưu khung hình theo ngữ cảnh" : parts.joined(separator: " · ")
+        return parts.isEmpty ? "Scene-optimized framing" : parts.joined(separator: " · ")
     }
 
     static func proposals(subjects: [CompositionSubject], intents: [LocalCompositionIntent],
@@ -3005,22 +3005,22 @@ enum CompositionPlanner {
                                     cleanEdges: Double, context: Double) -> String {
         let purpose: String
         switch intent {
-        case .portrait: purpose = "Ưu tiên người và khoảng đầu."
-        case .environmentalPortrait: purpose = "Giữ người cùng bối cảnh để ảnh có câu chuyện."
-        case .group: purpose = "Giữ các khuôn mặt và phần người đang nhìn thấy trong khung."
-        case .landscape: purpose = "Giữ các vùng nổi bật và không gian của cảnh."
-        case .architecture: purpose = "Cân bằng công trình với khoảng trống xung quanh."
-        case .closeUp: purpose = "Làm rõ chi tiết, giữ trọn vùng hoa lá được nhận diện."
-        case .food: purpose = "Nhấn vào món ăn và giữ mép chủ thể."
-        case .animal: purpose = "Giữ dáng và khoảng trống quanh thú cưng."
-        case .object: purpose = "Làm rõ chủ thể và giữ đường viền trong khung."
-        case .street: purpose = "Giữ người, hoạt động và bối cảnh đường phố."
+        case .portrait: purpose = "Prioritizes subject and headroom."
+        case .environmentalPortrait: purpose = "Keeps subject with environment for story."
+        case .group: purpose = "Keeps all visible faces and people in frame."
+        case .landscape: purpose = "Preserves key landmarks and open space."
+        case .architecture: purpose = "Balances architecture with surrounding space."
+        case .closeUp: purpose = "Highlights fine detail cleanly in frame."
+        case .food: purpose = "Focuses on the dish without clipping edges."
+        case .animal: purpose = "Preserves pet posture and breathing room."
+        case .object: purpose = "Isolates subject with clean margins."
+        case .street: purpose = "Captures people, motion, and street context."
         }
         if abs(gaze) > 0.12 && (intent == .portrait || intent == .environmentalPortrait) {
-            return purpose + " Chừa khoảng trống theo hướng quay đầu."
+            return purpose + " Leaves space in gaze direction."
         }
-        if intent.preservesContext && context >= 0.85 { return purpose + " Phương án giữ phần lớn vùng thu hút chú ý." }
-        return purpose + (cleanEdges > 0.72 ? " Mép khung ít chi tiết gây phân tán." : " Kiểm tra chi tiết sát mép trước khi chụp.")
+        if intent.preservesContext && context >= 0.85 { return purpose + " Keeps the main area of interest intact." }
+        return purpose + (cleanEdges > 0.72 ? " Clean frame edges." : " Check edge details before shooting.")
     }
 
     static func project(_ rect: CGRect, from source: TrackingCalibration,

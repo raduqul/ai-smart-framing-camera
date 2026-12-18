@@ -114,104 +114,104 @@ public final class PhotoboothAssetManager: ObservableObject {
 
     private func setupBundledCatalog() {
         let coquetteItems: [(String, String, PhotoboothStickerAnchorZone)] = [
-            ("pb_kitty_clip", "Kẹp mèo nơ đỏ", .hairTemple),
-            ("pb_crown_silver", "Vương miện bạc", .headCrown),
-            ("pb_ribbon_pink", "Nơ lụa hồng", .hairTemple),
-            ("pb_ribbon_black", "Nơ nhung đen", .hairTemple),
-            ("pb_bunny_ears", "Tai thỏ bông", .headCrown),
-            ("pb_cat_ears", "Tai mèo cài đầu", .headCrown),
-            ("pb_tulip_bouquet", "Bó hoa Tulip", .shoulderBack),
-            ("pb_teddy_head", "Đầu gấu bông", .shoulderBack),
-            ("pb_bear_plush", "Gấu bông", .shoulderBack),
-            ("pb_speech_cute", "Bong bóng tim", .safeCorner),
-            ("pb_tape_washi", "Băng keo caro", .safeCorner),
-            ("pb_cherry_twin", "Cherry đôi", .cheekAccent),
-            ("pb_strawberry_cake", "Bánh dâu", .safeCorner),
-            ("pb_iced_latte", "Cà phê sữa đá", .safeCorner),
-            ("pb_daisy_flower", "Cúc họa mi", .hairTemple),
-            ("pb_pastel_cloud", "Mây pastel", .safeCorner),
-            ("pb_heart_gem", "Trái tim pha lê", .cheekAccent),
-            ("pb_angel_wings", "Cánh thiên thần", .shoulderBack),
+            ("pb_kitty_clip", "Red Bow Cat Clip", .hairTemple),
+            ("pb_crown_silver", "Silver Crown", .headCrown),
+            ("pb_ribbon_pink", "Pink Silk Bow", .hairTemple),
+            ("pb_ribbon_black", "Black Velvet Bow", .hairTemple),
+            ("pb_bunny_ears", "Plush Bunny Ears", .headCrown),
+            ("pb_cat_ears", "Cat Ears Headband", .headCrown),
+            ("pb_tulip_bouquet", "Tulip Bouquet", .shoulderBack),
+            ("pb_teddy_head", "Teddy Bear Head", .shoulderBack),
+            ("pb_bear_plush", "Teddy Bear", .shoulderBack),
+            ("pb_speech_cute", "Heart Speech Bubble", .safeCorner),
+            ("pb_tape_washi", "Gingham Washi Tape", .safeCorner),
+            ("pb_cherry_twin", "Twin Cherries", .cheekAccent),
+            ("pb_strawberry_cake", "Strawberry Cake", .safeCorner),
+            ("pb_iced_latte", "Iced Latte", .safeCorner),
+            ("pb_daisy_flower", "Daisy", .hairTemple),
+            ("pb_pastel_cloud", "Pastel Cloud", .safeCorner),
+            ("pb_heart_gem", "Crystal Heart", .cheekAccent),
+            ("pb_angel_wings", "Angel Wings", .shoulderBack),
         ]
         let y2kItems: [(String, String, PhotoboothStickerAnchorZone)] = [
-            ("pb_camera_mini", "Máy ảnh bạc", .safeCorner),
+            ("pb_camera_mini", "Silver Mini Cam", .safeCorner),
             ("pb_headphone_y2k", "Tai nghe Y2K", .headCrown),
-            ("pb_butterfly_silver", "Bướm bạc Holo", .hairTemple),
-            ("pb_heart_doodle", "Tim nét bút đôi", .cheekAccent),
-            ("pb_star_scribble", "Sao vẽ tay bạc", .safeCorner),
+            ("pb_butterfly_silver", "Holo Silver Butterfly", .hairTemple),
+            ("pb_heart_doodle", "Double Doodle Heart", .cheekAccent),
+            ("pb_star_scribble", "Silver Sketch Star", .safeCorner),
             ("pb_peace_hand", "Tay chữ V", .safeCorner),
-            ("pb_chrome_star", "Ngôi sao Chrome", .safeCorner),
-            ("pb_sparkle_trio", "Lấp lánh Y2K", .safeCorner),
+            ("pb_chrome_star", "Chrome Star", .safeCorner),
+            ("pb_sparkle_trio", "Y2K Sparkles", .safeCorner),
             ("pb_film_roll", "Cuộn phim 35mm", .safeCorner),
-            ("pb_clapperboard", "Bảng quay phim", .safeCorner),
-            ("pb_vinyl_record", "Đĩa than Retro", .safeCorner),
-            ("pb_disco_ball", "Quả cầu Disco", .safeCorner),
-            ("pb_vintage_stamp", "Tem bưu chính", .safeCorner),
-            ("pb_wax_seal", "Dấu sáp cổ điển", .safeCorner),
-            ("pb_kiss_mark", "Dấu son môi", .cheekAccent),
-            ("pb_retro_sunglasses", "Kính râm Oval", .eyeBridge),
-            ("pb_lucky_clover", "Cỏ 4 lá", .safeCorner),
+            ("pb_clapperboard", "Clapperboard", .safeCorner),
+            ("pb_vinyl_record", "Retro Vinyl", .safeCorner),
+            ("pb_disco_ball", "Disco Ball", .safeCorner),
+            ("pb_vintage_stamp", "Vintage Stamp", .safeCorner),
+            ("pb_wax_seal", "Wax Seal", .safeCorner),
+            ("pb_kiss_mark", "Lipstick Kiss", .cheekAccent),
+            ("pb_retro_sunglasses", "Oval Shades", .eyeBridge),
+            ("pb_lucky_clover", "Four-Leaf Clover", .safeCorner),
             ("pb_pixel_heart", "Tim Pixel 8-bit", .cheekAccent),
         ]
 
         let fluentCoquetteItems: [(String, String, PhotoboothStickerAnchorZone)] = [
-            ("pb_fluent_ribbon", "Nơ lụa 3D", .hairTemple),
-            ("pb_fluent_heart_ribbon", "Tim thắt nơ 3D", .cheekAccent),
-            ("pb_fluent_sparkling_heart", "Tim lấp lánh 3D", .cheekAccent),
-            ("pb_fluent_love_letter", "Thư tình 3D", .safeCorner),
+            ("pb_fluent_ribbon", "3D Silk Ribbon", .hairTemple),
+            ("pb_fluent_heart_ribbon", "3D Ribbon Heart", .cheekAccent),
+            ("pb_fluent_sparkling_heart", "3D Sparkling Heart", .cheekAccent),
+            ("pb_fluent_love_letter", "3D Love Letter", .safeCorner),
             ("pb_fluent_kiss_mark", "Dấu son 3D", .cheekAccent),
-            ("pb_fluent_magic_wand", "Đũa phép 3D", .safeCorner),
-            ("pb_fluent_butterfly", "Bướm 3D", .hairTemple),
-            ("pb_fluent_cherry_blossom", "Hoa anh đào 3D", .hairTemple),
+            ("pb_fluent_magic_wand", "3D Magic Wand", .safeCorner),
+            ("pb_fluent_butterfly", "3D Butterfly", .hairTemple),
+            ("pb_fluent_cherry_blossom", "3D Cherry Blossom", .hairTemple),
             ("pb_fluent_tulip", "Hoa Tulip 3D", .shoulderBack),
-            ("pb_fluent_clover", "Cỏ 4 lá 3D", .safeCorner),
-            ("pb_fluent_crescent_moon", "Trăng khuyết 3D", .safeCorner),
-            ("pb_fluent_wing", "Cánh trắng 3D", .shoulderBack),
-            ("pb_fluent_cat_face", "Mèo con 3D", .shoulderBack),
-            ("pb_fluent_rabbit_face", "Thỏ trắng 3D", .shoulderBack),
-            ("pb_fluent_teddy_bear", "Gấu bông 3D", .shoulderBack),
-            ("pb_fluent_cherries", "Cherry đôi 3D", .cheekAccent),
-            ("pb_fluent_shortcake", "Bánh dâu 3D", .safeCorner),
-            ("pb_fluent_heart_hands", "Tay thả tim 3D", .safeCorner),
+            ("pb_fluent_clover", "3D Lucky Clover", .safeCorner),
+            ("pb_fluent_crescent_moon", "3D Crescent Moon", .safeCorner),
+            ("pb_fluent_wing", "3D White Wing", .shoulderBack),
+            ("pb_fluent_cat_face", "3D Kitten", .shoulderBack),
+            ("pb_fluent_rabbit_face", "3D White Bunny", .shoulderBack),
+            ("pb_fluent_teddy_bear", "3D Teddy Bear", .shoulderBack),
+            ("pb_fluent_cherries", "3D Cherries", .cheekAccent),
+            ("pb_fluent_shortcake", "3D Shortcake", .safeCorner),
+            ("pb_fluent_heart_hands", "3D Heart Hands", .safeCorner),
             ("pb_fluent_finger_heart", "Bắn tim 3D", .safeCorner),
         ]
         let fluentY2KItems: [(String, String, PhotoboothStickerAnchorZone)] = [
-            ("pb_fluent_sparkles", "Sao lấp lánh 3D", .safeCorner),
-            ("pb_fluent_glowing_star", "Ngôi sao sáng 3D", .safeCorner),
-            ("pb_fluent_shooting_star", "Sao băng 3D", .safeCorner),
-            ("pb_fluent_crown", "Vương miện 3D", .headCrown),
-            ("pb_fluent_gem_stone", "Kim cương 3D", .safeCorner),
-            ("pb_fluent_sunglasses", "Kính mát 3D", .eyeBridge),
-            ("pb_fluent_glasses", "Kính mắt 3D", .eyeBridge),
+            ("pb_fluent_sparkles", "3D Sparkles", .safeCorner),
+            ("pb_fluent_glowing_star", "3D Glowing Star", .safeCorner),
+            ("pb_fluent_shooting_star", "3D Shooting Star", .safeCorner),
+            ("pb_fluent_crown", "3D Crown", .headCrown),
+            ("pb_fluent_gem_stone", "3D Gem", .safeCorner),
+            ("pb_fluent_sunglasses", "3D Sunglasses", .eyeBridge),
+            ("pb_fluent_glasses", "3D Glasses", .eyeBridge),
             ("pb_fluent_headphone", "Tai nghe 3D", .headCrown),
-            ("pb_fluent_mirror_ball", "Cầu gương 3D", .safeCorner),
-            ("pb_fluent_optical_disk", "Đĩa CD 3D", .safeCorner),
-            ("pb_fluent_camera_flash", "Máy ảnh Flash 3D", .safeCorner),
-            ("pb_fluent_film_frames", "Dải phim 3D", .safeCorner),
-            ("pb_fluent_clapper_board", "Bảng quay 3D", .safeCorner),
-            ("pb_fluent_tickets", "Vé xem phim 3D", .safeCorner),
+            ("pb_fluent_mirror_ball", "3D Mirror Ball", .safeCorner),
+            ("pb_fluent_optical_disk", "3D CD", .safeCorner),
+            ("pb_fluent_camera_flash", "3D Flash Camera", .safeCorner),
+            ("pb_fluent_film_frames", "3D Film Strip", .safeCorner),
+            ("pb_fluent_clapper_board", "3D Clapperboard", .safeCorner),
+            ("pb_fluent_tickets", "3D Movie Tickets", .safeCorner),
             ("pb_fluent_victory_hand", "Tay chữ V 3D", .safeCorner),
         ]
 
         let craftCoquetteItems: [(String, String, PhotoboothStickerAnchorZone)] = [
-            ("pb_craft_satin_bow", "Nơ lụa kem", .hairTemple),
-            ("pb_craft_pearl_heart", "Tim ngọc trai", .cheekAccent),
-            ("pb_craft_cherry_ribbon", "Cherry nơ hồng", .cheekAccent),
-            ("pb_craft_lace_crown", "Vương miện ngọc", .headCrown),
-            ("pb_craft_doodle_cat", "Mèo nét bút", .shoulderBack),
-            ("pb_craft_doodle_puppy", "Cún Maltese", .shoulderBack),
-            ("pb_craft_doodle_bear", "Gấu kem nơ", .shoulderBack),
-            ("pb_craft_bunny_ears", "Bờm tai thỏ", .headCrown),
-            ("pb_craft_daisy_bloom", "Hoa cúc trắng", .hairTemple),
-            ("pb_craft_blush_hearts", "Tim màu nước", .cheekAccent),
+            ("pb_craft_satin_bow", "Cream Satin Bow", .hairTemple),
+            ("pb_craft_pearl_heart", "Pearl Heart", .cheekAccent),
+            ("pb_craft_cherry_ribbon", "Pink Bow Cherry", .cheekAccent),
+            ("pb_craft_lace_crown", "Pearl Crown", .headCrown),
+            ("pb_craft_doodle_cat", "Doodle Cat", .shoulderBack),
+            ("pb_craft_doodle_puppy", "Maltese Puppy", .shoulderBack),
+            ("pb_craft_doodle_bear", "Cream Bow Bear", .shoulderBack),
+            ("pb_craft_bunny_ears", "Bunny Ears", .headCrown),
+            ("pb_craft_daisy_bloom", "White Daisy", .hairTemple),
+            ("pb_craft_blush_hearts", "Watercolor Hearts", .cheekAccent),
         ]
         let craftY2KItems: [(String, String, PhotoboothStickerAnchorZone)] = [
-            ("pb_craft_silver_digicam", "Máy ảnh Digicam", .safeCorner),
-            ("pb_craft_star_sunglasses", "Kính hồng Y2K", .eyeBridge),
-            ("pb_craft_chrome_butterfly", "Kẹp bướm bạc", .hairTemple),
-            ("pb_craft_vinyl_stars", "Cụm sao bạc", .safeCorner),
+            ("pb_craft_silver_digicam", "Silver Digicam", .safeCorner),
+            ("pb_craft_star_sunglasses", "Y2K Pink Shades", .eyeBridge),
+            ("pb_craft_chrome_butterfly", "Silver Butterfly Clip", .hairTemple),
+            ("pb_craft_vinyl_stars", "Silver Star Cluster", .safeCorner),
             ("pb_craft_film_roll", "Cuộn phim 35mm", .safeCorner),
-            ("pb_craft_cat_ears", "Bờm tai mèo đen", .headCrown),
+            ("pb_craft_cat_ears", "Black Cat Ears", .headCrown),
         ]
 
         var all: [PhotoboothStickerAsset] = []
@@ -240,64 +240,64 @@ public final class PhotoboothAssetManager: ObservableObject {
         // Toàn bộ 48 URL bên dưới đã kiểm chứng thực tế HTTP 200 PNG RGBA nền trong suốt
         let specs: [(String, String, PhotoboothOnlinePackCategory, PhotoboothStickerAnchorZone, String)] = [
             // Y2K & Cyber (8)
-            ("onl_cd", "Đĩa CD Y2K", .y2kCyber, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F4BF.png"),
-            ("onl_sunglasses_3d", "Kính Mát 3D", .y2kCyber, .eyeBridge, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sunglasses/3D/sunglasses_3d.png"),
-            ("onl_butterfly_3d", "Bướm 3D", .y2kCyber, .hairTemple, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Butterfly/3D/butterfly_3d.png"),
+            ("onl_cd", "Y2K CD", .y2kCyber, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F4BF.png"),
+            ("onl_sunglasses_3d", "3D Sunglasses", .y2kCyber, .eyeBridge, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sunglasses/3D/sunglasses_3d.png"),
+            ("onl_butterfly_3d", "3D Butterfly", .y2kCyber, .hairTemple, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Butterfly/3D/butterfly_3d.png"),
             ("onl_alien", "Pixel Alien", .y2kCyber, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F47E.png"),
-            ("onl_butterfly", "Bướm xanh", .y2kCyber, .hairTemple, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F98B.png"),
-            ("onl_mirror_ball", "Cầu gương", .y2kCyber, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1FAA9.png"),
+            ("onl_butterfly", "Blue Butterfly", .y2kCyber, .hairTemple, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F98B.png"),
+            ("onl_mirror_ball", "Mirror Ball", .y2kCyber, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1FAA9.png"),
             ("onl_lightning", "Tia chớp", .y2kCyber, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/26A1.png"),
-            ("onl_headphone", "Tai nghe", .y2kCyber, .headCrown, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F3A7.png"),
+            ("onl_headphone", "Headphones", .y2kCyber, .headCrown, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F3A7.png"),
 
             // Nơ & Pastel (8)
-            ("onl_ribbon_3d", "Nơ Hồng 3D", .bowsPastel, .hairTemple, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ribbon/3D/ribbon_3d.png"),
-            ("onl_crown_3d", "Vương Miện 3D", .bowsPastel, .headCrown, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Crown/3D/crown_3d.png"),
+            ("onl_ribbon_3d", "3D Pink Ribbon", .bowsPastel, .hairTemple, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ribbon/3D/ribbon_3d.png"),
+            ("onl_crown_3d", "3D Crown", .bowsPastel, .headCrown, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Crown/3D/crown_3d.png"),
             ("onl_kiss_3d", "Dấu Son 3D", .bowsPastel, .cheekAccent, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Kiss%20mark/3D/kiss_mark_3d.png"),
-            ("onl_hibiscus_3d", "Hoa Dâm Bụt 3D", .bowsPastel, .hairTemple, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hibiscus/3D/hibiscus_3d.png"),
+            ("onl_hibiscus_3d", "3D Hibiscus", .bowsPastel, .hairTemple, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hibiscus/3D/hibiscus_3d.png"),
             ("onl_pink_heart", "Tim hồng", .bowsPastel, .cheekAccent, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1FA77.png"),
             ("onl_tulip", "Hoa Tulip", .bowsPastel, .hairTemple, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F337.png"),
-            ("onl_swan", "Thiên nga", .bowsPastel, .shoulderBack, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F9A2.png"),
-            ("onl_blossom", "Hoa anh đào", .bowsPastel, .hairTemple, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F338.png"),
-            ("onl_ballet", "Giày Ballet", .bowsPastel, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1FA70.png"),
+            ("onl_swan", "Swan", .bowsPastel, .shoulderBack, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F9A2.png"),
+            ("onl_blossom", "Cherry Blossom", .bowsPastel, .hairTemple, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F338.png"),
+            ("onl_ballet", "Ballet Shoes", .bowsPastel, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1FA70.png"),
 
             // Phim & Rạp (7)
-            ("onl_cam_3d", "Máy ảnh 3D", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Camera%20with%20flash/3D/camera_with_flash_3d.png"),
-            ("onl_party_popper_3d", "Pháo Giấy 3D", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Party%20popper/3D/party_popper_3d.png"),
-            ("onl_film_frames", "Dải phim 35mm", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F39E.png"),
-            ("onl_clapper", "Bảng quay", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F3AC.png"),
-            ("onl_ticket", "Vé xem phim", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F39F.png"),
-            ("onl_cassette", "Băng VHS", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F4FC.png"),
-            ("onl_mic", "Mic thu âm", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F399.png"),
+            ("onl_cam_3d", "3D Camera", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Camera%20with%20flash/3D/camera_with_flash_3d.png"),
+            ("onl_party_popper_3d", "3D Party Popper", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Party%20popper/3D/party_popper_3d.png"),
+            ("onl_film_frames", "35mm Film Strip", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F39E.png"),
+            ("onl_clapper", "Clapperboard", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F3AC.png"),
+            ("onl_ticket", "Movie Ticket", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F39F.png"),
+            ("onl_cassette", "VHS Tape", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F4FC.png"),
+            ("onl_mic", "Studio Mic", .filmCinema, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F399.png"),
 
             // Cà phê & Bánh (8)
             ("onl_cherry_3d", "Cherry 3D", .cafeSweet, .cheekAccent, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cherries/3D/cherries_3d.png"),
-            ("onl_strawberry_3d", "Dâu Tây 3D", .cafeSweet, .cheekAccent, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Strawberry/3D/strawberry_3d.png"),
-            ("onl_croissant", "Bánh sừng bò", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F950.png"),
-            ("onl_matcha", "Trà Matcha", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F375.png"),
-            ("onl_strawberry", "Dâu tây", .cafeSweet, .cheekAccent, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F353.png"),
-            ("onl_shortcake", "Bánh kem dâu", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F370.png"),
-            ("onl_boba", "Trà sữa trân châu", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F9CB.png"),
-            ("onl_cherry", "Quả Cherry", .cafeSweet, .cheekAccent, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F352.png"),
+            ("onl_strawberry_3d", "3D Strawberry", .cafeSweet, .cheekAccent, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Strawberry/3D/strawberry_3d.png"),
+            ("onl_croissant", "Croissant", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F950.png"),
+            ("onl_matcha", "Matcha Tea", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F375.png"),
+            ("onl_strawberry", "Strawberry", .cafeSweet, .cheekAccent, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F353.png"),
+            ("onl_shortcake", "Strawberry Shortcake", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F370.png"),
+            ("onl_boba", "Boba Tea", .cafeSweet, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F9CB.png"),
+            ("onl_cherry", "Cherry", .cafeSweet, .cheekAccent, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F352.png"),
 
             // Lấp lánh (9)
-            ("onl_sparkles_3d", "Lấp lánh 3D", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sparkles/3D/sparkles_3d.png"),
-            ("onl_star_3d", "Sao Sáng 3D", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Glowing%20star/3D/glowing_star_3d.png"),
-            ("onl_heart_ribbon_3d", "Tim Nơ 3D", .sparkleMagic, .cheekAccent, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Heart%20with%20ribbon/3D/heart_with_ribbon_3d.png"),
-            ("onl_clover_3d", "Cỏ 4 Lá 3D", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Four%20leaf%20clover/3D/four_leaf_clover_3d.png"),
-            ("onl_moon", "Trăng lưỡi liềm", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F319.png"),
+            ("onl_sparkles_3d", "3D Sparkles", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sparkles/3D/sparkles_3d.png"),
+            ("onl_star_3d", "3D Star", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Glowing%20star/3D/glowing_star_3d.png"),
+            ("onl_heart_ribbon_3d", "3D Ribbon Heart", .sparkleMagic, .cheekAccent, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Heart%20with%20ribbon/3D/heart_with_ribbon_3d.png"),
+            ("onl_clover_3d", "3D Clover", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Four%20leaf%20clover/3D/four_leaf_clover_3d.png"),
+            ("onl_moon", "Crescent Moon", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F319.png"),
             ("onl_dizzy", "Sao chổi", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F4AB.png"),
-            ("onl_rainbow", "Cầu vồng", .sparkleMagic, .headCrown, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F308.png"),
-            ("onl_gem", "Kim cương", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F48E.png"),
-            ("onl_sun", "Mặt trời nhỏ", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/2600.png"),
+            ("onl_rainbow", "Rainbow", .sparkleMagic, .headCrown, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F308.png"),
+            ("onl_gem", "Diamond", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F48E.png"),
+            ("onl_sun", "Little Sun", .sparkleMagic, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/2600.png"),
 
             // Mèo & Du lịch (7)
-            ("onl_cat_3d", "Mèo con 3D", .petsTravel, .shoulderBack, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cat%20face/3D/cat_face_3d.png"),
-            ("onl_teddy_3d", "Gấu Bông 3D", .petsTravel, .shoulderBack, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Teddy%20bear/3D/teddy_bear_3d.png"),
-            ("onl_bunny", "Thỏ xinh", .petsTravel, .shoulderBack, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F430.png"),
+            ("onl_cat_3d", "3D Kitten", .petsTravel, .shoulderBack, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cat%20face/3D/cat_face_3d.png"),
+            ("onl_teddy_3d", "3D Teddy Bear", .petsTravel, .shoulderBack, "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Teddy%20bear/3D/teddy_bear_3d.png"),
+            ("onl_bunny", "Cute Bunny", .petsTravel, .shoulderBack, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F430.png"),
             ("onl_bear", "Gấu Teddy", .petsTravel, .shoulderBack, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F9F8.png"),
-            ("onl_paw", "Dấu chân mèo", .petsTravel, .cheekAccent, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F43E.png"),
-            ("onl_plane", "Máy bay giấy", .petsTravel, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/2708.png"),
-            ("onl_palm", "Cây dừa biển", .petsTravel, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F334.png"),
+            ("onl_paw", "Paw Print", .petsTravel, .cheekAccent, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F43E.png"),
+            ("onl_plane", "Paper Plane", .petsTravel, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/2708.png"),
+            ("onl_palm", "Palm Tree", .petsTravel, .safeCorner, "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.1.0/color/618x618/1F334.png"),
         ]
 
         self.onlineStickers = specs.map { id, title, pack, zone, url in
@@ -560,8 +560,8 @@ public final class PhotoboothAssetManager: ObservableObject {
             }
         }
         lastStatusMessage = count > 0
-            ? "Đã tải \(count)/\(targets.count) sticker gói \(pack.rawValue)"
-            : "Không tải được gói \(pack.rawValue). Kiểm tra kết nối mạng."
+            ? "Downloaded \(count)/\(targets.count) stickers in \(pack.rawValue)"
+            : "Could not download \(pack.rawValue). Check your connection."
         return count
     }
 
@@ -576,14 +576,14 @@ public final class PhotoboothAssetManager: ObservableObject {
 
     // MARK: - 4. On-Device Vision Subject Cutout -> Die-Cut Booth Sticker
 
-    public func createCutoutStickerFromPhoto(_ cgImage: CGImage, title: String = "Tự tách nền") async -> PhotoboothStickerAsset? {
+    public func createCutoutStickerFromPhoto(_ cgImage: CGImage, title: String = "Cutout") async -> PhotoboothStickerAsset? {
         let ctx = ciContext
         let cutResult: UIImage? = await Task.detached(priority: .userInitiated) { () -> UIImage? in
             Self.cutoutForegroundAndAddDieCutOutline(cgImage: cgImage, ciContext: ctx)
         }.value
 
         guard let finalImg = cutResult, let pngData = finalImg.pngData() else {
-            lastStatusMessage = "Không tìm thấy chủ thể rõ nét để tách nền trên ảnh này."
+            lastStatusMessage = "No clear subject found to cut out in this photo."
             return nil
         }
 
@@ -602,7 +602,7 @@ public final class PhotoboothAssetManager: ObservableObject {
         )
         customStickers.insert(asset, at: 0)
         persistUserAssets()
-        lastStatusMessage = "Đã tách nền thành công thành sticker viền trắng!"
+        lastStatusMessage = "Created cutout sticker!"
         return asset
     }
 
@@ -667,7 +667,7 @@ public final class PhotoboothAssetManager: ObservableObject {
         }
 
         guard let stickerImg = finalStickerUI, let pngData = stickerImg.pngData() else {
-            lastStatusMessage = "Không thể tạo sticker lúc này."
+            lastStatusMessage = "Could not create sticker right now."
             return (nil, backendLabel)
         }
 
@@ -688,7 +688,7 @@ public final class PhotoboothAssetManager: ObservableObject {
         )
         customStickers.insert(asset, at: 0)
         persistUserAssets()
-        lastStatusMessage = "Đã tạo sticker '\(shortTitle)' qua \(backendLabel)!"
+        lastStatusMessage = "Created sticker '\(shortTitle)' via \(backendLabel)!"
         return (asset, backendLabel)
     }
 
@@ -737,7 +737,7 @@ public final class PhotoboothAssetManager: ObservableObject {
 
         guard let finalImg = resultImg,
               let data = finalImg.jpegData(compressionQuality: 0.90) else {
-            lastStatusMessage = "Không thể tạo nền khung AI."
+            lastStatusMessage = "Could not generate AI frame background."
             return (nil, backendLabel)
         }
 
@@ -747,7 +747,7 @@ public final class PhotoboothAssetManager: ObservableObject {
         storeCachedUIImage(finalImg, forKey: "frame_\(filename)")
         customAIFrameFilenames.insert(filename, at: 0)
         persistUserAssets()
-        lastStatusMessage = "Đã tạo nền khung '\(effectiveTitle)' qua \(backendLabel)!"
+        lastStatusMessage = "Generated background '\(effectiveTitle)' via \(backendLabel)!"
         return (filename, backendLabel)
     }
 
@@ -786,7 +786,7 @@ public final class PhotoboothAssetManager: ObservableObject {
                        let http = resp as? HTTPURLResponse {
                         if http.statusCode == 200,
                            let outCG = Self.decodeBase64ImageFromInteractionsJSON(data) {
-                            lastStatusMessage = "Đã xử lý chân dung '\(style.displayName)' qua Gemini Photo."
+                            lastStatusMessage = "Styled portrait '\(style.displayName)' via Gemini."
                             return (outCG, nil)
                         }
                         cloudFailureReason = Self.extractAPIErrorMessage(from: data) ?? "HTTP \(http.statusCode)"
@@ -803,17 +803,17 @@ public final class PhotoboothAssetManager: ObservableObject {
 
         if let styled = localCG {
             if !isOnline {
-                lastStatusMessage = "Đang áp bộ lọc trên máy (\(style.displayName)) do không có mạng."
+                lastStatusMessage = "Applying on-device style (\(style.displayName)) — offline."
             } else if activeGoogleGeminiKey() == nil {
-                lastStatusMessage = "Đang áp bộ lọc Studio trên máy (\(style.displayName))."
+                lastStatusMessage = "Applying on-device Studio style (\(style.displayName))."
             } else if let reason = cloudFailureReason {
-                lastStatusMessage = "Cloud tạm lỗi (\(reason)), đã chuyển sang bộ lọc trên máy (\(style.displayName))."
+                lastStatusMessage = "Cloud error (\(reason)), fell back to on-device style (\(style.displayName))."
             } else {
-                lastStatusMessage = "Cloud tạm gián đoạn, đã chuyển sang bộ lọc trên máy (\(style.displayName))."
+                lastStatusMessage = "Cloud unavailable, fell back to on-device style (\(style.displayName))."
             }
             return (styled, nil)
         }
-        return (nil, "Không thể áp phong cách chân dung lúc này.")
+        return (nil, "Could not apply portrait style right now.")
     }
 
     /// Bộ lọc chân dung nghệ thuật chạy hoàn toàn trên máy bằng CoreImage (không phụ thuộc mạng hay API key).

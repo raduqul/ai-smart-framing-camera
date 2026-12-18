@@ -174,10 +174,10 @@ public final class DirectRAWConfigStore: ObservableObject {
         if target.isBuiltIn || target.id.hasPrefix("builtin.") {
             target.id = "custom.\(UUID().uuidString.lowercased())"
             target.isBuiltIn = false
-            if !target.name.contains("Tùy chỉnh") {
-                target.name = String("\(target.name) (Tùy chỉnh)".prefix(64))
+            if !target.name.contains("Custom") {
+                target.name = String("\(target.name) (Custom)".prefix(64))
             }
-            target.author = "Người dùng"
+            target.author = "User"
         }
 
         let fileURL = xmlFileURL(forID: target.id)
@@ -201,7 +201,7 @@ public final class DirectRAWConfigStore: ObservableObject {
         copy.id = "custom.\(UUID().uuidString.lowercased())"
         copy.isBuiltIn = false
         let baseName = newName?.trimmingCharacters(in: .whitespacesAndNewlines)
-        copy.name = (baseName?.isEmpty == false) ? baseName! : "\(source.name) (Bản sao)"
+        copy.name = (baseName?.isEmpty == false) ? baseName! : "\(source.name) (Copy)"
         return saveEditedConfig(copy)
     }
 
@@ -219,7 +219,7 @@ public final class DirectRAWConfigStore: ObservableObject {
         defer { if accessed { url.stopAccessingSecurityScopedResource() } }
         let data = try Data(contentsOf: url)
         var parsed = try DirectRAWConfigXMLCodec.decode(from: data, forceCustomID: true)
-        if parsed.name == "Ban ngày sắc nét" || parsed.name == "Cấu hình RAW" {
+        if parsed.name == "Crisp Daylight" || parsed.name == "RAW Config" {
             let stem = url.deletingPathExtension().lastPathComponent
             if !stem.isEmpty { parsed.name = String(stem.prefix(64)) }
         }

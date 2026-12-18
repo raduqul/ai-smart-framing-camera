@@ -179,26 +179,26 @@ enum DirectorPreferredRule: String, Sendable {
 
 /// Photographic composition style selected for target placement.
 enum DirectorCompositionStyle: String, Sendable {
-    case keepNatural = "Giữ khung tự nhiên"
-    case neuralFreeform = "AI Bố cục tự do"
-    case centerFocus = "Tập trung Tâm điểm"
-    case elevatedCenter = "Tâm cao thanh thoát"
-    case groundedCenter = "Tâm vững trọng tâm"
-    case symmetry = "Đối xứng Trục giữa"
-    case subtleBalance = "Cân bằng Lệch nhẹ"
-    case negativeSpace = "Không gian âm tối giản"
-    case openHeadroom = "Khoảng thở thoáng đỉnh"
-    case diagonalDynamic = "Đường chéo năng động"
-    case lookingRoom = "Khoảng thở hướng nhìn"
-    case leadingLines = "Đường dẫn phối cảnh"
+    case keepNatural = "Keep Natural Frame"
+    case neuralFreeform = "AI Freeform"
+    case centerFocus = "Center Focus"
+    case elevatedCenter = "Elevated Center"
+    case groundedCenter = "Grounded Center"
+    case symmetry = "Center Symmetry"
+    case subtleBalance = "Subtle Balance"
+    case negativeSpace = "Minimalist Negative Space"
+    case openHeadroom = "Open Headroom"
+    case diagonalDynamic = "Dynamic Diagonal"
+    case lookingRoom = "Looking Room"
+    case leadingLines = "Leading Lines"
     case frameInFrame = "Khung trong khung"
-    case ruleOfThirds = "Bố cục Một phần ba"
-    case goldenRatio = "Tỉ lệ vàng"
+    case ruleOfThirds = "Rule of Thirds"
+    case goldenRatio = "Golden Ratio"
     case goldenSpiral = "Xoắn ốc Fibonacci"
-    case lowHorizonSky = "Chân trời thấp tôn mây trời"
-    case highHorizonGround = "Chân trời cao tôn tiền cảnh"
-    case mirrorHorizon = "Phản chiếu Đối xứng"
-    case ultraWide = "Mở rộng Góc siêu rộng"
+    case lowHorizonSky = "Low Horizon (Sky)"
+    case highHorizonGround = "High Horizon (Foreground)"
+    case mirrorHorizon = "Mirror Symmetry"
+    case ultraWide = "Ultra Wide"
 }
 
 /// Output of the 3D Physical Camera Framing Director.
@@ -456,7 +456,7 @@ enum CameraFramingDirector {
         if isHumanCategory { return .human }
         if isAnimalCategory { return .animal }
         if l == "human face" || l == "khuôn mặt" || l == "face" { return .face }
-        if l == "person" || l == "người" || l.hasPrefix("nhóm") { return .human }
+        if l == "person" || l == "người" || (l.hasPrefix("nhóm") || l.hasPrefix("group")) { return .human }
         let animals: Set<String> = [
             "dog", "cat", "bird", "duck", "parrot", "horse", "sheep", "cow", "elephant", "bear",
             "zebra", "giraffe", "deer", "rabbit", "snake", "lizard", "frog", "turtle",
@@ -516,51 +516,51 @@ enum CameraFramingDirector {
 
     static func localizedName(for label: String) -> String {
         let map: [String: String] = [
-            "person": "Người", "human face": "Khuôn mặt",
-            "dog": "Chú chó", "cat": "Chú mèo", "bird": "Chim", "duck": "Chú vịt", "parrot": "Chú vẹt",
-            "horse": "Ngựa", "cow": "Con bò", "sheep": "Con cừu", "elephant": "Voi", "bear": "Gấu",
-            "zebra": "Ngựa vằn", "giraffe": "Hươu cao cổ",
-            "deer": "Chú hươu", "rabbit": "Chú thỏ", "snake": "Con rắn", "lizard": "Thằn lằn",
-            "frog": "Chú ếch", "turtle": "Con rùa", "butterfly": "Bướm", "insect": "Côn trùng",
-            "beetle": "Bọ cánh cứng", "fish": "Cá", "animal": "Động vật",
-            "flower": "Bông hoa", "blossom": "Cụm hoa", "rose": "Hoa hồng",
-            "sunflower": "Hoa hướng dương", "tulip": "Hoa tulip", "bouquet": "Bó hoa",
-            "succulent": "Sen đá", "mushroom": "Cây nấm",
-            "leaf": "Chiếc lá", "green plant": "Cây xanh", "potted plant": "Chậu cây",
-            "tree": "Tán cây", "palm tree": "Cây cọ", "branch": "Cành cây", "forest": "Khu rừng",
-            "grass": "Thảm cỏ", "cactus": "Xương rồng", "rock": "Tảng đá", "cliff": "Vách đá",
-            "sky": "Bầu trời", "cloud": "Mây trời", "sunset": "Hoàng hôn", "sun": "Mặt trời",
-            "moon": "Mặt trăng", "mountain": "Dãy núi", "hill": "Đồi núi", "sea": "Mặt biển",
-            "ocean": "Đại dương", "beach": "Bãi biển", "river": "Dòng sông", "lake": "Mặt hồ",
-            "waterfall": "Thác nước", "rainbow": "Cầu vồng", "fireworks": "Pháo hoa",
-            "building": "Tòa nhà", "house": "Ngôi nhà", "skyscraper": "Nhà cao tầng",
-            "tower": "Tòa tháp", "castle": "Lâu đài", "pagoda": "Ngôi chùa", "temple": "Đền chùa",
-            "church": "Nhà thờ", "cathedral": "Thánh đường", "bridge": "Cây cầu", "arch": "Vòm kiến trúc",
-            "fountain": "Đài phun nước", "monument": "Tượng đài", "sculpture": "Tác phẩm điêu khắc",
-            "window": "Cửa sổ", "doorway": "Khung cửa", "balcony": "Ban công", "stairs": "Cầu thang",
-            "street": "Đường phố", "alley": "Con hẻm", "road": "Con đường", "street sign": "Biển báo", "stop sign": "Biển báo Stop",
-            "food": "Món ăn", "dish": "Đĩa thức ăn", "cake": "Bánh ngọt", "ice cream": "Kem",
-            "dessert": "Tráng miệng", "fruit": "Trái cây", "pizza": "Bánh pizza", "burger": "Burger",
-            "noodle": "Mì/Phở", "bread": "Bánh mì", "coffee": "Ly cà phê", "cup": "Chiếc cốc",
-            "mug": "Cốc sứ", "tea": "Ly trà", "cocktail": "Ly cocktail", "drink": "Đồ uống",
-            "glass": "Ly thủy tinh", "wine glass": "Ly rượu", "bottle": "Chai nước", "bowl": "Bát", "plate": "Đĩa",
-            "teapot": "Ấm trà", "sandwich": "Bánh mì kẹp", "hot dog": "Hot dog", "donut": "Bánh donut", "banana": "Chuối", "apple": "Quả táo", "orange": "Quả cam",
-            "car": "Ô tô", "motorcycle": "Xe máy", "scooter": "Xe tay ga", "bicycle": "Xe đạp",
-            "bus": "Xe buýt", "truck": "Xe tải", "train": "Tàu hỏa", "boat": "Con thuyền", "airplane": "Máy bay",
-            "kite": "Cánh diều", "surfboard": "Ván lướt sóng", "skis": "Ván trượt tuyết", "baseball bat": "Gậy bóng chày", "tennis racket": "Vợt tennis",
-            "helmet": "Mũ bảo hiểm",
-            "laptop": "Laptop", "monitor": "Màn hình", "tv": "Màn hình TV", "keyboard": "Bàn phím",
-            "mouse": "Chuột máy tính", "smartphone": "Điện thoại", "cell phone": "Điện thoại", "camera": "Máy ảnh",
-            "headphones": "Tai nghe", "speaker": "Loa", "watch": "Đồng hồ đeo tay",
-            "eyeglasses": "Kính mắt", "sunglasses": "Kính râm", "perfume": "Nước hoa", "ring": "Chiếc nhẫn",
-            "book": "Cuốn sách", "lamp": "Đèn bàn", "chandelier": "Đèn chùm", "candle": "Ngọn nến",
-            "lantern": "Đèn lồng", "vase": "Bình hoa", "clock": "Đồng hồ", "mirror": "Chiếc gương",
-            "chair": "Chiếc ghế", "sofa": "Ghế sofa", "couch": "Ghế sofa", "bench": "Ghế dài",
-            "table": "Mặt bàn", "bag": "Túi xách",
-            "handbag": "Túi cầm tay", "backpack": "Ba lô", "shoe": "Giày", "sneaker": "Giày thể thao",
-            "hat": "Mũ", "umbrella": "Chiếc ô", "statue": "Bức tượng", "toy": "Đồ chơi",
-            "figurine": "Mô hình", "guitar": "Đàn guitar", "barrel": "Thùng gỗ",
-            "box": "Chiếc hộp", "package": "Gói đồ",
+            "person": "Person", "human face": "Face",
+            "dog": "Dog", "cat": "Cat", "bird": "Bird", "duck": "Duck", "parrot": "Parrot",
+            "horse": "Horse", "cow": "Cow", "sheep": "Sheep", "elephant": "Elephant", "bear": "Bear",
+            "zebra": "Zebra", "giraffe": "Giraffe",
+            "deer": "Deer", "rabbit": "Rabbit", "snake": "Snake", "lizard": "Lizard",
+            "frog": "Frog", "turtle": "Turtle", "butterfly": "Butterfly", "insect": "Insect",
+            "beetle": "Beetle", "fish": "Fish", "animal": "Animal",
+            "flower": "Flower", "blossom": "Blossom", "rose": "Rose",
+            "sunflower": "Sunflower", "tulip": "Tulip", "bouquet": "Bouquet",
+            "succulent": "Succulent", "mushroom": "Mushroom",
+            "leaf": "Leaf", "green plant": "Green Plant", "potted plant": "Potted Plant",
+            "tree": "Tree", "palm tree": "Palm Tree", "branch": "Branch", "forest": "Forest",
+            "grass": "Grass", "cactus": "Cactus", "rock": "Rock", "cliff": "Cliff",
+            "sky": "Sky", "cloud": "Cloud", "sunset": "Sunset", "sun": "Sun",
+            "moon": "Moon", "mountain": "Mountain", "hill": "Hill", "sea": "Sea",
+            "ocean": "Ocean", "beach": "Beach", "river": "River", "lake": "Lake",
+            "waterfall": "Waterfall", "rainbow": "Rainbow", "fireworks": "Fireworks",
+            "building": "Building", "house": "House", "skyscraper": "Skyscraper",
+            "tower": "Tower", "castle": "Castle", "pagoda": "Pagoda", "temple": "Temple",
+            "church": "Church", "cathedral": "Cathedral", "bridge": "Bridge", "arch": "Arch",
+            "fountain": "Fountain", "monument": "Monument", "sculpture": "Sculpture",
+            "window": "Window", "doorway": "Doorway", "balcony": "Balcony", "stairs": "Stairs",
+            "street": "Street", "alley": "Alley", "road": "Road", "street sign": "Street Sign", "stop sign": "Stop Sign",
+            "food": "Food", "dish": "Dish", "cake": "Cake", "ice cream": "Ice Cream",
+            "dessert": "Dessert", "fruit": "Fruit", "pizza": "Pizza", "burger": "Burger",
+            "noodle": "Noodles", "bread": "Bread", "coffee": "Coffee", "cup": "Cup",
+            "mug": "Mug", "tea": "Tea", "cocktail": "Cocktail", "drink": "Drink",
+            "glass": "Glass", "wine glass": "Wine Glass", "bottle": "Bottle", "bowl": "Bowl", "plate": "Plate",
+            "teapot": "Teapot", "sandwich": "Sandwich", "hot dog": "Hot dog", "donut": "Donut", "banana": "Banana", "apple": "Apple", "orange": "Orange",
+            "car": "Car", "motorcycle": "Motorcycle", "scooter": "Scooter", "bicycle": "Bicycle",
+            "bus": "Bus", "truck": "Truck", "train": "Train", "boat": "Boat", "airplane": "Airplane",
+            "kite": "Kite", "surfboard": "Surfboard", "skis": "Skis", "baseball bat": "Baseball Bat", "tennis racket": "Tennis Racket",
+            "helmet": "Helmet",
+            "laptop": "Laptop", "monitor": "Monitor", "tv": "TV", "keyboard": "Keyboard",
+            "mouse": "Mouse", "smartphone": "Phone", "cell phone": "Phone", "camera": "Camera",
+            "headphones": "Headphones", "speaker": "Speaker", "watch": "Watch",
+            "eyeglasses": "Glasses", "sunglasses": "Sunglasses", "perfume": "Perfume", "ring": "Ring",
+            "book": "Book", "lamp": "Lamp", "chandelier": "Chandelier", "candle": "Candle",
+            "lantern": "Lantern", "vase": "Vase", "clock": "Clock", "mirror": "Mirror",
+            "chair": "Chair", "sofa": "Sofa", "couch": "Sofa", "bench": "Bench",
+            "table": "Table", "bag": "Bag",
+            "handbag": "Handbag", "backpack": "Backpack", "shoe": "Shoe", "sneaker": "Sneaker",
+            "hat": "Hat", "umbrella": "Umbrella", "statue": "Statue", "toy": "Toy",
+            "figurine": "Figurine", "guitar": "Guitar", "barrel": "Barrel",
+            "box": "Box", "package": "Package",
         ]
         let key = label.lowercased()
         return map[key] ?? label
@@ -1762,7 +1762,7 @@ enum CameraFramingDirector {
                 let conf = min(0.84, 0.46 + 0.20 * cl.meanDepth + 0.18 * cl.meanSharpness + 0.18 * cl.meanContrast)
                 let det = DirectorDetection(
                     label: "foreground_sharp_object",
-                    localizedLabel: "Chủ thể nổi bật",
+                    localizedLabel: "Main Subject",
                     boundingBox: cl.bounds,
                     anchor: cl.center,
                     confidence: conf,
@@ -1877,7 +1877,7 @@ enum CameraFramingDirector {
             }
             return fused
                 .filter { d in
-                    d.isAttentionOnly && d.label == "Chủ thể tiền cảnh" &&
+                    d.isAttentionOnly && d.label == "Foreground Subject" &&
                     d.confidence >= 0.50 && d.area >= 0.16 && d.area <= 0.72 &&
                     !isBottomStrip(d.boundingBox, center: d.center) && !isSideWall(d.boundingBox) &&
                     hypot(Double(d.center.x) - 0.50, Double(d.center.y) - 0.48) <= 0.22
@@ -1938,7 +1938,7 @@ enum CameraFramingDirector {
         var role: DirectorPhotographicRole = .object
         var heroDomain: DirectorSubjectDomain = .object
         var heroLabel = "subject"
-        var heroLocalized = "Chủ thể nổi bật"
+        var heroLocalized = "Main Subject"
         var heroConf = 0.72
         var heroBox = CGRect(x: 0.22, y: 0.22, width: 0.56, height: 0.56)
         var heroAnchor = CGPoint(x: 0.50, y: 0.48)
@@ -2015,7 +2015,7 @@ enum CameraFramingDirector {
                     heroAnchor = CGPoint(x: box.midX, y: box.minY + 0.24 * box.height)
                 }
                 heroLabel = "group(\(groupCount))"
-                heroLocalized = "Nhóm \(groupCount) người"
+                heroLocalized = "Group of \(groupCount)"
                 heroConf = validPeople[0].det.confidence
                 heroGroupFaces = memberFaces.map(\.boundingBox)
                 protectedBoxes = members.map(\.det.boundingBox) + heroGroupFaces
@@ -2119,7 +2119,7 @@ enum CameraFramingDirector {
                     heroBox = uBox
                     heroAnchor = CGPoint(x: uBox.midX, y: uBox.minY + 0.36 * uBox.height)
                     heroLabel = "\(a0.det.label)+\(pets.count - 1)"
-                    heroLocalized = "Nhóm \(a0.det.localizedLabel.lowercased())"
+                    heroLocalized = "Group of \(a0.det.localizedLabel.lowercased())"
                     heroConf = a0.det.confidence
                     protectedBoxes = pets.map(\.det.boundingBox)
                 } else {
@@ -2154,7 +2154,7 @@ enum CameraFramingDirector {
             heroBox = neuralField.bestBox
             heroAnchor = CGPoint(x: heroBox.midX, y: heroBox.midY)
             heroLabel = "frame_aperture"
-            heroLocalized = "Khung nhìn qua cửa"
+            heroLocalized = "Window View"
             heroConf = 0.78
         } else if isWholeIndoorRoom {
             role = .indoorRoom
@@ -2165,7 +2165,7 @@ enum CameraFramingDirector {
             heroBox = items.count >= 2 ? unionRects(items.map(\.det.boundingBox)) : CGRect(x: 0.12, y: 0.15, width: 0.76, height: 0.70)
             heroAnchor = CGPoint(x: 0.50, y: 0.50)
             heroLabel = "indoor_room"
-            heroLocalized = "Không gian nội thất"
+            heroLocalized = "Interior Space"
             heroConf = 0.80
         } else if dominantWideNature,
                   let wn = strongWideNature.max(by: { $0.confidence * sqrt($0.area) < $1.confidence * sqrt($1.area) }) {
@@ -2193,7 +2193,7 @@ enum CameraFramingDirector {
                 heroBox = CGRect(x: 0.10, y: max(0.05, hy - 0.16), width: 0.80, height: min(0.90, 0.32))
                 heroAnchor = CGPoint(x: 0.50, y: hy)
                 heroLabel = wn.label
-                heroLocalized = horizonInfo.skyRich >= horizonInfo.groundRich * 0.92 ? "Bầu trời & mây" : wn.localizedLabel
+                heroLocalized = horizonInfo.skyRich >= horizonInfo.groundRich * 0.92 ? "Sky & Clouds" : wn.localizedLabel
                 heroConf = max(0.76, wn.confidence)
             }
         } else if dominantArchitecture {
@@ -2210,7 +2210,7 @@ enum CameraFramingDirector {
                 heroBox = box
                 heroAnchor = CGPoint(x: box.midX, y: box.minY + 0.46 * box.height)
                 heroLabel = "architecture(\(archDets.count))"
-                heroLocalized = "Cụm kiến trúc"
+                heroLocalized = "Architecture"
                 heroConf = archDets[0].det.confidence
                 protectedBoxes = [box]
             } else if let a0 = archDets.first {
@@ -2230,7 +2230,7 @@ enum CameraFramingDirector {
                 heroBox = CGRect(x: max(0.08, vp.point.x - 0.30), y: max(0.10, vp.point.y - 0.24), width: 0.60, height: 0.52)
                 heroAnchor = vp.point
                 heroLabel = "street_vp"
-                heroLocalized = "Đường dẫn phối cảnh"
+                heroLocalized = "Leading Lines"
                 heroConf = max(0.68, vp.confidence)
             } else {
                 let att = neuralField.attentionBox
@@ -2244,7 +2244,7 @@ enum CameraFramingDirector {
                 )
                 heroAnchor = CGPoint(x: heroBox.midX, y: heroBox.midY)
                 heroLabel = role.rawValue
-                heroLocalized = role == .street ? "Góc phố" : "Công trình kiến trúc"
+                heroLocalized = role == .street ? "Street Corner" : "Building"
                 heroConf = 0.74
             }
         } else if isPlainFlatTextureWall && (topNamed?.det.confidence ?? 0.0) < 0.55 {
@@ -2255,7 +2255,7 @@ enum CameraFramingDirector {
             heroBox = CGRect(x: 0.15, y: 0.15, width: 0.70, height: 0.70)
             heroAnchor = CGPoint(x: 0.50, y: 0.50)
             heroLabel = "flat_wall_texture"
-            heroLocalized = "Bề mặt phẳng đồng nhất"
+            heroLocalized = "Minimal Surface"
             heroConf = 0.56
         } else if let visCenter = centeredVisualObject,
                   (topNamed == nil || (topNamed!.det.area < 0.032 && topNamed!.dAim > 0.28 && topNamed!.det.confidence < 0.65)) {
@@ -2265,7 +2265,7 @@ enum CameraFramingDirector {
             heroBox = visCenter.boundingBox
             heroAnchor = visCenter.anchor ?? visCenter.center
             heroLabel = "foreground_centered_object"
-            heroLocalized = "Chủ thể nổi bật"
+            heroLocalized = "Main Subject"
             heroConf = visCenter.confidence
             protectedBoxes = [heroBox]
         } else if let food0 = topNamed, food0.det.domain == .food,
@@ -2278,7 +2278,7 @@ enum CameraFramingDirector {
                 heroBox = unionRects(allB)
                 heroAnchor = CGPoint(x: heroBox.midX, y: heroBox.midY)
                 heroLabel = "\(food0.det.label)+\(companionBoxes.count)"
-                heroLocalized = "Cụm \(food0.det.localizedLabel.lowercased())"
+                heroLocalized = "\(food0.det.localizedLabel)"
                 protectedBoxes = allB
             } else {
                 heroBox = food0.det.boundingBox
@@ -2302,7 +2302,7 @@ enum CameraFramingDirector {
                 heroBox = unionRects(allB)
                 heroAnchor = CGPoint(x: heroBox.midX, y: heroBox.midY)
                 heroLabel = "\(obj0.det.label)+\(companionBoxes.count)"
-                heroLocalized = "Cụm \(obj0.det.localizedLabel.lowercased())"
+                heroLocalized = "\(obj0.det.localizedLabel)"
                 protectedBoxes = allB
             } else {
                 heroBox = obj0.det.boundingBox
@@ -2329,14 +2329,14 @@ enum CameraFramingDirector {
                 heroBox = m0.det.boundingBox
                 heroAnchor = m0.det.anchor ?? m0.det.center
                 heroLabel = "foliage_mask"
-                heroLocalized = "Tán lá thiên nhiên"
+                heroLocalized = "Foliage"
                 heroConf = max(0.72, m0.det.confidence)
             } else {
                 heroDomain = .wideNature
                 heroBox = neuralField.attentionBox
                 heroAnchor = CGPoint(x: heroBox.midX, y: heroBox.midY)
                 heroLabel = "foliage"
-                heroLocalized = "Mảng xanh thiên nhiên"
+                heroLocalized = "Greenery"
                 heroConf = 0.70
             }
             protectedBoxes = [heroBox]
@@ -2349,7 +2349,7 @@ enum CameraFramingDirector {
             heroBox = CGRect(x: 0.10, y: max(0.05, hy - 0.16), width: 0.80, height: min(0.90, 0.32))
             heroAnchor = CGPoint(x: 0.50, y: hy)
             heroLabel = "sky_landscape"
-            heroLocalized = horizonInfo.skyRich >= horizonInfo.groundRich * 0.92 ? "Bầu trời & mây" : "Cảnh quan rộng"
+            heroLocalized = horizonInfo.skyRich >= horizonInfo.groundRich * 0.92 ? "Sky & Clouds" : "Wide Landscape"
             heroConf = 0.78
         } else if let obj0 = topForegroundNonPerson,
                   obj0.det.confidence >= 0.42 && obj0.heroScore >= 0.055 {
@@ -2369,7 +2369,7 @@ enum CameraFramingDirector {
             heroBox = CGRect(x: 0.15, y: 0.15, width: 0.70, height: 0.70)
             heroAnchor = CGPoint(x: 0.50, y: 0.50)
             heroLabel = "scene_ambient"
-            heroLocalized = "Khung cảnh tổng thể"
+            heroLocalized = "Full Scene"
             heroConf = 0.58
         }
 
@@ -2456,8 +2456,8 @@ enum CameraFramingDirector {
             let aimWorldRay = safePose.act(solved.aimDeviceRay)
             let zoomChanged = abs(stabilizedZoom - safeZoom) >= 0.10
             let expText = zoomChanged
-                ? String(format: "Cảnh không có chủ thể tách biệt — lùi về %.1fx giữ toàn cảnh cân đối", stabilizedZoom)
-                : "Cảnh không có chủ thể tách biệt rõ — giữ nguyên khung hình cân đối tự nhiên"
+                ? String(format: "No isolated subject — zoom to %.1fx for a balanced wide shot", stabilizedZoom)
+                : "No distinct subject — keep the natural balanced frame"
             return DirectorDecision(
                 role: .scene,
                 heroLabel: heroLabel,
@@ -4287,77 +4287,77 @@ enum CameraFramingDirector {
         requiresPanBeforeZoom: Bool,
         idealZoomAfterPan: CGFloat
     ) -> String {
-        let side = destG.x < 0.45 ? "trái" : (destG.x > 0.55 ? "phải" : "giữa")
+        let side = destG.x < 0.45 ? "left" : (destG.x > 0.55 ? "right" : "center")
         let subjectName = localizedLabel.lowercased()
 
         if requiresPanBeforeZoom {
             if zoom > currentZoom + 0.12 {
                 return String(
-                    format: "Chủ thể lệch tâm — tạm zoom %.1fx giữ trọn %@, dịch máy rồi mới zoom %.1fx",
+                    format: "Subject off-center — hold %.1fx to fit %@, reframe before zooming to %.1fx",
                     zoom, subjectName, idealZoomAfterPan
                 )
             } else {
                 return String(
-                    format: "Chủ thể sát mép — giữ %.1fx không cắt viền, dịch máy rồi mới zoom %.1fx",
+                    format: "Subject near edge — keep %.1fx to avoid cropping, reframe before %.1fx",
                     zoom, idealZoomAfterPan
                 )
             }
         }
 
         if zoomState == .zoomOut && zoom >= currentZoom - 0.08 {
-            return "Chủ thể quá sát/bị cắt viền — hãy lùi máy ra xa một bước để lấy trọn \(subjectName)"
+            return "Subject too close — step back to include full \(subjectName)"
         }
 
         let zoomTag: String
         if zoom < currentZoom - 0.10 {
             zoomTag = String(format: " · Zoom out %.1fx", zoom)
         } else if zoom > currentZoom + 0.10 {
-            zoomTag = String(format: " · Zoom quang học %.1fx", zoom)
+            zoomTag = String(format: " · Optical %.1fx", zoom)
         } else {
             zoomTag = ""
         }
 
         switch style {
         case .keepNatural:
-            return "Khung hình \(subjectName) đã cân đối tự nhiên, giữ nguyên bố cục đẹp\(zoomTag)"
+            return "\(subjectName) is already well-balanced, keep this framing\(zoomTag)"
         case .ultraWide:
-            return String(format: "Chủ thể quá lớn/bị cắt — mở rộng góc %.1fx để giữ trọn %@", zoom, subjectName)
+            return String(format: "Subject clipped — widen to %.1fx to fit full %@", zoom, subjectName)
         case .lowHorizonSky:
-            let hSuffix = horizonY != nil ? "" : " ước lượng"
-            return "Hạ đường chân trời\(hSuffix) xuống 1/3 dưới để tôn mây trời\(zoomTag)"
+            let hSuffix = horizonY != nil ? "" : " (estimated)"
+            return "Place horizon\(hSuffix) on lower third to emphasize the sky\(zoomTag)"
         case .highHorizonGround:
-            let hSuffix = horizonY != nil ? "" : " ước lượng"
-            return "Đưa đường chân trời\(hSuffix) lên 1/3 trên để tôn tiền cảnh\(zoomTag)"
+            let hSuffix = horizonY != nil ? "" : " (estimated)"
+            return "Place horizon\(hSuffix) on upper third to emphasize the foreground\(zoomTag)"
         case .mirrorHorizon:
-            return "Căn đường chân trời giữa khung tôn hiệu ứng phản chiếu đối xứng\(zoomTag)"
+            return "Center the horizon for mirror symmetry\(zoomTag)"
         case .centerFocus, .symmetry:
-            return "Đặt \(subjectName) tập trung giữa khung theo bố cục cân đối\(zoomTag)"
+            return "Center \(subjectName) for balanced focus\(zoomTag)"
         case .elevatedCenter:
-            return "Đặt \(subjectName) giữa trục với khoảng nền thoáng bên dưới\(zoomTag)"
+            return "Center \(subjectName) with clean space below\(zoomTag)"
         case .groundedCenter:
-            return "Đặt \(subjectName) vững trọng tâm với khoảng thở thoáng phía trên\(zoomTag)"
+            return "Ground \(subjectName) with open space above\(zoomTag)"
         case .openHeadroom:
-            return "Mở khoảng không thoáng phía trên để tôn nổi bật \(subjectName)\(zoomTag)"
+            return "Add open headroom to highlight \(subjectName)\(zoomTag)"
         case .negativeSpace:
-            return "Tạo không gian âm tối giản quanh \(subjectName) (lệch \(side))\(zoomTag)"
+            return "Use minimalist negative space around \(subjectName) (\(side))\(zoomTag)"
         case .diagonalDynamic:
-            return "Đặt \(subjectName) theo đường chéo năng động (\(side)) tạo chiều sâu\(zoomTag)"
+            return "Place \(subjectName) on a dynamic diagonal (\(side)) for depth\(zoomTag)"
         case .lookingRoom:
-            return "Đưa \(subjectName) về phía \(side), mở khoảng thở tự nhiên theo hướng nhìn\(zoomTag)"
+            return "Position \(subjectName) on the \(side) with natural looking room\(zoomTag)"
         case .leadingLines:
-            return "Căn đường dẫn phối cảnh hút mắt về \(subjectName)\(zoomTag)"
+            return "Align leading lines toward \(subjectName)\(zoomTag)"
         case .frameInFrame:
-            return "Căn trọn khung nhìn tự nhiên theo bố cục khung trong khung\(zoomTag)"
+            return "Align natural frame-in-frame composition\(zoomTag)"
         case .subtleBalance:
-            return "Cân bằng \(subjectName) lệch nhẹ về \(side) gọn gàng, tránh rối viền\(zoomTag)"
+            return "Offset \(subjectName) slightly \(side) for clean edges\(zoomTag)"
         case .ruleOfThirds:
-            return "Đặt \(subjectName) tại điểm nhấn \(side) theo bố cục 1/3\(zoomTag)"
+            return "Place \(subjectName) on the \(side) rule-of-thirds point\(zoomTag)"
         case .goldenRatio:
-            return "Đặt \(subjectName) theo trục tỉ lệ vàng (\(side))\(zoomTag)"
+            return "Place \(subjectName) on the Golden Ratio axis (\(side))\(zoomTag)"
         case .goldenSpiral:
-            return "Dẫn ánh nhìn xoắn ốc Fibonacci về \(subjectName) (\(side))\(zoomTag)"
+            return "Lead the eye along the Fibonacci spiral to \(subjectName) (\(side))\(zoomTag)"
         case .neuralFreeform:
-            return "AI tối ưu tự do vị trí \(subjectName) theo thẩm mỹ & độ thoáng nền\(zoomTag)"
+            return "AI balanced \(subjectName) for aesthetics and clean background\(zoomTag)"
         }
     }
 }

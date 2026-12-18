@@ -113,12 +113,12 @@ public enum AIComposeV2CloudProtocol {
         let safeMaxZoom = max(safeCurrentZoom, min(5.0, maxZoom))
 
         // 1. Parse hero subject box (User Double-Tap Lock > Cloud 0..1000 > Local Grounding > Fallback)
-        let rawLabel = ((obj["subject_vi"] as? String) ?? (obj["subject_label_vi"] as? String) ?? grounding.labelVietnamese ?? "Chủ thể")
+        let rawLabel = ((obj["subject_vi"] as? String) ?? (obj["subject_label_vi"] as? String) ?? grounding.labelVietnamese ?? "Subject")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        let safeLabel = rawLabel.isEmpty ? "Chủ thể" : String(rawLabel.prefix(18))
+        let safeLabel = rawLabel.isEmpty ? "Subject" : String(rawLabel.prefix(18))
         let lowerLabel = safeLabel.lowercased()
         let isPortrait = (obj["is_portrait"] as? Bool)
-            ?? (grounding.isPortrait || lowerLabel.contains("người") || lowerLabel.contains("chân dung") || lowerLabel.contains("mẫu"))
+            ?? (grounding.isPortrait || lowerLabel.contains("person") || lowerLabel.contains("portrait") || lowerLabel.contains("model") || lowerLabel.contains("người") || lowerLabel.contains("chân dung") || lowerLabel.contains("mẫu"))
 
         let subjectRect: CGRect = {
             if let locked = lockedMainSubjectRect {
@@ -178,7 +178,7 @@ public enum AIComposeV2CloudProtocol {
             confidence: 0.94,
             isUserLocked: lockedMainSubjectRect != nil,
             isPortrait: isPortrait,
-            isAnimal: lowerLabel.contains("mèo") || lowerLabel.contains("chó") || lowerLabel.contains("chim"),
+            isAnimal: lowerLabel.contains("cat") || lowerLabel.contains("dog") || lowerLabel.contains("bird") || lowerLabel.contains("pet") || lowerLabel.contains("mèo") || lowerLabel.contains("chó") || lowerLabel.contains("chim"),
             gazeDirectionX: grounding.gazeDirectionX,
             clippedEdges: clipped
         )
@@ -769,7 +769,7 @@ public final class AIComposeV2CloudAdvisor: @unchecked Sendable {
                 modelID: "-",
                 httpStatus: 0,
                 latencyMs: 0,
-                messageVietnamese: "Không có kết nối mạng (AI sẽ tự chạy cục bộ)"
+                messageVietnamese: "No internet connection (using on-device AI)"
             )
         }
         let apiKey = snapshot.apiKey
@@ -780,7 +780,7 @@ public final class AIComposeV2CloudAdvisor: @unchecked Sendable {
                 modelID: "-",
                 httpStatus: 0,
                 latencyMs: 0,
-                messageVietnamese: "Chưa nhập API Key trong mục AI Cloud"
+                messageVietnamese: "No API Key entered in Cloud AI settings"
             )
         }
 
@@ -807,7 +807,7 @@ public final class AIComposeV2CloudAdvisor: @unchecked Sendable {
                 modelID: targetModel,
                 httpStatus: 0,
                 latencyMs: 0,
-                messageVietnamese: "Endpoint Cloud không hợp lệ"
+                messageVietnamese: "Invalid Cloud endpoint"
             )
         }
 
@@ -832,7 +832,7 @@ public final class AIComposeV2CloudAdvisor: @unchecked Sendable {
                     modelID: targetModel,
                     httpStatus: status,
                     latencyMs: latency,
-                    messageVietnamese: "API Key không hợp lệ hoặc hết hạn (HTTP \(status))"
+                    messageVietnamese: "Invalid or expired API Key (HTTP \(status))"
                 )
             }
             if status == 429 {
@@ -842,7 +842,7 @@ public final class AIComposeV2CloudAdvisor: @unchecked Sendable {
                     modelID: targetModel,
                     httpStatus: status,
                     latencyMs: latency,
-                    messageVietnamese: "Hết hạn mức tạm thời (HTTP 429) · Thử lại sau"
+                    messageVietnamese: "Rate limit reached (HTTP 429) · Try again later"
                 )
             }
             if status == 404 {
@@ -852,7 +852,7 @@ public final class AIComposeV2CloudAdvisor: @unchecked Sendable {
                     modelID: targetModel,
                     httpStatus: status,
                     latencyMs: latency,
-                    messageVietnamese: "Model '\(targetModel)' không tồn tại (HTTP 404)"
+                    messageVietnamese: "Model '\(targetModel)' not found (HTTP 404)"
                 )
             }
             _ = data
@@ -862,7 +862,7 @@ public final class AIComposeV2CloudAdvisor: @unchecked Sendable {
                 modelID: targetModel,
                 httpStatus: status,
                 latencyMs: latency,
-                messageVietnamese: "Lỗi phản hồi Cloud (HTTP \(status))"
+                messageVietnamese: "Cloud error (HTTP \(status))"
             )
         } catch {
             let latency = max(1, Int(((Self.monotonicTime() - start) * 1000.0).rounded()))

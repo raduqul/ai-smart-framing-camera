@@ -12,11 +12,11 @@ public enum LightingSceneType: String, CaseIterable, Sendable {
 
     public var localizedName: String {
         switch self {
-        case .backlit: return "Ngược sáng (Backlit)"
-        case .night: return "Đêm / Đèn Neon"
-        case .sunset: return "Hoàng hôn / Low-Key"
-        case .harshSun: return "Nắng gắt ngoài trời"
-        case .normal: return "Ánh sáng cân bằng"
+        case .backlit: return "Backlit"
+        case .night: return "Night / Neon"
+        case .sunset: return "Sunset / Low-Key"
+        case .harshSun: return "Harsh Sunlight"
+        case .normal: return "Balanced Light"
         }
     }
 }
@@ -208,7 +208,7 @@ public final class SmartSceneExposureEngine: @unchecked Sendable {
                     backgroundLuma: bg,
                     highlightClippingRatio: clipRatio,
                     shadowRatio: metrics.shadowRatio,
-                    rationale: "Ngược sáng · Giữ EV chuẩn để chống cháy nền sáng"
+                    rationale: "Backlit · Neutral EV to protect highlights"
                 )
             }
             let neededBoost = (0.34 - subj) * 1.2
@@ -222,7 +222,7 @@ public final class SmartSceneExposureEngine: @unchecked Sendable {
                 backgroundLuma: bg,
                 highlightClippingRatio: clipRatio,
                 shadowRatio: metrics.shadowRatio,
-                rationale: String(format: "Ngược sáng · Bù sáng nhẹ %+.1f EV an toàn highlight", roundedEV)
+                rationale: String(format: "Backlit · Gentle %+.1f EV lift protecting highlights", roundedEV)
             )
         }
 
@@ -240,7 +240,7 @@ public final class SmartSceneExposureEngine: @unchecked Sendable {
                 backgroundLuma: bg,
                 highlightClippingRatio: clipRatio,
                 shadowRatio: metrics.shadowRatio,
-                rationale: "Hoàng hôn · Giảm -0.4 EV tôn màu ấm và mây rực rỡ"
+                rationale: "Sunset · -0.4 EV for rich warm skies"
             )
         }
         if isNight {
@@ -255,8 +255,8 @@ public final class SmartSceneExposureEngine: @unchecked Sendable {
                 highlightClippingRatio: clipRatio,
                 shadowRatio: metrics.shadowRatio,
                 rationale: hasNeonOrLights ?
-                    "Đêm đèn Neon · Giảm -0.6 EV chống cháy đèn & giữ đen sâu" :
-                    "Cảnh đêm tối · Giảm -0.3 EV chống nhiễu hạt & giữ chiều sâu"
+                    "Night Neon · -0.6 EV to control bright lights" :
+                    "Low-Light Night · -0.3 EV for cleaner shadows"
             )
         }
 
@@ -275,7 +275,7 @@ public final class SmartSceneExposureEngine: @unchecked Sendable {
                 backgroundLuma: bg,
                 highlightClippingRatio: clipRatio,
                 shadowRatio: metrics.shadowRatio,
-                rationale: String(format: "Nắng gắt ngoài trời · Giảm %+.1f EV bảo toàn chi tiết highlight", roundedEV)
+                rationale: String(format: "Harsh Sun · %+.1f EV to preserve highlights", roundedEV)
             )
         }
 
@@ -292,8 +292,8 @@ public final class SmartSceneExposureEngine: @unchecked Sendable {
             highlightClippingRatio: clipRatio,
             shadowRatio: metrics.shadowRatio,
             rationale: finalEV == 0.0 ?
-                "Ánh sáng cân bằng · Giữ EV chuẩn tự nhiên" :
-                String(format: "Bảo toàn vùng sáng · Giảm %+.1f EV", finalEV)
+                "Balanced Light · Natural EV" :
+                String(format: "Highlight protection · %+.1f EV", finalEV)
         )
     }
 

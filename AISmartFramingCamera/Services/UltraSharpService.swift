@@ -52,7 +52,7 @@ public final class UltraSharpService: @unchecked Sendable {
         progressHandler(UltraSharpProgressInfo(
             phase: .lockingCamera,
             percentage: 0.06,
-            message: "Đang chụp Ultra Sharp 12MP..."
+            message: "Capturing Ultra Sharp 12MP..."
         ))
 
         // BƯỚC 1: Chụp chùm 4-5 frame nén Full 12MP theo cơ chế Streaming siêu nhẹ RAM
@@ -64,7 +64,7 @@ public final class UltraSharpService: @unchecked Sendable {
                 progressHandler(UltraSharpProgressInfo(
                     phase: .capturing(current: current, total: total),
                     percentage: pct,
-                    message: "Đang thu khung hình \(current)/\(total)..."
+                    message: "Capturing frame \(current)/\(total)..."
                 ))
             },
             completion: { [weak self] result in
@@ -77,7 +77,7 @@ public final class UltraSharpService: @unchecked Sendable {
                     progressHandler(UltraSharpProgressInfo(
                         phase: .failed(reason: error.localizedDescription),
                         percentage: 0.0,
-                        message: "Lỗi chụp chùm"
+                        message: "Burst capture error"
                     ))
                     completion(.failure(error))
 
@@ -123,7 +123,7 @@ public final class UltraSharpService: @unchecked Sendable {
         progressHandler(UltraSharpProgressInfo(
             phase: .selectingReference,
             percentage: 0.48,
-            message: "Đang chọn frame gốc nét nhất..."
+            message: "Selecting sharpest reference frame..."
         ))
 
         let sortedShots = shots.sorted { $0.sharpnessScore > $1.sharpnessScore }
@@ -215,7 +215,7 @@ public final class UltraSharpService: @unchecked Sendable {
             progressHandler(UltraSharpProgressInfo(
                 phase: .aligning(current: step, total: totalSecondary),
                 percentage: progressPct,
-                message: "Đang căn chỉnh C++ & gộp \(step)/\(totalSecondary)..."
+                message: "Aligning & merging \(step)/\(totalSecondary)..."
             ))
 
             autoreleasepool {
@@ -258,7 +258,7 @@ public final class UltraSharpService: @unchecked Sendable {
         progressHandler(UltraSharpProgressInfo(
             phase: .sharpening,
             percentage: 0.92,
-            message: "Đang tái tạo vi chi tiết & bảo toàn dải sáng..."
+            message: "Reconstructing detail & dynamic range..."
         ))
 
         guard let finalizeCB = queue.makeCommandBuffer(),
@@ -297,7 +297,7 @@ public final class UltraSharpService: @unchecked Sendable {
         progressHandler(UltraSharpProgressInfo(
             phase: .encodingAndSaving,
             percentage: 0.97,
-            message: "Đang hoàn tất ảnh 12MP..."
+            message: "Finalizing 12MP photo..."
         ))
 
         guard let finalCGImage = metalEngine.makeCGImage(
@@ -336,7 +336,7 @@ public final class UltraSharpService: @unchecked Sendable {
         progressHandler(UltraSharpProgressInfo(
             phase: .completed,
             percentage: 1.0,
-            message: "Hoàn tất Ultra Sharp"
+            message: "Ultra Sharp Complete"
         ))
 
         completion(.success(UltraSharpFusionResult(

@@ -201,7 +201,7 @@ public final class VideoMotionTrackingEngine: @unchecked Sendable {
 
         let graph: CachedVideoTrackGraph
         if canReuseCachedGraph, let cached = candidateCachedGraph {
-            progressHandler(0.84, "Đang theo dõi chủ thể...")
+            progressHandler(0.84, "Tracking subject...")
             graph = cached
         } else {
             graph = try await buildTrackGraphSinglePassNV12(
@@ -210,12 +210,12 @@ public final class VideoMotionTrackingEngine: @unchecked Sendable {
                 anchorTimestamp: anchorTimestamp,
                 selectedSubject: selectedSubject
             ) { p in
-                progressHandler(p * 0.88, "Đang theo dõi chủ thể...")
+                progressHandler(p * 0.88, "Tracking subject...")
             }
         }
 
         try Task.checkCancellation()
-        progressHandler(0.92, "Đang ổn định khung hình...")
+        progressHandler(0.92, "Stabilizing frame...")
 
         let anchorFrameIdx = graph.nearestFrameIndex(to: anchorTimestamp)
         let frameSubjects = graph.detectionsAtFrame(anchorFrameIdx)
@@ -244,7 +244,7 @@ public final class VideoMotionTrackingEngine: @unchecked Sendable {
             MotionTrackSidecarStore.save(sidecar)
         }
 
-        progressHandler(1.0, "Hoàn tất")
+        progressHandler(1.0, "Done")
         let elapsed = ProcessInfo.processInfo.systemUptime - startUptime
         return (graph, result, elapsed)
     }
@@ -887,7 +887,7 @@ public final class VideoMotionTrackingEngine: @unchecked Sendable {
                 let box = VideoUprightCoordinateMapper.visionToUprightTopLeft(obs.boundingBox)
                 guard box.width * box.height >= 0.004 else { continue }
                 let headY = Self.matchHeadY(forPersonBox: box, faces: faceBoxes)
-                rawCandidates.append((box, headY, obs.confidence, .person, "Người"))
+                rawCandidates.append((box, headY, obs.confidence, .person, "Person"))
             }
         }
 
@@ -895,7 +895,7 @@ public final class VideoMotionTrackingEngine: @unchecked Sendable {
             for obs in animals where obs.confidence >= 0.35 {
                 let box = VideoUprightCoordinateMapper.visionToUprightTopLeft(obs.boundingBox)
                 guard box.width * box.height >= 0.005 else { continue }
-                rawCandidates.append((box, -1.0, obs.confidence, .animal, "Thú cưng"))
+                rawCandidates.append((box, -1.0, obs.confidence, .animal, "Pet"))
             }
         }
 
@@ -926,7 +926,7 @@ public final class VideoMotionTrackingEngine: @unchecked Sendable {
                     width: min(1.0, face.width * 2.10),
                     height: min(1.0, face.height * 2.40)
                 ).intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
-                rawCandidates.append((expanded, Float(face.minY), 0.72, .person, "Người"))
+                rawCandidates.append((expanded, Float(face.minY), 0.72, .person, "Person"))
             }
         }
 
@@ -1069,11 +1069,11 @@ public final class VideoMotionTrackingEngine: @unchecked Sendable {
         var raw: [(box: CGRect, headY: Float, conf: Float, cat: MotionSubjectCategory, label: String)] = []
         for h in (humanReq.results ?? []) where h.confidence >= 0.30 {
             let box = VideoUprightCoordinateMapper.visionToUprightTopLeft(h.boundingBox)
-            raw.append((box, Self.matchHeadY(forPersonBox: box, faces: faces), h.confidence, .person, "Người"))
+            raw.append((box, Self.matchHeadY(forPersonBox: box, faces: faces), h.confidence, .person, "Person"))
         }
         for a in (animalReq.results ?? []) where a.confidence >= 0.35 {
             let box = VideoUprightCoordinateMapper.visionToUprightTopLeft(a.boundingBox)
-            raw.append((box, -1.0, a.confidence, .animal, "Thú cưng"))
+            raw.append((box, -1.0, a.confidence, .animal, "Pet"))
         }
         let merged = Self.classAwareNMS(raw, maxCount: maxDetectionsPerFrame)
         return merged.enumerated().map { idx, m in

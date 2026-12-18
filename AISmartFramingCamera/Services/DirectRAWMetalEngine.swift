@@ -241,17 +241,17 @@ public enum DirectRAWEngineError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .metalUnavailable:
-            return "Thiết bị không có Metal GPU sẵn sàng cho Direct RAW."
+            return "Metal GPU unavailable for Direct RAW."
         case .pipelineCompilationFailed(let fn):
-            return "Không thể khởi tạo Metal kernel Direct RAW (\(fn))."
+            return "Could not initialize Direct RAW Metal kernel (\(fn))."
         case .emptyBurst:
-            return "Không có khung hình Bayer RAW hợp lệ để gộp."
+            return "No valid Bayer RAW frames to merge."
         case .invalidFrameDimensions:
-            return "Kích thước khung hình Bayer RAW không hợp lệ."
+            return "Invalid Bayer RAW frame dimensions."
         case .gpuExecutionFailed(let detail):
             return "Lỗi thực thi GPU Direct RAW: \(detail)"
         case .cancelled:
-            return "Đã hủy xử lý Direct RAW."
+            return "Direct RAW processing cancelled."
         }
     }
 }
@@ -503,7 +503,7 @@ public final class DirectRAWMetalEngine: @unchecked Sendable {
 
         // MARK: - Phase 1 (Half-Res CFA): Unpack, 3-Level Alignment & HDR+ 2D DFT Wiener Merge
         // Strict `autoreleasepool` scopes keep peak memory flat (<= 152 MB) even for 12–16 frames on 4 GB iPhone XS!
-        progress?(0.18, "Đang chuẩn hóa cảm biến Bayer...")
+        progress?(0.18, "Normalizing Bayer sensor data...")
         var mergedPlanesTex: MTLTexture? = nil
         var sabreConfTex: MTLTexture? = nil
         var mergedCount: Int = 1
@@ -627,7 +627,7 @@ public final class DirectRAWMetalEngine: @unchecked Sendable {
             for (altIdx, altFrame) in altFrames.enumerated() {
                 if isCancelled?() == true { throw DirectRAWEngineError.cancelled }
                 let frac = Float(altIdx + 1) / Float(max(1, altFrames.count))
-                progress?(0.22 + frac * 0.42, "Đang gộp DFT khung \(altIdx + 2)/\(frames.count)...")
+                progress?(0.22 + frac * 0.42, "DFT merging frame \(altIdx + 2)/\(frames.count)...")
 
                 // Per-frame autoreleasepool drains 24.4 MB mapped Data + 2 MTLCommandBuffers immediately on each frame!
                 // Without this, 12–16 frames pin ~390 MB of autoreleased pages and trigger iOS Jetsam OOM kills!
@@ -823,7 +823,7 @@ public final class DirectRAWMetalEngine: @unchecked Sendable {
 
         // MARK: - Phase 2 (Full-Res): Demosaic + Color Science + 5-Level Laplacian LTM + Split Denoise
         // Strictly release each transient texture the instant its downstream stage completes!
-        progress?(0.70, "Đang nội suy màu & cân bằng dải sáng...")
+        progress?(0.70, "Demosaicing & tone mapping...")
 
         var linearDNGData: Data? = nil
         var p3DenoisedTex: MTLTexture? = nil
@@ -982,7 +982,7 @@ public final class DirectRAWMetalEngine: @unchecked Sendable {
             }
 
             // 2C. Apply LTM + Display P3 OETF -> compact 10-bit rgb10a2Unorm (48.8 MB), THEN immediately release linearP3Full (97.6 MB)!
-            progress?(0.84, "Đang khử nhiễu màu & làm nét đa tần số...")
+            progress?(0.84, "Chroma denoise & multi-band sharpening...")
             let gammaTex = try makeTex(.rgb10a2Unorm, fullW, fullH)
             var su = DRSplitDenoiseUniformsMetal(
                 fullWidth: UInt32(fullW), fullHeight: UInt32(fullH),
@@ -1229,7 +1229,7 @@ public final class DirectRAWMetalEngine: @unchecked Sendable {
         )
 
         let elapsedMs = (CFAbsoluteTimeGetCurrent() - startTime) * 1000.0
-        progress?(1.0, "Hoàn tất Direct RAW")
+        progress?(1.0, "Direct RAW Complete")
 
         return DirectRAWProcessingResult(
             outputImage: orientedCG,

@@ -103,14 +103,14 @@ public enum AICloudProvider: String, CaseIterable, Identifiable, Codable, Sendab
     public var displayName: String {
         switch self {
         case .pollinations: return "Pollinations AI (enter.pollinations.ai)"
-        case .googleGemini: return "Google AI Studio (Gemini 2026 • Miễn phí)"
-        case .groq:         return "Groq Cloud (LPU Siêu tốc • Miễn phí)"
-        case .openRouter:   return "OpenRouter (Đa Model 2026)"
+        case .googleGemini: return "Google AI Studio (Gemini 2026 • Free)"
+        case .groq:         return "Groq Cloud (Ultra-Fast LPU • Free)"
+        case .openRouter:   return "OpenRouter (Multi-Model 2026)"
         case .openAI:       return "OpenAI API (GPT-4o / GPT-4.1)"
         case .anthropic:    return "Anthropic API (Claude 3.7 / 3.5)"
         case .xAI:          return "xAI API (Grok 2 Vision)"
         case .deepSeek:     return "DeepSeek API (VL2 / V3)"
-        case .custom:       return "Tùy chỉnh (OpenAI-Compatible)"
+        case .custom:       return "Custom (OpenAI-Compatible)"
         }
     }
 
@@ -130,15 +130,15 @@ public enum AICloudProvider: String, CaseIterable, Identifiable, Codable, Sendab
 
     public var summarySubtitle: String {
         switch self {
-        case .googleGemini: return "Google AI Studio · Gemini 3.1 / 3.5 / 3.6 / 3.8 Miễn phí · Nhanh ~2s"
-        case .groq:         return "Chip LPU chuyên dụng · Thị giác siêu tốc < 0.6s · Miễn phí"
-        case .openRouter:   return "Cổng đa mô hình Vision · Tự xoay vòng dự phòng khi bận"
-        case .pollinations: return "Cổng AI mở Pollinations · Tốc độ nhanh · Tiết kiệm"
+        case .googleGemini: return "Google AI Studio · Free Gemini 3.1 / 3.5 / 3.6 / 3.8 · Fast ~2s"
+        case .groq:         return "Dedicated LPU · Ultra-fast vision (< 0.6s) · Free"
+        case .openRouter:   return "Multi-model Vision gateway · Auto-fallback when busy"
+        case .pollinations: return "Open Pollinations AI gateway · Fast & affordable"
         case .openAI:       return "OpenAI trực tiếp · GPT-4o / GPT-4.1 / GPT-5 Vision"
         case .anthropic:    return "Anthropic trực tiếp · Claude Sonnet Vision"
         case .deepSeek:     return "DeepSeek API · VL2 / V3"
         case .xAI:          return "xAI trực tiếp · Grok Vision"
-        case .custom:       return "Máy chủ tương thích chuẩn OpenAI (/v1/chat/completions)"
+        case .custom:       return "OpenAI-compatible endpoint (/v1/chat/completions)"
         }
     }
 
@@ -184,15 +184,15 @@ public enum AICloudProvider: String, CaseIterable, Identifiable, Codable, Sendab
 
     public var keyPlaceholder: String {
         switch self {
-        case .pollinations: return "Dán Pollinations Key (từ enter.pollinations.ai)..."
-        case .googleGemini: return "Dán Google AI Studio Key (AIzaSy... / AQ....)"
-        case .groq:         return "Dán Groq API Key (gsk_...)"
-        case .openRouter:   return "Dán OpenRouter Key (sk-or-v1-...)"
-        case .openAI:       return "Dán OpenAI API Key (sk-proj-...)"
-        case .anthropic:    return "Dán Anthropic Key (sk-ant-...)"
-        case .deepSeek:     return "Dán DeepSeek API Key (sk-...)"
-        case .xAI:          return "Dán xAI API Key (xai-...)"
-        case .custom:       return "Dán Bearer API Key..."
+        case .pollinations: return "Paste Pollinations Key (from enter.pollinations.ai)..."
+        case .googleGemini: return "Paste Google AI Studio Key (AIzaSy... / AQ....)"
+        case .groq:         return "Paste Groq API Key (gsk_...)"
+        case .openRouter:   return "Paste OpenRouter Key (sk-or-v1-...)"
+        case .openAI:       return "Paste OpenAI API Key (sk-proj-...)"
+        case .anthropic:    return "Paste Anthropic Key (sk-ant-...)"
+        case .deepSeek:     return "Paste DeepSeek API Key (sk-...)"
+        case .xAI:          return "Paste xAI API Key (xai-...)"
+        case .custom:       return "Paste Bearer API Key..."
         }
     }
 
@@ -299,32 +299,32 @@ public enum AIVisionModel: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .pollinationsGPT54Nano:  return "GPT-5.4 Nano (Pollinations • Miễn phí 100%)"
-        case .pollinationsGPT54Mini:  return "GPT-5.4 Mini (Pollinations • Miễn phí 100%)"
+        case .pollinationsGPT54Nano:  return "GPT-5.4 Nano (Pollinations • 100% Free)"
+        case .pollinationsGPT54Mini:  return "GPT-5.4 Mini (Pollinations • 100% Free)"
         case .pollinationsOpenAI:     return "GPT-4o Mini (Pollinations AI • Cần Pollen)"
-        case .gemini35FlashLiteDirect: return "Gemini 3.5 Flash-Lite (Ổn định & nhanh ~2.5–4s · Free GA · Khuyên dùng)"
-        case .geminiFlashLiteLatest:   return "Gemini Flash-Lite Latest (Tự cập nhật lâu dài · Free)"
-        case .gemini31FlashLiteDirect: return "Gemini 3.1 Flash-Lite (Nhẹ & nhanh · Free GA)"
-        case .gemini36FlashDirect:     return "Gemini 3.6 Flash (Tọa độ chuẩn xác cao · Free GA)"
-        case .gemini38FlashDirect:     return "Gemini 3.8 Flash (Thế hệ 3.8 mới · Tư duy bố cục sâu · Free)"
-        case .gemini4HydrogenDirect:   return "Gemini 4 Hydrogen (Thử nghiệm · Tự dự phòng khi bận)"
-        case .gemini20FlashFree:      return "Gemini 2.0 Flash (OpenRouter • Miễn phí)"
-        case .groqLlama4Scout:        return "Llama 4 Scout 17B Vision (Groq LPU • Chuyên Ảnh • Free)"
-        case .groqLlama4Maverick:     return "Llama 4 Maverick 17B Vision (Groq LPU • Siêu tốc • Free)"
-        case .groqQwen38:             return "Qwen 3.8 27B Vision (Groq LPU Siêu tốc • Free)"
-        case .groqLlama32_11BDirect:  return "Llama 3.2 11B Vision (Groq • Cũ/Ngừng hỗ trợ)"
-        case .groqLlama32_90BDirect:  return "Llama 3.2 90B Vision (Groq • Cũ/Ngừng hỗ trợ)"
-        case .freeVision:         return "Gemma 4 31B Vision (Miễn phí)"
-        case .gemini25FlashFree:  return "Gemini 2.5 Flash (OpenRouter • Miễn phí)"
-        case .qwen25VL72BFree:    return "Qwen 2.5 VL 72B (Bậc thầy Bố cục & Màu • Miễn phí)"
-        case .qwen25VL32BFree:    return "Qwen 2.5 VL 32B (Chuyên gia Nhiếp ảnh • Miễn phí)"
-        case .qwen3VLFree:        return "Qwen 3 VL 32B (Miễn phí)"
-        case .llama4MaverickFree: return "Llama 4 Maverick 17B (Miễn phí)"
-        case .llama4ScoutFree:    return "Llama 4 Scout 17B (OpenRouter • Miễn phí)"
-        case .pixtral12BFree:     return "Mistral Pixtral 12B Vision (Nhiếp ảnh • Miễn phí)"
-        case .kimiVLThinkingFree: return "Kimi VL Thinking (Suy luận Bố cục 3D • Miễn phí)"
-        case .autoStrongest:      return "Tự động chọn Model 2026 mạnh nhất"
-        case .gemini31FlashLite:  return "Gemini 3.1 Flash Lite (2026 Siêu tốc)"
+        case .gemini35FlashLiteDirect: return "Gemini 3.5 Flash-Lite (Fast ~2.5–4s · Free GA · Recommended)"
+        case .geminiFlashLiteLatest:   return "Gemini Flash-Lite Latest (Auto-updated · Free)"
+        case .gemini31FlashLiteDirect: return "Gemini 3.1 Flash-Lite (Light & fast · Free GA)"
+        case .gemini36FlashDirect:     return "Gemini 3.6 Flash (High coordinate precision · Free GA)"
+        case .gemini38FlashDirect:     return "Gemini 3.8 Flash (Deep composition reasoning · Free)"
+        case .gemini4HydrogenDirect:   return "Gemini 4 Hydrogen (Experimental · Auto-fallback)"
+        case .gemini20FlashFree:      return "Gemini 2.0 Flash (OpenRouter • Free)"
+        case .groqLlama4Scout:        return "Llama 4 Scout 17B Vision (Groq LPU • Free)"
+        case .groqLlama4Maverick:     return "Llama 4 Maverick 17B Vision (Groq LPU • Fast • Free)"
+        case .groqQwen38:             return "Qwen 3.8 27B Vision (Groq LPU • Fast • Free)"
+        case .groqLlama32_11BDirect:  return "Llama 3.2 11B Vision (Groq • Legacy)"
+        case .groqLlama32_90BDirect:  return "Llama 3.2 90B Vision (Groq • Legacy)"
+        case .freeVision:         return "Gemma 4 31B Vision (Free)"
+        case .gemini25FlashFree:  return "Gemini 2.5 Flash (OpenRouter • Free)"
+        case .qwen25VL72BFree:    return "Qwen 2.5 VL 72B (Framing & Color • Free)"
+        case .qwen25VL32BFree:    return "Qwen 2.5 VL 32B (Photography • Free)"
+        case .qwen3VLFree:        return "Qwen 3 VL 32B (Free)"
+        case .llama4MaverickFree: return "Llama 4 Maverick 17B (Free)"
+        case .llama4ScoutFree:    return "Llama 4 Scout 17B (OpenRouter • Free)"
+        case .pixtral12BFree:     return "Mistral Pixtral 12B Vision (Photography • Free)"
+        case .kimiVLThinkingFree: return "Kimi VL Thinking (3D Framing Reasoning • Free)"
+        case .autoStrongest:      return "Auto-select Strongest 2026 Model"
+        case .gemini31FlashLite:  return "Gemini 3.1 Flash Lite (Ultra-Fast)"
         case .gemini31Pro:        return "Gemini 3.1 Pro (2026 Cao cấp)"
         case .gemini37Flash:      return "Gemini 3.7 Flash"
         case .gemini36Flash:      return "Gemini 3.6 Flash"
@@ -344,7 +344,7 @@ public enum AIVisionModel: String, CaseIterable, Identifiable {
         case .gpt41Mini:          return "OpenAI GPT-4.1 Mini (Tiết kiệm)"
         case .o1:                 return "OpenAI o1 Reasoning Vision"
         case .o3Mini:             return "OpenAI o3-mini Vision (2026)"
-        case .o4MiniHigh:         return "OpenAI o4-mini High (Suy luận ảnh)"
+        case .o4MiniHigh:         return "OpenAI o4-mini High (Image Reasoning)"
         case .gpt4oMini:          return "OpenAI GPT-4o Mini"
         case .claude45Sonnet:     return "Claude 4.5 Sonnet Vision (2026)"
         case .claude4Sonnet:      return "Claude 4 Sonnet Vision"
@@ -389,7 +389,7 @@ public enum AIVisionModel: String, CaseIterable, Identifiable {
         case .llama4ScoutFree:        return "Llama 4 Scout"
         case .pixtral12BFree:         return "Pixtral 12B"
         case .kimiVLThinkingFree:     return "Kimi VL 3D"
-        case .autoStrongest:          return "Auto Mạnh Nhất"
+        case .autoStrongest:          return "Auto Best"
         case .gemini31FlashLite:      return "Gemini 3.1 Lite"
         case .gemini31Pro:            return "Gemini 3.1 Pro"
         case .gemini37Flash:          return "Gemini 3.7 Flash"
@@ -432,23 +432,23 @@ public enum AIVisionModel: String, CaseIterable, Identifiable {
     public var subtitle: String {
         switch self {
         case .pollinationsGPT54Nano, .pollinationsGPT54Mini:
-            return "Phân tích ảnh trực tiếp từ Pollinations AI — Miễn phí 100%, không tốn Pollen"
+            return "Direct Pollinations AI image analysis — 100% free, no Pollen required"
         case .pollinationsOpenAI:
-            return "Phân tích ảnh qua GPT-4o Mini trên Pollinations AI (yêu cầu tài khoản có Pollen)"
+            return "Image analysis via GPT-4o Mini on Pollinations AI (requires Pollen)"
         case .gemini31FlashLiteDirect, .gemini35FlashLiteDirect, .geminiFlashLiteLatest, .gemini36FlashDirect, .gemini38FlashDirect, .gemini4HydrogenDirect:
-            return "Trực tiếp Google AI Studio 2026 — Thị giác miễn phí & ổn định lâu dài"
+            return "Direct Google AI Studio 2026 — Free & stable vision"
         case .groqLlama4Scout, .groqLlama4Maverick, .groqQwen38:
-            return "Groq LPU chip chuyên dụng — Nhận diện thị giác siêu tốc < 0.6 giây hoàn toàn miễn phí"
+            return "Groq LPU — Ultra-fast free vision (< 0.6s)"
         case .groqLlama32_11BDirect, .groqLlama32_90BDirect:
-            return "Groq LPU chip chuyên dụng — Model cũ (khuyến nghị dùng Llama 4 Scout / Qwen)"
+            return "Groq LPU — Legacy model (recommend Llama 4 Scout / Qwen)"
         case .gemini20FlashFree, .freeVision, .gemini25FlashFree, .qwen25VL72BFree, .qwen25VL32BFree, .qwen3VLFree, .llama4MaverickFree, .llama4ScoutFree, .pixtral12BFree, .kimiVLThinkingFree:
-            return "Model chuyên Nhiếp ảnh & Thị giác miễn phí qua OpenRouter — tự động xoay vòng dự phòng"
+            return "Free photography & vision models via OpenRouter with auto-fallback"
         case .gemini31FlashLite, .gemini25Flash, .gemini20Flash, .gemini15Flash8B, .gpt5Mini, .gpt41Mini, .gpt4oMini, .o3Mini:
-            return "Tốc độ phản hồi cực nhanh (<1.2s), tối ưu tiết kiệm token"
+            return "Ultra-fast response (< 1.2s), token-efficient"
         case .gemini31Pro, .gemini25Pro, .gemini20ProExp, .gpt5, .gpt45, .gpt4o, .claude45Sonnet, .claude4Sonnet, .claude37Sonnet, .o1, .o4MiniHigh:
-            return "Độ chính xác bố cục & thẩm mỹ nhiếp ảnh đỉnh cao 2026"
+            return "Top-tier framing precision and photographic aesthetics"
         default:
-            return "Mô hình thị giác đa phương thức thế hệ mới 2026"
+            return "Next-generation multimodal vision model"
         }
     }
 
@@ -810,7 +810,7 @@ public struct GeminiColorRecipe {
         tintShift: 0.0,
         exposureBias: 0.0,
         colorGrade: .softwarm,
-        diagnosis: "Màu sắc tự nhiên cân bằng"
+        diagnosis: "Balanced natural colors"
     )
 }
 
@@ -846,7 +846,7 @@ public struct GeminiStructuredFramingOutput: Codable {
             "suggested_zoom": suggested_zoom ?? 1.0,
             "composition_rule": composition_rule ?? "golden_ratio",
             "scene_type": scene_type ?? "general",
-            "explanation": explanation ?? "AI phân tích bố cục hoàn tất",
+            "explanation": explanation ?? "AI composition analysis complete",
             "recommended_preset": recommended_preset ?? ""
         ]
         if let tx = target_x { dict["target_x"] = tx }
@@ -1045,30 +1045,30 @@ public enum GeminiError: LocalizedError {
         let providerName = GeminiService.shared.selectedProvider.displayName
         switch self {
         case .noAPIKey:
-            return "Chưa cài đặt API Key. Mở Cài đặt để nhập key cho \(providerName)."
+            return "No API Key set. Open Settings to add a key for \(providerName)."
         case .invalidAPIKey(let msg):
-            return "API Key không hợp lệ (\(providerName)): \(msg)."
+            return "Invalid API Key (\(providerName)): \(msg)."
         case .insufficientCredits:
-            return "Tài khoản \(providerName) không đủ số dư/credits. Đã chuyển sang AI Neural Engine cục bộ."
+            return "Insufficient \(providerName) credits. Switched to on-device Neural Engine."
         case .freeQuotaReached:
-            return "\(providerName) đang giới hạn lượt yêu cầu. Đang dùng AI Neural Engine cục bộ."
+            return "\(providerName) rate limited. Using on-device Neural Engine."
         case .rateLimited(let msg):
-            return "Model \(providerName) tạm thời bận hoặc hết hạn mức/quota: \(msg)."
+            return "\(providerName) model busy or quota reached: \(msg)."
         case .imageConversionFailed:
-            return "Không thể chuyển đổi ảnh gửi AI."
+            return "Could not encode image for AI."
         case .invalidURL:
-            return "URL API không hợp lệ."
+            return "Invalid API URL."
         case .networkError(let e):
-            return "Lỗi mạng: \(e.localizedDescription)"
+            return "Network error: \(e.localizedDescription)"
         case .invalidResponse:
-            return "Dữ liệu \(providerName) trả về không đúng định dạng."
+            return "Unexpected response format from \(providerName)."
         case .parseError(let msg):
             return "Lỗi AI (\(msg))"
         case .allModelsFailed(let msg):
-            if msg.isEmpty || msg.contains("đều bận") {
-                return "Tất cả model của \(providerName) đều bận hoặc hết hạn mức. Đang dùng AI Neural Engine cục bộ."
+            if msg.isEmpty || (msg.contains("đều bận") || msg.contains("busy")) {
+                return "All \(providerName) models are busy or out of quota. Using on-device AI."
             }
-            return "Các model \(providerName) đều bận: \(msg)"
+            return "\(providerName) models busy: \(msg)"
         }
     }
 }
@@ -1472,7 +1472,7 @@ public final class GeminiService: ObservableObject {
             }
         }
         guard let url = URL(string: modelsURLStr) else {
-            return (false, "URL danh sách model không hợp lệ")
+            return (false, "Invalid model list URL")
         }
 
         await MainActor.run { self.isFetchingModels = true }
@@ -1487,10 +1487,10 @@ public final class GeminiService: ObservableObject {
             let (data, response) = try await urlSession.data(for: request)
             guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
                 let code = (response as? HTTPURLResponse)?.statusCode ?? -1
-                return (false, "HTTP \(code) khi tải danh sách model")
+                return (false, "HTTP \(code) loading model list")
             }
             guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-                return (false, "Định dạng danh sách model không khớp")
+                return (false, "Unexpected model list format")
             }
             var ids: [String] = []
             var descriptions: [String: String] = [:]
@@ -1547,7 +1547,7 @@ public final class GeminiService: ObservableObject {
                 }
             }
             guard !ids.isEmpty else {
-                return (false, "Không tìm thấy model nào từ danh sách trả về")
+                return (false, "No models found in response")
             }
             let prioritized = ids.sorted { a, b in
                 let al = a.lowercased(), bl = b.lowercased()
@@ -1573,9 +1573,9 @@ public final class GeminiService: ObservableObject {
                 self.discoveredModels = capped
                 self.discoveredModelDescriptions = finalDescriptions
             }
-            return (true, "Đã tải \(capped.count) model từ \(selectedProvider.shortBadge) API")
+            return (true, "Loaded \(capped.count) models from \(selectedProvider.shortBadge) API")
         } catch {
-            return (false, "Lỗi tải model: \(error.localizedDescription)")
+            return (false, "Error loading models: \(error.localizedDescription)")
         }
     }
 
@@ -1683,13 +1683,13 @@ public final class GeminiService: ObservableObject {
     public func testAPIKey(completion: @escaping (Bool, String) -> Void) {
         let key = apiKey
         guard !key.isEmpty else {
-            completion(false, "API Key cho \(selectedProvider.displayName) đang trống. Hãy nhập hoặc dán API Key.")
+            completion(false, "API Key for \(selectedProvider.displayName) is empty. Paste a key first.")
             return
         }
 
         let testCandidates = AIVisionModel.fallbackChain(selected: selectedModel, customModelName: customModelName, provider: selectedProvider)
         guard !testCandidates.isEmpty else {
-            completion(false, "Không tìm thấy model phù hợp.")
+            completion(false, "No compatible model found.")
             return
         }
 
@@ -1705,14 +1705,14 @@ public final class GeminiService: ObservableObject {
         completion: @escaping (Bool, String) -> Void
     ) {
         guard index < candidates.count else {
-            completion(false, "Đã thử các model của \(selectedProvider.displayName) nhưng kết nối không thành công. Hãy kiểm tra API key hoặc hạn mức của tài khoản.")
+            completion(false, "Could not connect to \(selectedProvider.displayName). Check your API key or quota.")
             return
         }
 
         let testModel = candidates[index]
         let useInteractions = selectedProvider == .googleGemini && Self.usesInteractionsEndpoint(for: testModel) && !forceGenerateContent
         guard let url = buildURL(for: testModel, key: key, forceGenerateContent: forceGenerateContent) else {
-            completion(false, "URL không hợp lệ.")
+            completion(false, "Invalid URL.")
             return
         }
 
@@ -1758,12 +1758,12 @@ public final class GeminiService: ObservableObject {
             let latency = Int((CACurrentMediaTime() - startTime) * 1000)
 
             if let error = error {
-                DispatchQueue.main.async { completion(false, "Lỗi mạng: \(error.localizedDescription)") }
+                DispatchQueue.main.async { completion(false, "Network error: \(error.localizedDescription)") }
                 return
             }
 
             guard let data = data, let http = response as? HTTPURLResponse else {
-                DispatchQueue.main.async { completion(false, "Không nhận được phản hồi từ \(self.selectedProvider.displayName).") }
+                DispatchQueue.main.async { completion(false, "No response from \(self.selectedProvider.displayName).") }
                 return
             }
 
@@ -1771,14 +1771,14 @@ public final class GeminiService: ObservableObject {
                 DispatchQueue.main.async {
                     self.lastModelUsed = testModel
                     self.lastLatencyMs = latency
-                    completion(true, "✅ Kết nối thành công! [\(self.selectedProvider.displayName)] Đang dùng: \(testModel) (Độ trễ: \(latency)ms)")
+                    completion(true, "✅ Connected! [\(self.selectedProvider.displayName)] Model: \(testModel) (\(latency)ms)")
                 }
             } else if useInteractions && (http.statusCode == 404 || http.statusCode == 400) {
                 self.testModelCandidate(candidates: candidates, index: index, key: key, forceGenerateContent: true, completion: completion)
             } else if http.statusCode == 429,
                       testModel.hasSuffix(":free") || testModel == "openrouter/free" {
                 DispatchQueue.main.async {
-                    completion(false, "❌ \(self.selectedProvider.displayName) đang giới hạn lượt miễn phí. Kiểm tra này cũng tính là một yêu cầu API.")
+                    completion(false, "❌ \(self.selectedProvider.displayName) rate limit reached. Connection tests also count as API requests.")
                 }
             } else if http.statusCode == 404 || http.statusCode == 429 || http.statusCode == 503 || http.statusCode == 502 {
                 self.testModelCandidate(candidates: candidates, index: index + 1, key: key, completion: completion)
@@ -1840,17 +1840,17 @@ public final class GeminiService: ObservableObject {
 
         let summary: String
         if avgLuma < 0.25 {
-            summary = "Thiếu sáng / Chụp đêm (Low-light)"
+            summary = "Low-light / Night"
         } else if avgLuma > 0.75 {
-            summary = "Thừa sáng / Chói nắng (Overexposed)"
+            summary = "Overexposed / Harsh Light"
         } else if contrastScore > 0.28 {
-            summary = "Tương phản mạnh / Ngược sáng (High Contrast / Backlit)"
+            summary = "High Contrast / Backlit"
         } else if warmthCast > 0.25 {
-            summary = "Ám vàng / Ánh sáng ấm hoàng hôn hoặc đèn sợi đốt (Warm Cast)"
+            summary = "Warm Cast (Sunset / Tungsten)"
         } else if warmthCast < -0.25 {
-            summary = "Ám xanh / Ánh sáng lạnh hoặc bóng râm (Cool Cast)"
+            summary = "Cool Cast (Shade / Overcast)"
         } else {
-            summary = "Ánh sáng tự nhiên cân bằng (Balanced Daylight)"
+            summary = "Balanced Daylight"
         }
 
         return ImageColorMetrics(
@@ -1989,7 +1989,7 @@ public final class GeminiService: ObservableObject {
             colorGrade = .softwarm
         }
 
-        let diagnosis = "AI Cục bộ: Tự động cân bằng sáng tối (\(String(format: "%+.2f", exposureBias))EV) & sắc độ cảm biến"
+        let diagnosis = "On-Device AI: Auto exposure (\(String(format: "%+.2f", exposureBias))EV) & color balance"
 
         return GeminiColorRecipe(
             temperatureK: 5500,
@@ -2091,7 +2091,7 @@ public final class GeminiService: ObservableObject {
             // Offline mode or no API key: use local engine and scene intelligence.
             let localPreset = effectiveScene.recommendedFilter
             let localRecipe = Self.generateLocalColorRecipe(from: metrics, sceneType: effectiveScene)
-            let explanation = "\(localPreset.displayName): Phù hợp bối cảnh \(effectiveScene.localizedName) (AI Cục bộ)"
+            let explanation = "\(localPreset.displayName): Matches \(effectiveScene.localizedName) (On-Device AI)"
             completion(.success((preset: localPreset, recipe: localRecipe, explanation: explanation, latencyMs: 25)))
             return
         }
@@ -2100,13 +2100,13 @@ public final class GeminiService: ObservableObject {
             switch result {
             case .success(let framing):
                 let preset = framing.recommendedPreset
-                let explanation = framing.presetExplanation.isEmpty ? "\(preset.displayName): Phù hợp nhất với bối cảnh ánh sáng" : framing.presetExplanation
+                let explanation = framing.presetExplanation.isEmpty ? "\(preset.displayName): Best match for current lighting" : framing.presetExplanation
                 completion(.success((preset: preset, recipe: framing.colorRecipe, explanation: explanation, latencyMs: framing.latencyMs)))
             case .failure:
                 // Fallback gracefully to local intelligence
                 let localPreset = effectiveScene.recommendedFilter
                 let localRecipe = Self.generateLocalColorRecipe(from: metrics, sceneType: effectiveScene)
-                let explanation = "\(localPreset.displayName): Phù hợp bối cảnh \(effectiveScene.localizedName) (AI Cục bộ)"
+                let explanation = "\(localPreset.displayName): Matches \(effectiveScene.localizedName) (On-Device AI)"
                 completion(.success((preset: localPreset, recipe: localRecipe, explanation: explanation, latencyMs: 30)))
             }
         }
@@ -2165,7 +2165,7 @@ public final class GeminiService: ObservableObject {
         completion: @escaping (Result<GeminiFramingResponse, GeminiError>) -> Void
     ) {
         guard index < chain.count else {
-            let finalMsg = lastErrorMsg.isEmpty ? "Tất cả model của \(selectedProvider.displayName) đều bận." : lastErrorMsg
+            let finalMsg = lastErrorMsg.isEmpty ? "All \(selectedProvider.displayName) models are busy." : lastErrorMsg
             completion(.failure(.allModelsFailed(finalMsg)))
             return
         }
@@ -2426,7 +2426,7 @@ public final class GeminiService: ObservableObject {
         }
 
         guard let bodyData = try? JSONSerialization.data(withJSONObject: requestBody) else {
-            completion(.failure(.parseError("Không thể tạo JSON")))
+            completion(.failure(.parseError("Could not build JSON request")))
             return
         }
         request.httpBody = bodyData
@@ -2479,7 +2479,7 @@ public final class GeminiService: ObservableObject {
                     return
                 }
                 if httpResponse.statusCode == 404 || httpResponse.statusCode >= 500 {
-                    DispatchQueue.main.async { completion(.failure(.rateLimited("\(modelID) không khả dụng (\(httpResponse.statusCode))"))) }
+                    DispatchQueue.main.async { completion(.failure(.rateLimited("\(modelID) unavailable (\(httpResponse.statusCode))"))) }
                     return
                 }
 
@@ -2583,7 +2583,7 @@ public final class GeminiService: ObservableObject {
 
             // Do not present a fabricated centre point as a successful cloud analysis.
             DispatchQueue.main.async {
-                completion(.failure(.parseError("Model không trả về tọa độ chủ thể và zoom hợp lệ")))
+                completion(.failure(.parseError("Model returned invalid subject coordinates or zoom")))
             }
         }.resume()
     }
@@ -2865,7 +2865,7 @@ public final class GeminiService: ObservableObject {
         let targetX = CGFloat(rawX)
         let targetY = CGFloat(rawY)
         let zoom = CGFloat(rawZoom)
-        let explanation = extractString(forKey: "explanation") ?? "Đã căn chỉnh tiêu điểm và bố cục ảnh"
+        let explanation = extractString(forKey: "explanation") ?? "Aligned focal point and composition"
         let sceneTypeStr = extractString(forKey: "scene_type") ?? "general"
         let compRuleStr = extractString(forKey: "composition_rule") ?? "golden_ratio"
         let colorGradeStr = extractString(forKey: "color_grade") ?? "softwarm"
@@ -2877,7 +2877,7 @@ public final class GeminiService: ObservableObject {
         let exp = Float(extractNumber(forKey: "exposure_bias") ?? 0.0)
         let warmth = Float(extractNumber(forKey: "warmth_shift") ?? 0.0)
         let tint = Float(extractNumber(forKey: "tint_shift") ?? 0.0)
-        let diag = extractString(forKey: "diagnosis") ?? "Cân bằng màu sắc tự nhiên"
+        let diag = extractString(forKey: "diagnosis") ?? "Natural color balance"
 
         let colorRecipe = GeminiColorRecipe(
             temperatureK: tempK,
@@ -2897,7 +2897,7 @@ public final class GeminiService: ObservableObject {
         let presetRaw = extractString(forKey: "recommended_film_preset") ?? extractString(forKey: "recommended_preset") ?? ""
         let sceneType = parseSceneType(sceneTypeStr)
         let recPreset = FilmPreset.match(from: presetRaw) ?? sceneType.recommendedFilter
-        let presetExpl = extractString(forKey: "preset_explanation") ?? "\(recPreset.displayName) — Tối ưu cho bối cảnh \(sceneType.localizedName)"
+        let presetExpl = extractString(forKey: "preset_explanation") ?? "\(recPreset.displayName) — Optimized for \(sceneType.localizedName)"
 
         let rawSubjX = extractNumber(forKey: "subject_x")
         let rawSubjY = extractNumber(forKey: "subject_y")
@@ -3281,7 +3281,7 @@ public final class GeminiService: ObservableObject {
                 suggestedZoom = mm / 24.0
             }
         }
-        let explanation = (json["explanation"] as? String) ?? "AI phân tích bố cục hoàn tất"
+        let explanation = (json["explanation"] as? String) ?? "AI composition analysis complete"
 
         let sceneType = parseSceneType((json["scene_type"] as? String) ?? "general")
         let compositionRule = parseCompositionRule((json["composition_rule"] as? String) ?? "golden_ratio")
@@ -3366,13 +3366,13 @@ public final class GeminiService: ObservableObject {
                 tintShift: normDelta(colorJson["tint_shift"] ?? colorJson["tint"], -0.30, 0.30, 0.0),
                 exposureBias: normDelta(colorJson["exposure_bias"] ?? colorJson["exposure_ev"], -1.2, 1.2, 0.0),
                 colorGrade: grade,
-                diagnosis: (colorJson["diagnosis"] as? String) ?? "Đã cân chỉnh màu sắc thích ứng bối cảnh"
+                diagnosis: (colorJson["diagnosis"] as? String) ?? "Applied scene-adaptive color balance"
             )
         }
 
         let presetRaw = (json["recommended_film_preset"] as? String) ?? (json["recommended_preset"] as? String) ?? ""
         let recPreset = FilmPreset.match(from: presetRaw) ?? sceneType.recommendedFilter
-        let presetExpl = (json["preset_explanation"] as? String) ?? "\(recPreset.displayName) — Tối ưu cho bối cảnh \(sceneType.localizedName)"
+        let presetExpl = (json["preset_explanation"] as? String) ?? "\(recPreset.displayName) — Optimized for \(sceneType.localizedName)"
 
         let evRaw = (json["recommended_ev_bias"] as? NSNumber)?.floatValue ?? (json["ev_bias"] as? NSNumber)?.floatValue ?? (json["exposure_bias"] as? NSNumber)?.floatValue
         let lightingScene = (json["lighting_scene"] as? String) ?? (json["lighting"] as? String)
@@ -3890,7 +3890,7 @@ extension GeminiService {
             hslBlueLum: norm("hsl_blue_lum", -0.30, 0.20),
             hslGreenHue: norm("hsl_green_hue", -0.25, 0.25),
             hslGreenSat: norm("hsl_green_sat", -0.25, 0.25),
-            summaryVI: summary.isEmpty ? "Gemini đã cân chỉnh ánh sáng & màu sắc" : summary,
+            summaryVI: summary.isEmpty ? "Gemini balanced lighting & color" : summary,
             modelUsed: modelUsed,
             latencyMs: latencyMs
         )

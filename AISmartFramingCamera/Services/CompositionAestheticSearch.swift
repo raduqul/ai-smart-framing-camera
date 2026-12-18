@@ -59,7 +59,7 @@ final class CompositionAestheticSearch {
                     preScoredGAIC.append((corners: workingProposals[idx].sourceCorners, gaic: evaluatedGAIC[idx]))
                 }
                 allGAICScoredProposals = workingProposals
-                progress("GAIC đã đánh giá \(workingProposals.count) khung hình đa tỷ lệ…")
+                progress("GAIC evaluated \(workingProposals.count) multi-aspect crops…")
             }
             // Keep GAIC singleton warm when Jetsam headroom is healthy; evict only under genuine RAM pressure.
             if !CompositionMemoryBudget.shouldRetainModelCache(minimumAvailableBytes: gaicRetainBytes) {
@@ -240,7 +240,7 @@ final class CompositionAestheticSearch {
                     }
                     guard let item else { continue }
                     result.append(item)
-                    progress("Đang so sánh bố cục và zoom \(index + 1)/\(candidates.count)…")
+                    progress("Comparing framing & zoom \(index + 1)/\(candidates.count)…")
                     if skipHeavyModel && result.count >= 4 { break }
                 }
                 return result
@@ -252,7 +252,7 @@ final class CompositionAestheticSearch {
             }
             if !usedGAIC && !cancellation.isSoftDeadlineReached && cancellation.remainingSoftBudget > 1.2 {
                 let initial = CompositionPlanner.diverse(passViews.map(\.proposal), limit: usedGAIC ? 2 : 3)
-                progress("Đang kiểm tra lại khung và các mức zoom lân cận…")
+                progress("Refining framing and nearby zoom levels…")
                 let refinedSeeds = refine(initial)
                 let cappedNeighbours = Array(refinedSeeds.prefix(usedGAIC ? 2 : 3))
                 let neighbours = evaluate(cappedNeighbours)
@@ -328,7 +328,7 @@ final class CompositionAestheticSearch {
                             break
                         }
                         guard ProcessInfo.processInfo.thermalState != .critical else {
-                            progress("Nhiệt độ máy cao. Chuyển sang chọn bố cục thủ công…")
+                            progress("Device warm. Switching to manual selection…")
                             break
                         }
                         CompositionMemoryBudget.emitTrace("S5c.Charm_CROP", "\(index + 1)/\(pool.count) img=\(pool[index].image.width)x\(pool[index].image.height)")
@@ -355,10 +355,10 @@ final class CompositionAestheticSearch {
                             pool[index].proposal.score = 0.72 * pool[index].proposal.score + 0.28 * aesthNorm
                             modernCount += 1
                         }
-                        progress("Charm 2025 đã chấm \(modernCount)/\(pool.count) khung và mức zoom…")
+                        progress("Charm scored \(modernCount)/\(pool.count) crops & zooms…")
                     }
                 } else {
-                    progress("Đang tổng hợp điểm bố cục từ GAIC & SAMP…")
+                    progress("Combining GAIC & SAMP composition scores…")
                 }
                 modern = nil
                 return false

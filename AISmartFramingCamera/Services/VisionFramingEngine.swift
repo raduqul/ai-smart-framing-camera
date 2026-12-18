@@ -1801,7 +1801,7 @@ public final class VisionFramingEngine: @unchecked Sendable {
                     guard rect.width >= 0.018, rect.height >= 0.018, rect.width <= 0.95, rect.height <= 0.95 else { continue }
                     candidates.append(LiveDetectedEntity(
                         rect: rect,
-                        label: "Khuôn mặt",
+                        label: "Face",
                         confidence: face.confidence,
                         category: .face
                     ))
@@ -1823,7 +1823,7 @@ public final class VisionFramingEngine: @unchecked Sendable {
                     let boostedConf = hasMatchingFace ? min(0.99, obs.confidence + 0.08) : obs.confidence
                     candidates.append(LiveDetectedEntity(
                         rect: rect,
-                        label: "Người",
+                        label: "Person",
                         confidence: boostedConf,
                         category: .human
                     ))
@@ -1834,7 +1834,7 @@ public final class VisionFramingEngine: @unchecked Sendable {
             if let animals = animalRequest.results {
                 for obs in animals where obs.confidence >= 0.50 {
                     let topLabel = obs.labels.first?.identifier.lowercased() ?? ""
-                    let name = topLabel.contains("cat") ? "Mèo" : (topLabel.contains("dog") ? "Chó" : "Thú cưng")
+                    let name = topLabel.contains("cat") ? "Cat" : (topLabel.contains("dog") ? "Dog" : "Pet")
                     let rect = CompositionPureCalculations.visionToUprightRect(obs.boundingBox)
                     guard rect.width >= 0.05, rect.height >= 0.05, rect.width <= 0.95, rect.height <= 0.95 else { continue }
                     candidates.append(LiveDetectedEntity(
@@ -1907,10 +1907,10 @@ public final class VisionFramingEngine: @unchecked Sendable {
         // Bổ sung các chủ thể tiền cảnh Objectness / Saliency với đúng bounding box thực tế
         let saliencyLabel: String = {
             switch cachedDetectedScene {
-            case .food: return "Món ăn / Đồ uống"
-            case .foliage, .macro: return "Hoa lá / Chi tiết"
-            case .architecture: return "Chi tiết kiến trúc"
-            default: return "Chủ thể tiền cảnh"
+            case .food: return "Food & Drink"
+            case .foliage, .macro: return "Plants & Detail"
+            case .architecture: return "Architecture Detail"
+            default: return "Foreground Subject"
             }
         }()
         for item in cachedSaliencyRects {
@@ -1921,7 +1921,7 @@ public final class VisionFramingEngine: @unchecked Sendable {
             if !overlapsExisting {
                 candidates.append(LiveDetectedEntity(
                     rect: item.rect,
-                    label: item.isObjectness ? saliencyLabel : "Vùng nổi bật",
+                    label: item.isObjectness ? saliencyLabel : "Prominent Region",
                     confidence: item.isObjectness ? min(0.92, item.confidence * 1.15) : max(0.55, item.confidence),
                     category: .foregroundObject
                 ))

@@ -332,7 +332,7 @@ public final class LiveSubjectDetectorEngine: @unchecked Sendable {
                     results.append(LiveSubjectBox(
                         rect: rect,
                         kind: .face,
-                        label: "Khuôn mặt",
+                        label: "Face",
                         confidence: f.confidence,
                         lastSeen: timestamp
                     ))
@@ -395,30 +395,30 @@ public final class LiveSubjectDetectorEngine: @unchecked Sendable {
 
     public static func localizedLiveLabel(_ raw: String) -> String {
         let l = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if l.contains("face") { return "Khuôn mặt" }
-        if l.contains("person") || l.contains("human") { return "Người" }
-        if l.contains("cat") { return "Mèo" }
-        if l.contains("dog") { return "Chó" }
-        if l.contains("bird") { return "Chim" }
-        if l.contains("horse") { return "Ngựa" }
-        if l.contains("handbag") || l.contains("backpack") || l.contains("suitcase") || l.contains("bag") { return "Túi" }
-        if l.contains("cup") || l.contains("wine glass") || l.contains("mug") { return "Ly nước" }
+        if l.contains("face") { return "Face" }
+        if l.contains("person") || l.contains("human") { return "Person" }
+        if l.contains("cat") { return "Cat" }
+        if l.contains("dog") { return "Dog" }
+        if l.contains("bird") { return "Bird" }
+        if l.contains("horse") { return "Horse" }
+        if l.contains("handbag") || l.contains("backpack") || l.contains("suitcase") || l.contains("bag") { return "Bag" }
+        if l.contains("cup") || l.contains("wine glass") || l.contains("mug") { return "Drink" }
         if l.contains("bottle") { return "Chai" }
         if l.contains("bowl") || l.contains("pizza") || l.contains("cake") || l.contains("donut") ||
            l.contains("sandwich") || l.contains("burger") || l.contains("apple") || l.contains("banana") ||
-           l.contains("orange") || l.contains("food") { return "Món ăn" }
-        if l.contains("potted plant") || l.contains("flower") || l.contains("vase") { return "Hoa lá" }
-        if l.contains("car") || l.contains("truck") || l.contains("bus") { return "Ô tô" }
-        if l.contains("motorcycle") { return "Xe máy" }
-        if l.contains("bicycle") { return "Xe đạp" }
-        if l.contains("cell phone") || l.contains("phone") { return "Điện thoại" }
-        if l.contains("laptop") || l.contains("tv") || l.contains("monitor") || l.contains("keyboard") { return "Thiết bị" }
-        if l.contains("book") { return "Sách" }
+           l.contains("orange") || l.contains("food") { return "Food" }
+        if l.contains("potted plant") || l.contains("flower") || l.contains("vase") { return "Plants" }
+        if l.contains("car") || l.contains("truck") || l.contains("bus") { return "Car" }
+        if l.contains("motorcycle") { return "Motorcycle" }
+        if l.contains("bicycle") { return "Bicycle" }
+        if l.contains("cell phone") || l.contains("phone") { return "Phone" }
+        if l.contains("laptop") || l.contains("tv") || l.contains("monitor") || l.contains("keyboard") { return "Device" }
+        if l.contains("book") { return "Book" }
         if l.contains("chair") || l.contains("couch") || l.contains("sofa") || l.contains("table") || l.contains("bed") { return "Nội thất" }
-        if l.contains("clock") || l.contains("watch") { return "Đồng hồ" }
-        if l.contains("teddy bear") { return "Gấu bông" }
-        if l.contains("umbrella") { return "Ô dù" }
-        return "Đồ vật"
+        if l.contains("clock") || l.contains("watch") { return "Clock" }
+        if l.contains("teddy bear") { return "Teddy Bear" }
+        if l.contains("umbrella") { return "Umbrella" }
+        return "Object"
     }
 
     private static func monotonicTime() -> CFTimeInterval {

@@ -48,19 +48,19 @@ public enum AIImageEditGatewayError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .noProviderConfigured:
-            return "Cần thêm khóa Pollinations (miễn phí tại enter.pollinations.ai) hoặc khóa Gemini trả phí trong Động cơ AI."
+            return "Add a Pollinations key (free at enter.pollinations.ai) or paid Gemini key in AI Engine."
         case .offline:
-            return "Không có kết nối mạng để gọi AI sửa ảnh."
+            return "No internet connection for AI image editing."
         case .encodingFailed:
-            return "Không thể chuẩn bị dữ liệu ảnh để gửi AI."
+            return "Could not prepare image data for AI."
         case .allProvidersFailed(let reason):
             return reason
         case .alignmentGateRejected(let ncc):
-            return "AI trả về vùng ảnh lệch bố cục (NCC=\(String(format: "%.2f", ncc))), giữ nguyên ảnh gốc để bảo vệ ảnh. Hãy thử lại."
+            return "AI output misaligned (NCC=\(String(format: "%.2f", ncc))); kept original photo. Please try again."
         case .eraseNoOpRejected:
-            return "AI chưa xóa sạch vật thể trong vùng tô. Hãy tô rộng thêm một chút bao trọn vật thể rồi nhấn Xóa lại."
+            return "Object was not fully erased. Paint slightly wider around it and tap Erase again."
         case .cancelled:
-            return "Đã hủy xử lý AI."
+            return "AI edit cancelled."
         }
     }
 }
@@ -213,7 +213,7 @@ public final class AIImageEditGateway: @unchecked Sendable {
                     } catch let err as ProviderAttemptError {
                         if err.isFreeTierQuotaZero {
                             markGeminiFreeQuotaZero(for: hash)
-                            failures.append("Gemini Free Tier khóa xuất ảnh (limit: 0)")
+                            failures.append("Gemini Free Tier blocks image output (limit: 0)")
                             break
                         }
                         failures.append("Gemini[\(model)]: \(err.message)")
@@ -224,7 +224,7 @@ public final class AIImageEditGateway: @unchecked Sendable {
                     }
                 }
             } else {
-                failures.append("Gemini Free Tier khóa xuất ảnh (limit: 0)")
+                failures.append("Gemini Free Tier blocks image output (limit: 0)")
             }
         }
 
@@ -262,7 +262,7 @@ public final class AIImageEditGateway: @unchecked Sendable {
         }
 
         let summary = failures.isEmpty
-            ? "Không có động cơ AI tạo ảnh khả dụng."
+            ? "No AI image editing engine available."
             : failures.joined(separator: " · ")
         throw AIImageEditGatewayError.allProvidersFailed(summary)
     }
@@ -610,10 +610,10 @@ STRICT RULES:
         }
 
         if http.statusCode == 401 || http.statusCode == 403 {
-            throw ProviderAttemptError("Khóa Pollinations không hợp lệ (HTTP \(http.statusCode))", stopProvider: true)
+            throw ProviderAttemptError("Invalid Pollinations key (HTTP \(http.statusCode))", stopProvider: true)
         }
         if http.statusCode == 402 {
-            throw ProviderAttemptError("Hết điểm Pollen (HTTP 402)", stopProvider: true)
+            throw ProviderAttemptError("Out of Pollen credits (HTTP 402)", stopProvider: true)
         }
         guard (200...299).contains(http.statusCode) else {
             throw ProviderAttemptError("HTTP \(http.statusCode): \(Self.extractErrorMessage(from: data))")
@@ -640,7 +640,7 @@ STRICT RULES:
         if Self.looksLikeImageBytes(data) {
             return RawImageCallResult(imageData: data, totalTokens: 0)
         }
-        throw ProviderAttemptError("Phản hồi không chứa ảnh hợp lệ")
+        throw ProviderAttemptError("Response did not contain a valid image")
     }
 
     // MARK: - Provider 2: Google Gemini Paid (`/v1beta/interactions` + `:generateContent` Fallback)
@@ -743,7 +743,7 @@ STRICT RULES:
                 }
             }
         }
-        throw ProviderAttemptError("Không có dữ liệu ảnh từ Gemini interactions")
+        throw ProviderAttemptError("No image data returned from Gemini")
     }
 
     private func callGeminiViaGenerateContent(
@@ -817,7 +817,7 @@ STRICT RULES:
                 }
             }
         }
-        throw ProviderAttemptError("Không có inlineData ảnh từ Gemini")
+        throw ProviderAttemptError("No inline image data from Gemini")
     }
 
     // MARK: - Provider 3: OpenRouter Multimodal Image Output
@@ -890,7 +890,7 @@ STRICT RULES:
                 }
             }
         }
-        throw ProviderAttemptError("Không có dữ liệu ảnh từ OpenRouter")
+        throw ProviderAttemptError("No image data returned from OpenRouter")
     }
 
     // MARK: - Utilities
@@ -1044,6 +1044,6 @@ STRICT RULES:
         if let txt = String(data: data, encoding: .utf8), !txt.isEmpty {
             return String(txt.prefix(160))
         }
-        return "Lỗi API không xác định"
+        return "Unknown API error"
     }
 }

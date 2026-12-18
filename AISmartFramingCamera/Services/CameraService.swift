@@ -84,17 +84,17 @@ public enum CameraServiceError: LocalizedError {
         case .captureAlreadyInProgress:
             return "A photo capture is already in progress."
         case .rawUnavailable:
-            return "Camera hiện tại không hỗ trợ DNG. Chọn camera sau hỗ trợ RAW hoặc đổi định dạng."
+            return "Current camera does not support DNG. Use a RAW-capable rear lens or change format."
         case .cameraNotReady:
-            return "Camera chưa sẵn sàng chụp ảnh."
+            return "Camera is not ready to capture."
         case .captureTimedOut:
-            return "Camera mất quá nhiều thời gian để trả ảnh."
+            return "Camera capture timed out."
         case .photoProcessingFailed:
             return "The camera returned photo data that could not be decoded."
         case .recordingUnavailable:
-            return "Camera chưa sẵn sàng quay video."
+            return "Camera is not ready to record video."
         case .recordingInterrupted:
-            return "Phiên quay video đã bị gián đoạn."
+            return "Video recording was interrupted."
         }
     }
 }
@@ -667,7 +667,7 @@ public final class CameraService: NSObject {
             }
         }
         CameraLogger.registerZoomAuditProvider { [weak self] in
-            self?.zoomAuditLogSummary(maxLines: 80) ?? "(CameraService chưa khởi tạo)"
+            self?.zoomAuditLogSummary(maxLines: 80) ?? "(CameraService not initialized)"
         }
     }
 
@@ -1827,7 +1827,7 @@ public final class CameraService: NSObject {
             self.activeRAWCaptureTier = .unsupportedFallbackHEIF
             self.publishSessionRunning(multiSession.isRunning && !multiSession.isInterrupted, force: true)
 
-            let dualNotice = self.wantsDNGPhotoMode ? "Dual Cam không hỗ trợ RAW DNG — ảnh sẽ lưu ở định dạng HEIF." : nil
+            let dualNotice = self.wantsDNGPhotoMode ? "Dual Cam does not support RAW DNG — saving as HEIF." : nil
             DispatchQueue.main.async {
                 self.onRAWCapabilityUpdated?(.unsupportedFallbackHEIF, dualNotice)
                 self.onDualCameraStateChanged?(true)
@@ -2128,7 +2128,7 @@ public final class CameraService: NSObject {
             AudioServicesPlaySystemSound(1108) // Shutter click
             HapticFeedbackService.shared.triggerShutterClick()
             if wantsDNGFallbackNotice {
-                self.onRAWFallbackToHEIFNotice?("Dual Cam không hỗ trợ RAW DNG — đã chụp HEIF chất lượng cao")
+                self.onRAWFallbackToHEIFNotice?("Dual Cam does not support RAW DNG — captured high-quality HEIF")
             }
         }
 
@@ -2613,7 +2613,7 @@ public final class CameraService: NSObject {
                                 let phase = BayerCFAPhase.from(pixelFormat: fmt)?.label ?? "BAYER"
                                 self.publishDirectRAWStatus(.activePureBayer(lensName: physCam.localizedName, bayerFormat: phase))
                             } else {
-                                self.publishDirectRAWStatus(.fallbackStandard(reason: "Ống kính hiện tại không hỗ trợ Bayer RAW — sẽ dùng chụp chuẩn."))
+                                self.publishDirectRAWStatus(.fallbackStandard(reason: "Current lens does not support Bayer RAW — using standard capture."))
                             }
                         }
                     }
@@ -4299,11 +4299,11 @@ public final class CameraService: NSObject {
         // Strictly binds a physical single rear lens (NEVER virtual multi-cam, NEVER Apple ProRAW!) on ALL iPhones (XS -> 18 Pro Max+).
         if self.wantsDirectBayerRAWMode {
             if self.isFrontCamera {
-                self.publishDirectRAWStatus(.fallbackStandard(reason: "Camera trước không hỗ trợ Bayer RAW — đang dùng chụp chuẩn."))
+                self.publishDirectRAWStatus(.fallbackStandard(reason: "Front camera does not support Bayer RAW — using standard capture."))
             } else if self.isDualCameraActive {
-                self.publishDirectRAWStatus(.fallbackStandard(reason: "Dual Cam không hỗ trợ Bayer RAW — đang dùng chụp chuẩn."))
+                self.publishDirectRAWStatus(.fallbackStandard(reason: "Dual Cam does not support Bayer RAW — using standard capture."))
             } else if self.currentCaptureMode.isVideo {
-                self.publishDirectRAWStatus(.fallbackStandard(reason: "Chế độ Video đang dùng luồng quay chuẩn."))
+                self.publishDirectRAWStatus(.fallbackStandard(reason: "Video mode uses the standard recording pipeline."))
             } else {
                 // Probe physical Ultra-Wide Bayer RAW dynamically once if user is at < 0.85x
                 let curDispZoom = Double(self.convertDeviceZoomToDisplayZoom(self.currentZoom))
@@ -4377,7 +4377,7 @@ public final class CameraService: NSObject {
                         category: .capture
                     )
                 } else {
-                    self.publishDirectRAWStatus(.fallbackStandard(reason: "Ống kính hiện tại không hỗ trợ Bayer RAW — sẽ dùng chụp chuẩn."))
+                    self.publishDirectRAWStatus(.fallbackStandard(reason: "Current lens does not support Bayer RAW — using standard capture."))
                 }
                 return nil
             }
@@ -4567,11 +4567,11 @@ public final class CameraService: NSObject {
                 return
             }
             if self.isFrontCamera {
-                completion(.failure(DirectRAWBurstError.unsupportedOnActiveLens("Camera trước không hỗ trợ Bayer RAW")))
+                completion(.failure(DirectRAWBurstError.unsupportedOnActiveLens("Front camera does not support Bayer RAW")))
                 return
             }
             if self.isDualCameraActive {
-                completion(.failure(DirectRAWBurstError.unsupportedOnActiveLens("Dual Cam không hỗ trợ Bayer RAW")))
+                completion(.failure(DirectRAWBurstError.unsupportedOnActiveLens("Dual Cam does not support Bayer RAW")))
                 return
             }
             guard self.captureSession.isRunning && !self.captureSession.isInterrupted && !self.currentCaptureMode.isVideo else {
@@ -4599,7 +4599,7 @@ public final class CameraService: NSObject {
                 config: config,
                 orientationRotationAngle: 90
             ) else {
-                completion(.failure(DirectRAWBurstError.unsupportedOnActiveLens("Ống kính hiện tại không quảng cáo định dạng Bayer RAW")))
+                completion(.failure(DirectRAWBurstError.unsupportedOnActiveLens("Current lens does not support Bayer RAW")))
                 return
             }
 

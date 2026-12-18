@@ -64,24 +64,24 @@ public enum AIComposeV2LiveCoach {
         let instruction: String = {
             if isReady {
                 if needsZoom {
-                    return "Khớp tâm · Thử \(AIComposeV2FocalOptics.compactFocalChip(plan.recommendedZoom))"
+                    return "Centered · Try \(AIComposeV2FocalOptics.compactFocalChip(plan.recommendedZoom))"
                 }
-                return "Khớp bố cục · Bấm chụp"
+                return "Framed · Tap to shoot"
             }
             if isAligned {
-                return "Giữ yên máy…"
+                return "Hold steady…"
             }
             if phase == .offscreen || directorState.isAimOnScreen == 0 {
-                return "Xoay theo mũi tên về tâm ngắm"
+                return "Follow arrow to target"
             }
             if rollPenalty {
-                return "Cân thẳng đường chân trời"
+                return "Level the horizon"
             }
             if !clipped.isEmpty {
                 return conciseClipNote(clipped: clipped, subject: plan.subject)
             }
             if phase == .fineTuning && directorState.aimErrorDegrees <= 4.5 {
-                return "Gần khớp tâm · Chỉnh nhẹ"
+                return "Almost aligned · Adjust slightly"
             }
             return plan.initialCoachingText
         }()
@@ -126,29 +126,29 @@ public enum AIComposeV2LiveCoach {
             return "\(cut) \(mm)mm"
         }
         if genre == .groupPortrait {
-            return "Nhóm \(mm)mm"
+            return "Group \(mm)mm"
         }
         if genre == .foodCulinary && recommendedZoom >= 1.5 {
-            return "Cận món \(mm)mm"
+            return "Food Close-up \(mm)mm"
         }
         if recommendedZoom >= 2.8 {
             return "Tele \(mm)mm"
         }
         if recommendedZoom >= 1.8 {
-            return subject.isPortrait ? "Bán thân \(mm)mm" : "Cận \(mm)mm"
+            return subject.isPortrait ? "Waist-Up \(mm)mm" : "Close-up \(mm)mm"
         }
         if recommendedZoom >= 1.35 {
-            return "Gọn \(mm)mm"
+            return "Tight \(mm)mm"
         }
         switch guideline {
         case .goldenSpiral: return "Xoắn ốc \(mm)mm"
         case .frameInFrame: return "Khung lồng \(mm)mm"
         case .convergingLines, .radialCenter, .radialUpperLeft, .radialUpperRight, .radialLowerLeft, .radialLowerRight:
-            return "Chiều sâu \(mm)mm"
+            return "Depth \(mm)mm"
         case .centerVertical, .centerHorizontal, .cross, .circle:
-            return "Đối xứng \(mm)mm"
+            return "Symmetry \(mm)mm"
         case .oneThirdHorizontal, .twoThirdsHorizontal, .horizontalThirds:
-            return "Toàn cảnh \(mm)mm"
+            return "Wide \(mm)mm"
         default:
             return "\(guideline.shortLabel) · \(mm)mm"
         }
@@ -172,48 +172,48 @@ public enum AIComposeV2LiveCoach {
 
         if recommendedZoom >= currentZoom + 0.45 {
             if genre == .portraitCloseup || genre == .portraitFullBody {
-                return "Khung \(mm)mm nén nền gọn, nổi rõ \(nameLower)"
+                return "Clean \(mm)mm compression isolates \(nameLower)"
             }
             if signature.borderClutterScore > 0.25 {
-                return "Cắt gọn viền rối ở tiêu cự \(mm)mm"
+                return "Trims edge clutter at \(mm)mm"
             }
-            return "Tách gọn \(nameLower) ở tiêu cự \(mm)mm"
+            return "Cleanly isolates \(nameLower) at \(mm)mm"
         }
 
         if dist <= 0.065 && abs(signature.horizonAngleDegrees) < 3.5 {
             if signature.lighting.character == .sideLitLeft || signature.lighting.character == .sideLitRight {
-                return "Ánh sáng xiên đẹp · Khớp tâm để chụp"
+                return "Nice side light · Align to shoot"
             }
-            return "Bố cục cân bằng · Khớp tâm để chụp"
+            return "Balanced framing · Align to shoot"
         }
 
         if genre == .groupPortrait {
-            return "Cân trọn nhóm người thoáng hai biên"
+            return "Fits the group with clean side margins"
         }
         if subject.isPortrait && abs(subject.gazeDirectionX) > 0.14 {
-            return "Chừa khoảng thở theo hướng nhìn"
+            return "Leaves breathing room for gaze"
         }
         if signature.lighting.character == .backLit {
-            return "Giữ nổi viền sáng tách rõ \(nameLower)"
+            return "Keeps bright rim light around \(nameLower)"
         }
 
         switch guideline {
         case .convergingLines, .radialCenter, .radialUpperLeft, .radialUpperRight, .radialLowerLeft, .radialLowerRight:
-            return "Dẫn ánh nhìn theo chiều sâu phối cảnh"
+            return "Draws the eye into perspective depth"
         case .frameInFrame:
-            return "Đóng khung tự nhiên làm nổi \(nameLower)"
+            return "Natural framing highlights \(nameLower)"
         case .goldenSpiral:
-            return "Dẫn mắt tự nhiên vào tâm xoắn ốc vàng"
+            return "Guides the eye into the golden spiral"
         case .circle:
-            return "Cô lập \(nameLower) gọn giữa khung hình"
+            return "Cleanly centers \(nameLower) in frame"
         case .centerVertical, .centerHorizontal, .cross:
-            return "Nhấn bố cục đối xứng tối giản"
+            return "Emphasizes minimalist symmetry"
         case .oneThirdHorizontal, .twoThirdsHorizontal, .horizontalThirds:
-            return "Chia tầng trời đất cân bằng thoáng mắt"
+            return "Balances sky and ground cleanly"
         case .compoundCurve:
-            return "Ôm theo đường cong dẫn mắt mềm mại"
+            return "Follows a smooth leading curve"
         default:
-            return "Đặt \(nameLower) vào \(shortVietnameseGuidePhrase(guideline))"
+            return "Place \(nameLower) on \(shortVietnameseGuidePhrase(guideline))"
         }
     }
 
@@ -229,47 +229,47 @@ public enum AIComposeV2LiveCoach {
 
     public static func conciseClipNote(clipped: AIComposeV2EdgeClip, subject: AIComposeV2Subject) -> String {
         let nameLower = subject.displayNameVietnamese.lowercased()
-        if clipped.contains(.left) { return "Mở rộng trái lấy trọn \(nameLower)" }
-        if clipped.contains(.right) { return "Mở rộng phải lấy trọn \(nameLower)" }
-        if clipped.contains(.top) { return "Lấy thêm khoảng trên cho \(nameLower)" }
+        if clipped.contains(.left) { return "Widen left to fit \(nameLower)" }
+        if clipped.contains(.right) { return "Widen right to fit \(nameLower)" }
+        if clipped.contains(.top) { return "Add headroom above \(nameLower)" }
         if clipped.contains(.bottom) {
             return (subject.isPortrait || subject.isAnimal)
-                ? "Lấy trọn phần chân \(nameLower)"
-                : "Lấy trọn phần dưới \(nameLower)"
+                ? "Include full legs of \(nameLower)"
+                : "Include lower edge of \(nameLower)"
         }
-        return "Lấy trọn \(nameLower) vào khung"
+        return "Fit all of \(nameLower) in frame"
     }
 
     public static func shortVietnameseGuidePhrase(_ g: CompositionGuideline) -> String {
         switch g {
-        case .oneThirdVertical: return "trục dọc 1/3 trái"
-        case .twoThirdsVertical: return "trục dọc 2/3 phải"
-        case .centerVertical: return "trục đối xứng giữa"
-        case .centerHorizontal: return "trục ngang giữa"
-        case .oneThirdHorizontal: return "đường ngang 1/3 trên"
-        case .twoThirdsHorizontal: return "đường ngang 2/3 dưới"
-        case .verticalThirds: return "hai trục dọc 1/3"
-        case .horizontalThirds: return "hai đường ngang 1/3"
-        case .ruleOfThirds: return "điểm giao 1/3"
-        case .phiGrid: return "điểm tỷ lệ vàng"
-        case .goldenSpiral: return "tâm xoắn ốc vàng"
-        case .goldenTriangle: return "tam giác vàng"
-        case .harmoniousTriangle: return "tam giác hài hòa"
-        case .baroqueDiagonal: return "đường chéo Baroque"
-        case .diagonalTopLeft, .diagonalBottomLeft: return "đường chéo chính"
-        case .triangleV: return "khối tam giác chữ V"
-        case .xDiagonal: return "tâm giao chéo X"
-        case .cross: return "tâm chữ thập"
-        case .grid4x4: return "lưới 4×4"
-        case .circle: return "vòng tròn tâm"
-        case .frameInFrame: return "khung lồng trung tâm"
-        case .diamond: return "khung hình thoi"
-        case .lArrangement: return "bố cục chữ L"
-        case .convergingLines: return "điểm hội tụ phối cảnh"
+        case .oneThirdVertical: return "left vertical third"
+        case .twoThirdsVertical: return "right vertical third"
+        case .centerVertical: return "center symmetry axis"
+        case .centerHorizontal: return "center horizontal axis"
+        case .oneThirdHorizontal: return "upper third line"
+        case .twoThirdsHorizontal: return "lower third line"
+        case .verticalThirds: return "vertical thirds"
+        case .horizontalThirds: return "horizontal thirds"
+        case .ruleOfThirds: return "rule-of-thirds point"
+        case .phiGrid: return "golden ratio point"
+        case .goldenSpiral: return "golden spiral focus"
+        case .goldenTriangle: return "golden triangle"
+        case .harmoniousTriangle: return "harmonious triangle"
+        case .baroqueDiagonal: return "Baroque diagonal"
+        case .diagonalTopLeft, .diagonalBottomLeft: return "main diagonal"
+        case .triangleV: return "V-triangle"
+        case .xDiagonal: return "X-diagonal center"
+        case .cross: return "center crosshair"
+        case .grid4x4: return "4×4 grid"
+        case .circle: return "center circle"
+        case .frameInFrame: return "center frame-in-frame"
+        case .diamond: return "diamond frame"
+        case .lArrangement: return "L-composition"
+        case .convergingLines: return "vanishing point"
         case .radialCenter, .radialUpperLeft, .radialUpperRight, .radialLowerLeft, .radialLowerRight:
-            return "tâm tia hội tụ"
-        case .compoundCurve: return "đường cong chữ S"
-        case .off: return "khung hình"
+            return "radial center"
+        case .compoundCurve: return "S-curve"
+        case .off: return "the frame"
         }
     }
 }

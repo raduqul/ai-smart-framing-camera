@@ -303,7 +303,7 @@ public final class AIComposeV2Engine: @unchecked Sendable {
                 rect: body,
                 visualAnchor: anchor,
                 rawLabel: "person",
-                displayNameVietnamese: "Người",
+                displayNameVietnamese: "Person",
                 confidence: matchingFace != nil ? 0.94 : 0.84,
                 isPortrait: true,
                 gazeDirectionX: matchingFace?.gazeX ?? 0.0
@@ -326,7 +326,7 @@ public final class AIComposeV2Engine: @unchecked Sendable {
                 rect: expandedPortrait,
                 visualAnchor: face.eyeAnchor,
                 rawLabel: "person",
-                displayNameVietnamese: "Chân dung",
+                displayNameVietnamese: "Portrait",
                 confidence: 0.95,
                 isPortrait: true,
                 gazeDirectionX: face.gazeX
@@ -378,12 +378,12 @@ public final class AIComposeV2Engine: @unchecked Sendable {
                 lockedRect.contains(CGPoint(x: $0.rect.midX, y: $0.rect.midY))
             }
             var label = "subject"
-            var vnName = "Chủ thể"
+            var vnName = "Subject"
             let isPortrait = matchedFace != nil
             var isAnimal = false
             if isPortrait {
                 label = "person"
-                vnName = "Chân dung"
+                vnName = "Portrait"
             } else if let animal = visionContext.animals.first(where: { intersectionOverUnion(lockedRect, $0.rect) >= 0.25 }) {
                 label = animal.label
                 vnName = Self.localizedObjectName(animal.label)
@@ -426,7 +426,7 @@ public final class AIComposeV2Engine: @unchecked Sendable {
             let subj = AIComposeV2Subject(
                 rect: salientRect,
                 rawLabel: "salient_object",
-                displayNameVietnamese: "Chủ thể",
+                displayNameVietnamese: "Subject",
                 confidence: 0.62
             )
             candidates.append((subj, subjectProminence(subj)))
@@ -659,14 +659,14 @@ public final class AIComposeV2Engine: @unchecked Sendable {
         let instruction: String
         if isReady {
             instruction = needsZoom
-                ? "Đã khớp · Thử \(AIComposeV2FocalOptics.compactFocalChip(plan.recommendedZoom))"
-                : "Đã khớp bố cục · Bấm chụp"
+                ? "Aligned · Try \(AIComposeV2FocalOptics.compactFocalChip(plan.recommendedZoom))"
+                : "Framed · Tap to shoot"
         } else if isAligned {
-            instruction = "Giữ yên máy…"
+            instruction = "Hold steady…"
         } else if !clipped.isEmpty {
             instruction = AIComposeV2LiveCoach.conciseClipNote(clipped: clipped, subject: plan.subject)
         } else if rollPenalty {
-            instruction = "Cân thẳng đường chân trời"
+            instruction = "Level the horizon"
         } else {
             instruction = plan.initialCoachingText
         }
@@ -747,13 +747,13 @@ public final class AIComposeV2Engine: @unchecked Sendable {
         isAligned: Bool
     ) -> String {
         if isAligned {
-            return "Đã khớp bố cục · Bấm chụp"
+            return "Framed · Tap to shoot"
         }
         if !subject.clippedEdges.isEmpty {
             return AIComposeV2LiveCoach.conciseClipNote(clipped: subject.clippedEdges, subject: subject)
         }
         if abs(rollDegrees) > 4.5 {
-            return "Cân thẳng đường chân trời"
+            return "Level the horizon"
         }
         return composeEditorialInsight(
             subject: subject,
@@ -850,22 +850,22 @@ public final class AIComposeV2Engine: @unchecked Sendable {
 
     public static func localizedObjectName(_ raw: String) -> String {
         let lower = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if lower.contains("person") || lower.contains("human") || lower.contains("woman") || lower.contains("man") { return "Người" }
-        if lower.contains("handbag") || lower.contains("bag") || lower.contains("backpack") || lower.contains("purse") { return "Túi" }
-        if lower.contains("cat") { return "Mèo" }
-        if lower.contains("dog") { return "Chó" }
-        if lower.contains("bird") { return "Chim" }
-        if lower.contains("cup") || lower.contains("mug") || lower.contains("coffee") || lower.contains("glass") { return "Ly nước" }
+        if lower.contains("person") || lower.contains("human") || lower.contains("woman") || lower.contains("man") { return "Person" }
+        if lower.contains("handbag") || lower.contains("bag") || lower.contains("backpack") || lower.contains("purse") { return "Bag" }
+        if lower.contains("cat") { return "Cat" }
+        if lower.contains("dog") { return "Dog" }
+        if lower.contains("bird") { return "Bird" }
+        if lower.contains("cup") || lower.contains("mug") || lower.contains("coffee") || lower.contains("glass") { return "Drink" }
         if lower.contains("bottle") { return "Chai" }
-        if lower.contains("food") || lower.contains("dish") || lower.contains("cake") || lower.contains("pizza") || lower.contains("bowl") || lower.contains("plate") { return "Món ăn" }
-        if lower.contains("flower") || lower.contains("plant") || lower.contains("tree") || lower.contains("leaf") { return "Hoa lá" }
+        if lower.contains("food") || lower.contains("dish") || lower.contains("cake") || lower.contains("pizza") || lower.contains("bowl") || lower.contains("plate") { return "Food" }
+        if lower.contains("flower") || lower.contains("plant") || lower.contains("tree") || lower.contains("leaf") { return "Plants" }
         if lower.contains("car") || lower.contains("motorcycle") || lower.contains("bicycle") || lower.contains("bus") { return "Xe" }
-        if lower.contains("building") || lower.contains("tower") || lower.contains("house") || lower.contains("bridge") { return "Kiến trúc" }
-        if lower.contains("phone") || lower.contains("laptop") || lower.contains("camera") || lower.contains("watch") { return "Thiết bị" }
-        if lower.contains("chair") || lower.contains("table") || lower.contains("sofa") || lower.contains("lamp") { return "Đồ vật" }
-        if lower.contains("shoe") || lower.contains("sneaker") || lower.contains("hat") { return "Phụ kiện" }
-        if lower.contains("book") { return "Sách" }
-        return "Chủ thể"
+        if lower.contains("building") || lower.contains("tower") || lower.contains("house") || lower.contains("bridge") { return "Architecture" }
+        if lower.contains("phone") || lower.contains("laptop") || lower.contains("camera") || lower.contains("watch") { return "Device" }
+        if lower.contains("chair") || lower.contains("table") || lower.contains("sofa") || lower.contains("lamp") { return "Object" }
+        if lower.contains("shoe") || lower.contains("sneaker") || lower.contains("hat") { return "Accessory" }
+        if lower.contains("book") { return "Book" }
+        return "Subject"
     }
 
     private static func makeUprightAnalysisCGImage(from ciImage: CIImage, maxSide: CGFloat) -> CGImage? {

@@ -2869,12 +2869,12 @@ public enum VietnameseSmartEntityExtractor {
 
     private static func extractEventTitleHint(from line: String) -> String? {
         let lower = line.lowercased()
-        if lower.contains("họp") || lower.contains("meeting") { return "Cuộc họp" }
-        if lower.contains("khám") || lower.contains("bệnh viện") || lower.contains("nha khoa") { return "Lịch khám" }
-        if lower.contains("phỏng vấn") || lower.contains("interview") { return "Lịch phỏng vấn" }
+        if lower.contains("họp") || lower.contains("meeting") { return "Meeting" }
+        if lower.contains("khám") || lower.contains("bệnh viện") || lower.contains("nha khoa") { return "Appointment" }
+        if lower.contains("phỏng vấn") || lower.contains("interview") { return "Interview" }
         if lower.contains("bay") || lower.contains("chuyến bay") || lower.contains("flight") { return "Chuyến bay" }
-        if lower.contains("hội thảo") || lower.contains("workshop") || lower.contains("sự kiện") { return "Sự kiện" }
-        if lower.contains("tiệc") || lower.contains("sinh nhật") || lower.contains("cưới") { return "Lịch hẹn" }
+        if lower.contains("hội thảo") || lower.contains("workshop") || lower.contains("sự kiện") { return "Event" }
+        if lower.contains("tiệc") || lower.contains("sinh nhật") || lower.contains("cưới") { return "Event" }
         return nil
     }
 

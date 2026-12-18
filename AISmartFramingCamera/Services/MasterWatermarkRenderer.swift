@@ -5,7 +5,7 @@ import CoreGraphics
 // MARK: - Watermark Theme
 public enum WatermarkTheme: String, CaseIterable, Identifiable, Sendable {
     case white = "Trắng Leica"
-    case black = "Đen Studio"
+    case black = "Studio Black"
 
     public var id: String { rawValue }
 
@@ -35,9 +35,9 @@ public enum WatermarkTheme: String, CaseIterable, Identifiable, Sendable {
 public enum WatermarkLogoStyle: String, CaseIterable, Identifiable, Sendable {
     case alignStudio = "Align Studio"
     case appleIcon = "Apple"
-    case aperturePro = "Khẩu Độ Pro"
-    case customImage = "Ảnh Tùy Chỉnh"
-    case none = "Không Logo"
+    case aperturePro = "Aperture Pro"
+    case customImage = "Custom Image"
+    case none = "No Logo"
 
     public var id: String { rawValue }
 }

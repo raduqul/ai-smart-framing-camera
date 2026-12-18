@@ -817,7 +817,7 @@ public final class ZoomTransitionController: @unchecked Sendable {
 
     /// Formats the bounded audit ring buffer for inclusion in `PreviousSessionLogSheetView` / diagnostic export.
     public func formattedAuditSummary(maxLines: Int = 80) -> String {
-        guard !auditRing.isEmpty else { return "(Chưa có sự kiện ghi zoom nào trong phiên này)" }
+        guard !auditRing.isEmpty else { return "(No zoom events recorded in this session)" }
         return auditRing.suffix(max(1, maxLines)).map(\.formattedLine).joined(separator: "\n")
     }
 
